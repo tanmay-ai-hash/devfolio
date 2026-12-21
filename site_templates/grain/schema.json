@@ -1,0 +1,5 @@
+{
+  "name": "Grain",
+  "description": "Editorial magazine layout with serif display type and a paper texture.",
+  "fields": ["name", "headline", "intro", "email", "skills", "projects", "education", "accent"]
+}

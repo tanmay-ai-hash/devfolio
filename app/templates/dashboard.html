@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My portfolios · DevFolio{% endblock %}
+{% block body %}
+<main class="dash">
+  <header>
+    <a class="brand" href="/">DevFolio</a>
+    <span>{{ user.full_name }} · <a href="/logout">Log out</a></span>
+  </header>
+  <h1>My portfolios</h1>
+  <div class="cards">
+    {% for p in portfolios %}
+    <div class="card">
+      <a class="open" href="/editor/{{ p.id }}">
+        <b>{{ p.title }}</b>
+        <span>Template: {{ p.template.name }}</span>
+        <span>Edited {{ p.updated_at.strftime('%d %b %Y, %H:%M') }}</span>
+        <em>Open editor &rarr;</em>
+      </a>
+      <div class="acts">
+        <details>
+          <summary>Rename</summary>
+          <form method="post" action="/portfolios/{{ p.id }}/rename" class="rn">
+            <input name="title" value="{{ p.title }}" maxlength="120" aria-label="New name" required>
+            <button type="submit">Save</button>
+          </form>
+        </details>
+        <form method="post" action="/portfolios/{{ p.id }}/duplicate"><button class="lnk" type="submit">Duplicate</button></form>
+        <form method="post" action="/portfolios/{{ p.id }}/delete"
+              onsubmit="return confirm('Delete &quot;{{ p.title | e }}&quot;? This cannot be undone.')"><button class="lnk danger" type="submit">Delete</button></form>
+      </div>
+    </div>
+    {% endfor %}
+    <form class="card new" method="post" action="/portfolios"><button type="submit">+ New portfolio</button></form>
+  </div>
+</main>
+{% endblock %}

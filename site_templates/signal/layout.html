@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+{% if inline %}<style>{{ css | safe }}</style>{% else %}<link rel="stylesheet" href="assets/style.css">{% endif %}
+<style>:root{--accent: {{ c.accent }};}</style>
+</head>
+<body class="{% if inline %}is-preview{% endif %}">
+  <div class="scan" aria-hidden="true"></div>
+  <div class="term">
+    <div class="titlebar"><i></i><i></i><i></i><span>{{ c.name | lower | replace(' ', '-') }}@portfolio: ~</span></div>
+
+    <div class="screen">
+      <section class="blk">
+        <p class="cmd"><span class="ps">$</span> whoami</p>
+        <p class="out big">{{ c.name }}</p>
+      </section>
+
+      <section class="blk">
+        <p class="cmd"><span class="ps">$</span> cat headline.txt</p>
+        <h1 class="out" data-type>{{ c.headline }}</h1>
+      </section>
+
+      {% if c.intro %}
+      <section class="blk">
+        <p class="cmd"><span class="ps">$</span> cat about.md</p>
+        <p class="out">{{ c.intro }}</p>
+      </section>
+      {% endif %}
+
+      {% if c.show_projects %}<section class="blk" id="projects">
+        <p class="cmd"><span class="ps">$</span> ls projects/</p>
+        {% if c.projects %}
+        <div class="out rows">
+          {% for p in c.projects %}
+          <div class="row" {% if p.link %}data-href="{{ p.link }}"{% endif %}>
+            <span class="idx">[{{ loop.index }}]</span>
+            <div><b>{{ p.title }}</b><span class="d">{{ p.description }}</span>{% if p.image %}<img class="pimg" src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% endif %}{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">&rarr; open</a>{% endif %}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}<p class="out dim">(empty) Add projects in the editor, one per line.</p>{% endif %}
+      </section>{% endif %}
+
+      {% if c.show_education and c.education %}
+      <section class="blk" id="education">
+        <p class="cmd"><span class="ps">$</span> cat education.log</p>
+        <div class="out rows">
+          {% for e in c.education %}
+          <div class="row"><span class="idx">{{ e.years }}</span><div><b>{{ e.institution }}</b><span class="d">{{ e.degree }}</span></div></div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if c.show_skills and c.skills %}
+      <section class="blk" id="skills">
+        <p class="cmd"><span class="ps">$</span> skills --list</p>
+        <p class="out tags">{% for s in c.skills %}<span>{{ s }}</span>{% endfor %}</p>
+      </section>
+      {% endif %}
+
+      <section class="blk" id="contact">
+        <p class="cmd"><span class="ps">$</span> contact --now</p>
+        {% if c.email %}<p class="out"><a class="mail" href="mailto:{{ c.email }}">{{ c.email }}</a></p>{% else %}<p class="out dim">(no email set)</p>{% endif %}
+      </section>
+
+      <p class="cmd end"><span class="ps">$</span> <span class="caret"></span></p>
+    </div>
+  </div>
+  {% if inline %}<script>{{ js | safe }}</script>{% else %}<script src="assets/motion.js"></script>{% endif %}
+</body>
+</html>

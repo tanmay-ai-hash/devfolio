@@ -1,0 +1,5 @@
+{
+  "name": "Signal",
+  "description": "Terminal look with typed text and command-line sections. Great for developers.",
+  "fields": ["name", "headline", "intro", "email", "skills", "projects", "education", "accent"]
+}
