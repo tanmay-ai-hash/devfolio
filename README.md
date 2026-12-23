@@ -173,4 +173,4 @@ DevFolio is a working prototype for local use. Before hosting it:
 
 ## Credits
 
-Made by Tanmay Sahoo as part of a two-person college mini project, and built with Claude, an AI assistant.
+Made by Tanmay Sahoo as part of a two-person college mini project.
