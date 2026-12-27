@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor · DevFolio</title>
+<link rel="stylesheet" href="app/static/app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/static/editor.css">
+</head>
+<body>
+<div class="shell">
+<div class="app">
+  <header class="appbar">
+    <a class="logo" href="dashboard.html" title="Back to my portfolios"><i></i>DevFolio</a>
+    <div class="tabs" role="tablist" aria-label="Editor sections">
+      <button type="button" role="tab" id="tab-content" aria-controls="pane-content" aria-selected="true">Content</button>
+      <button type="button" role="tab" id="tab-style" aria-controls="pane-style" aria-selected="false">Style</button>
+      <button type="button" role="tab" id="tab-sections" aria-controls="pane-sections" aria-selected="false">Sections</button>
+    </div>
+    <div class="right">
+      <span id="status" class="saved" role="status" aria-live="polite">Saved</span>
+      <a class="ghost" href="dashboard.html">My portfolios</a>
+      <button type="button" class="pill" id="export">Download zip</button>
+    </div>
+  </header>
+
+  <div class="appbody">
+    <form id="panel" class="panel" onsubmit="return false">
+      <input type="hidden" name="template" value="velocity">
+
+      <div role="tabpanel" id="pane-content" aria-labelledby="tab-content" class="pane">
+        <h2>Content</h2>
+        <div class="drop">
+          <div><b>Start from your resume</b><span>PDF, read in your browser and never uploaded</span></div>
+          <input id="resume" type="file" accept="application/pdf" hidden>
+          <label class="pill small" for="resume">Choose PDF</label>
+        </div>
+        <label for="f-name">Your name<input id="f-name" name="name" value="" maxlength="60"></label>
+        <label for="f-headline">Headline<input id="f-headline" name="headline" value="" maxlength="90"></label>
+        <label for="f-intro">One-line intro<textarea id="f-intro" name="intro" rows="3" maxlength="240"></textarea></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" value=""></label>
+        <label for="f-skills">Skills, comma separated<input id="f-skills" name="skills" value=""></label>
+        <label for="f-projects">Projects <em>one per line: Title | Description | Link</em>
+          <textarea id="f-projects" name="projects" rows="5" placeholder="Campus Navigator | An app that guides freshers around campus | https://example.com"></textarea>
+        </label>
+        <div id="photos" class="photos" aria-label="Project photos"></div>
+        <label for="f-education">Education <em>one per line: Institution | Degree | Years</em>
+          <textarea id="f-education" name="education" rows="4" placeholder="Example Institute of Technology | B.Tech, Computer Science | 2023 - 2027"></textarea>
+        </label>
+      </div>
+
+      <div role="tabpanel" id="pane-style" aria-labelledby="tab-style" class="pane" hidden>
+        <h2>Accent</h2>
+        <div class="swatches" id="swatches">
+          <button type="button" class="sw" data-c="#ff5a36" style="--c:#ff5a36" aria-label="Orange"></button>
+          <button type="button" class="sw" data-c="#d9ff3f" style="--c:#d9ff3f" aria-label="Lime"></button>
+          <button type="button" class="sw" data-c="#7f7bff" style="--c:#7f7bff" aria-label="Violet"></button>
+          <button type="button" class="sw" data-c="#3fd0ff" style="--c:#3fd0ff" aria-label="Sky"></button>
+          <button type="button" class="sw" data-c="#ff3fa4" style="--c:#ff3fa4" aria-label="Pink"></button>
+          <label class="sw custom" title="Pick any colour"><input type="color" name="accent" value="#ff5a36" aria-label="Custom colour"></label>
+        </div>
+        <h2>Template</h2>
+        <div class="tplgrid" id="tplgrid"></div>
+      </div>
+
+      <div role="tabpanel" id="pane-sections" aria-labelledby="tab-sections" class="pane" hidden>
+        <h2>Sections</h2>
+        <p class="hint">Choose which parts appear on your site.</p>
+        <label class="switch"><span><b>Projects</b><em>Your work, with optional photos</em></span><input type="checkbox" name="show_projects" checked></label>
+        <label class="switch"><span><b>Education</b><em>Schools and degrees</em></span><input type="checkbox" name="show_education" checked></label>
+        <label class="switch"><span><b>Skills</b><em>Tools and languages you use</em></span><input type="checkbox" name="show_skills" checked></label>
+      </div>
+    </form>
+
+    <div class="stage">
+      <div class="pframe">
+        <div class="bar"><i></i><i></i><i></i><u id="pUrl">you.devfolio.site</u></div>
+        <iframe id="preview" title="Live preview"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/nunjucks/3.2.4/nunjucks.min.js" integrity="sha384-ZNWDztJihcuTdvvOj/69bJWcalk3vWhHhurVe78xxAbMM8A8rmHY5+eTDWIjWC7Q" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+<script type="module" src="web/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevFolio · Turn your resume into a portfolio site</title>
+<meta name="description" content="DevFolio turns your resume into an animated personal portfolio website. Edit it live with no code, pick a template, and download the finished site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0e0b;--ink:#efeadf;--dim:#9a968c;--line:#2a2a25;--acc:#ff5a36;--sup:#d9ff3f;--card:#161712}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:-.02em}
+em.s{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sup);outline-offset:3px}
+.band{padding-block:clamp(64px,10vw,150px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lbl{font-size:14px;color:var(--dim)}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* cursor */
+#cur,#dot{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:44px;height:44px;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 11px Inter;color:var(--bg);transition:width .3s,height .3s,background .3s,border-color .3s}
+#cur.big{width:96px;height:96px;background:var(--sup);border-color:var(--sup)}
+#cur span{opacity:0;transition:opacity .2s}#cur.big span{opacity:1}
+#dot{width:6px;height:6px;background:var(--acc)}
+@media (hover:none),(pointer:coarse){#cur,#dot{display:none}}
+@media (hover:hover) and (pointer:fine){body.cc,body.cc a,body.cc button,body.cc label{cursor:none}}
+
+/* curtain / page transition */
+#curtain{position:fixed;inset:0;z-index:95;background:var(--acc);display:grid;place-items:center;pointer-events:none;transform-origin:top;transform:scaleY(0)}
+#curtain b{font:800 clamp(40px,9vw,120px)/1 Syne,sans-serif;color:var(--bg);letter-spacing:-.03em}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:24px;padding:18px max(5vw,16px);mix-blend-mode:difference;color:#fff}
+.logo{font:800 22px Syne,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:#fff;display:inline-block}
+nav .links{display:flex;gap:28px;margin-left:auto;font-size:15px}
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1.5px;background:currentColor;transition:right .35s}
+nav .links a:hover::after{right:0}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;border:0;white-space:nowrap}
+nav .pill{background:#fff;color:#000}
+@media(max-width:760px){nav .links{display:none}nav .pill{margin-left:auto}}
+
+/* hero */
+#hero{min-height:100svh;padding:120px max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:3vw;align-items:center;position:relative;overflow:hidden}
+#hero .glow{position:absolute;width:70vw;height:70vw;right:-20vw;top:-15vw;border-radius:50%;background:radial-gradient(circle,#ff5a3655,transparent 62%);pointer-events:none}
+#hero h1{font-size:clamp(38px,5.7vw,108px)}
+#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+#hero h1 .ln>span{display:inline-block}
+#hero h1 em.s{color:var(--acc);font-size:1.08em}
+#hero p{font-size:clamp(17px,1.4vw,20px);max-width:34ch;color:#cfcabf;margin:28px 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ghost{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #4a4a42}
+.pill.acc{background:var(--acc);color:#140804}
+.scene{position:relative;height:min(78vh,640px);perspective:1400px}
+.sheet{position:absolute;left:0;top:8%;width:52%;aspect-ratio:1/1.35;background:#f4f1ea;color:#222;border-radius:6px;padding:7%;transform:rotate(-8deg);box-shadow:0 40px 80px #0008;font-size:9px;line-height:1.4}
+.sheet h4{font:700 15px Inter;margin:0 0 2px}
+.sheet .r{height:6px;border-radius:3px;background:#d8d3c8;margin:6px 0}
+.sheet .r.s{width:60%}.sheet .r.t{width:80%}
+.sheet hr{border:0;border-top:1px solid #ccc;margin:10px 0}
+.sheet .tag{position:absolute;right:-14px;top:18px;background:var(--sup);color:#111;font:600 12px Inter;padding:6px 12px;border-radius:999px;transform:rotate(8deg)}
+.browser{position:absolute;right:0;bottom:4%;width:82%;aspect-ratio:16/11;border-radius:14px;background:#0b0b0a;border:1px solid #3a3a33;overflow:hidden;box-shadow:0 60px 120px #000c,0 0 0 1px #000;transform-style:preserve-3d}
+.bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#1b1b18;border-bottom:1px solid #2c2c27}
+.bar i{width:9px;height:9px;border-radius:50%;background:#45453e}
+.bar u{margin-left:12px;text-decoration:none;font:500 11px "JetBrains Mono",monospace;color:#8c887d;background:#0f0f0d;border-radius:6px;padding:3px 10px;flex:1;max-width:240px;white-space:nowrap;overflow:hidden}
+.site{position:absolute;inset:30px 0 0;padding:6% 7%;background:radial-gradient(120% 90% at 85% 10%,#ff5a3633,transparent 60%),#0b0b0a;overflow:hidden}
+.site .mini{display:flex;justify-content:space-between;font:500 10px "JetBrains Mono",monospace;color:#aaa}
+.site h5{font:800 clamp(22px,2.9vw,50px)/.9 Syne,sans-serif;margin:9% 0 0;letter-spacing:-.03em;color:var(--ink)}
+.site h5 em{color:var(--acc)}
+.site .row{display:flex;gap:6%;margin-top:7%;font-size:11px;color:#aaa}
+.site .row b{display:block;color:var(--ink);font:700 18px Syne}
+.site .ring{position:absolute;right:7%;bottom:12%;width:22%;aspect-ratio:1;border-radius:50%;border:1px dashed #ff5a36aa;display:grid;place-items:center;font:500 9px "JetBrains Mono";color:#ff5a36}
+.site .ring::before{content:"";position:absolute;inset:18%;border-radius:50%;background:conic-gradient(var(--acc),var(--sup),var(--acc))}
+.chip{position:absolute;background:#1f1f1b;border:1px solid #3b3b34;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 20px 40px #0009;white-space:nowrap}
+.chip b{color:var(--sup)}
+.c1{left:6%;bottom:2%}.c2{right:-2%;top:4%}
+@media(max-width:860px){#hero{grid-template-columns:minmax(0,1fr);padding-top:110px}#hero h1{font-size:clamp(38px,10.5vw,90px)}.scene{height:420px}}
+@media(max-width:480px){.scene{height:330px}.chip{font-size:11px}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap;background:var(--bg)}
+.marq .tr{display:inline-flex;gap:48px;font:700 clamp(28px,4vw,56px)/1 Syne,sans-serif;animation:mq 30s linear infinite}
+.marq .tr span{display:inline-flex;align-items:center;gap:48px}
+.marq .tr span::after{content:"";width:.35em;height:.35em;border-radius:50%;background:var(--acc)}
+.marq .tr span:nth-child(even){-webkit-text-stroke:1px var(--ink);color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* intro statement */
+#manifesto h2{font-size:clamp(34px,5.4vw,86px);max-width:18ch;line-height:1.02}
+#manifesto h2 .w{opacity:.14;display:inline-block;margin-right:.22em}
+#manifesto .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,90px);border-top:1px solid var(--line);padding-top:32px}
+#manifesto .grid b{display:block;font:800 clamp(44px,5vw,72px)/1 Syne;color:var(--acc)}
+#manifesto .grid p{margin:8px 0 0;color:#c8c3b8;max-width:30ch}
+@media(max-width:700px){#manifesto .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* how it works (pinned horizontal) */
+#how{position:relative;overflow:hidden;background:var(--ink);color:var(--bg)}
+#how .head{padding:clamp(64px,8vw,110px) max(5vw,16px) 0;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+#how .head h2{font-size:clamp(40px,6vw,96px)}
+#how .head p{max-width:36ch;margin:0;color:#4b4a44}
+.track{display:flex;gap:4vw;padding:clamp(40px,5vw,70px) max(5vw,16px) clamp(64px,8vw,110px);width:max-content}
+.step{width:min(78vw,860px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;background:#e4dfd3;border-radius:24px;padding:clamp(22px,3vw,44px);min-height:440px}
+.step .n{font:800 clamp(80px,10vw,150px)/.8 Syne;color:var(--acc)}
+.step h3{font-size:clamp(28px,3vw,44px);margin:18px 0 12px}
+.step p{margin:0;color:#3e3d38}
+.vis{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;min-height:320px;position:relative;overflow:hidden}
+.drop{border:1.5px dashed #57574e;border-radius:12px;height:120px;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:14px}
+.drop b{display:block;color:var(--ink);font:700 18px Syne}
+.parse{margin-top:16px;display:grid;gap:8px;font:500 12px "JetBrains Mono",monospace}
+.parse div{display:flex;justify-content:space-between;gap:10px;background:#1a1a16;border-radius:8px;padding:9px 12px}
+.parse span{color:var(--sup);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:4px;border-radius:2px;background:#2a2a24;margin-top:14px;overflow:hidden}.prog i{display:block;height:100%;width:72%;background:var(--acc)}
+.fields{display:grid;gap:10px}
+.fields label{font-size:12px;color:var(--dim)}
+.fields .f{background:#1a1a16;border:1px solid #2e2e28;border-radius:10px;padding:10px 12px;font-size:14px}
+.fields .f.on{border-color:var(--acc);box-shadow:0 0 0 3px #ff5a3622}
+.sw{display:flex;gap:8px}.sw i{width:26px;height:26px;border-radius:50%}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;height:276px}
+.split>div{border-radius:10px;background:#1a1a16;padding:12px}
+.split .pv{background:radial-gradient(90% 80% at 80% 0,#d9ff3f33,transparent),#0f0f0c;display:flex;flex-direction:column;justify-content:end}
+.split .pv b{font:800 30px/.9 Syne}
+.split .ln2{height:7px;border-radius:4px;background:#2e2e28;margin:8px 0}
+.live{position:absolute;top:14px;right:14px;font:600 11px Inter;display:flex;align-items:center;gap:6px;color:var(--sup)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sup);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+@media(max-width:860px){.track{width:auto;flex-direction:column}.step{width:auto;grid-template-columns:minmax(0,1fr);min-height:0}}
+
+/* editor */
+#editor .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+#editor h2{font-size:clamp(40px,6vw,96px)}
+#editor .top p{max-width:40ch;color:#c8c3b8;margin:0}
+.app{border:1px solid #33332d;border-radius:20px;overflow:hidden;background:#121310;box-shadow:0 50px 120px #000a}
+.appbar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #2a2a25;font-size:14px;flex-wrap:wrap}
+.appbar .logo{font-size:17px}.appbar .logo i{background:var(--acc);width:10px;height:10px}
+.appbar .tabs{display:flex;gap:4px;background:#1c1c18;padding:4px;border-radius:10px}
+.appbar .tabs span{padding:6px 12px;border-radius:7px;color:var(--dim)}.appbar .tabs span.on{background:#2c2c26;color:var(--ink)}
+.appbar .sv{margin-left:auto;color:var(--dim);font-size:13px;display:flex;align-items:center;gap:8px}
+.appbar .sv::before{content:"";width:7px;height:7px;border-radius:50%;background:#59d18b}
+.appbody{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);min-height:580px}
+.panel{border-right:1px solid #2a2a25;padding:20px;display:grid;gap:18px;align-content:start}
+.panel h4{margin:0;font:600 13px Inter;color:var(--dim)}
+.panel label{display:grid;gap:6px;font-size:13px;color:#bdb8ad}
+.panel input,.panel textarea{width:100%;background:#1a1a16;border:1px solid #33332d;border-radius:10px;padding:11px 12px;font-size:16px;outline:0}
+.panel input:focus,.panel textarea:focus{border-color:var(--acc)}
+.panel textarea{resize:vertical;min-height:70px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:0;background:var(--c);box-shadow:inset 0 0 0 3px #121310}
+.swatches button[aria-pressed=true]{border-color:var(--ink)}
+.tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tpls button{min-height:44px;border-radius:10px;background:#1a1a16;border:1px solid #33332d;font-size:14px;font-weight:600}
+.tpls button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{padding:22px;background:repeating-linear-gradient(45deg,#141511 0 10px,#121310 10px 20px);display:grid}
+.pframe{border-radius:12px;overflow:hidden;border:1px solid #33332d;display:flex;flex-direction:column;background:#0b0b0a}
+.pview{flex:1;position:relative;padding:clamp(20px,4vw,48px);overflow:hidden;transition:background .5s,color .5s;--a:#ff5a36}
+.pview .pn{display:flex;justify-content:space-between;font:500 12px "JetBrains Mono",monospace;opacity:.7;gap:12px;flex-wrap:wrap}
+.pview .hi{margin-top:clamp(30px,6vw,70px);font:500 14px "JetBrains Mono",monospace;color:var(--a)}
+.pview h6{margin:10px 0 0;font:800 clamp(36px,6vw,88px)/.9 Syne,sans-serif;letter-spacing:-.03em;transition:font .3s}
+.pview .ro{margin-top:14px;font-size:clamp(16px,1.6vw,20px);max-width:36ch;opacity:.85}
+.pview .sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pview .sk span{border:1px solid currentColor;border-radius:999px;padding:5px 12px;font-size:13px;opacity:.8}
+.pview .orb{position:absolute;right:-6%;bottom:-18%;width:46%;aspect-ratio:1;border-radius:50%;background:var(--a);opacity:.9;transition:all .6s}
+.pview .flash{position:absolute;inset:0;border:2px solid var(--sup);border-radius:0;opacity:0;pointer-events:none}
+/* template looks inside preview */
+.pview.t-velocity{background:#0b0b0a;color:#efeadf}
+.pview.t-grain{background:#ebe5d8;color:#1d1b16}.pview.t-grain h6{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}.pview.t-grain .orb{border-radius:4px;width:30%;right:6%;bottom:8%;transform:rotate(8deg)}
+.pview.t-orbit{background:radial-gradient(70% 80% at 70% 40%,#232042,#07070c);color:#eef}.pview.t-orbit .orb{width:60%;right:-12%;bottom:-30%;background:radial-gradient(circle at 30% 30%,#fff8,var(--a) 40%,#000 100%)}
+.pview.t-signal{background:#050805;color:#b8f7b0}.pview.t-signal h6{font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:-.04em}.pview.t-signal .orb{display:none}
+@media(max-width:820px){.appbody{grid-template-columns:minmax(0,1fr)}.panel{border-right:0;border-bottom:1px solid #2a2a25}.pview{min-height:440px}}
+
+/* templates */
+#templates{background:#11120f}
+#templates .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+#templates h2{font-size:clamp(40px,6vw,96px)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:48px}
+.tc{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid #2a2a25;transform-style:preserve-3d;transition:transform .25s ease-out}
+.tc .shot{aspect-ratio:16/10;position:relative;overflow:hidden}
+.tc .meta{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;gap:12px}
+.tc .meta h3{font-size:26px}
+.tc .meta p{margin:2px 0 0;color:var(--dim);font-size:14px}
+.tc .meta span{font-size:13px;border:1px solid #3a3a33;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.shot .t{position:absolute;inset:0;padding:6%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tc:hover .shot .t{transform:scale(1.04)}
+.sv1{background:#0b0b0a;color:#efeadf}
+.sv1 .big{font:800 clamp(40px,6.5vw,92px)/.85 Syne;letter-spacing:-.04em;margin-top:8%}
+.sv1 .big em{color:#d9ff3f;font-style:normal}
+.sv1 .stripe{position:absolute;left:-10%;right:-10%;bottom:16%;height:18%;background:#d9ff3f;transform:rotate(-6deg);display:flex;align-items:center;font:800 18px Syne;color:#111;white-space:nowrap;gap:30px;padding-left:20px}
+.sv2{background:#ebe5d8;color:#1d1b16;display:grid;grid-template-columns:1.2fr 1fr;gap:6%}
+.sv2 .big{font:italic 400 clamp(34px,5vw,72px)/.95 "Instrument Serif",serif;align-self:end}
+.sv2 .ph{background:linear-gradient(160deg,#c9a983,#8a5a3c);border-radius:4px;position:relative}
+.sv2 .ph::after{content:"Fig. 01";position:absolute;bottom:-20px;left:0;font:12px Inter}
+.sv3{background:radial-gradient(70% 80% at 70% 40%,#262250,#07070c);color:#eef}
+.sv3 .pl{position:absolute;right:6%;top:12%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#7f7bff 35%,#1d1a55 75%);box-shadow:0 0 80px #7f7bff66}
+.sv3 .rg{position:absolute;right:-4%;top:30%;width:66%;height:16%;border:1.5px solid #ffffff66;border-radius:50%;transform:rotate(-14deg)}
+.sv3 .big{position:absolute;left:6%;bottom:10%;font:800 clamp(30px,4.4vw,62px)/.9 Syne}
+.sv4{background:#050805;color:#b8f7b0;font:500 clamp(11px,1.2vw,15px)/1.6 "JetBrains Mono",monospace}
+.sv4 .big{font-size:clamp(26px,3.6vw,52px);line-height:1;margin:6% 0 4%;color:#e9ffe6}
+.sv4 .cur{display:inline-block;width:.55em;height:1em;background:#b8f7b0;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@media(max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* export */
+#export{overflow-x:clip} /* the zip card starts 60px to the right before it slides in */
+#export .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
+#export h2{font-size:clamp(40px,5.6vw,88px)}
+#export p{color:#c8c3b8;max-width:42ch}
+.tree{background:#121310;border:1px solid #2e2e28;border-radius:16px;padding:22px;font:500 14px/1.9 "JetBrains Mono",monospace;color:#c8c3b8;position:relative}
+.tree b{color:var(--sup);font-weight:500}.tree i{color:var(--dim);font-style:normal}
+.tree .dl{position:absolute;right:18px;top:18px;font:600 13px Inter;background:var(--acc);color:#140804;border-radius:999px;padding:8px 14px}
+@media(max-width:820px){#export .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* cta */
+#cta{background:var(--acc);color:#140804;text-align:center;overflow:hidden;position:relative}
+#cta h2{font-size:clamp(56px,12vw,210px);line-height:.86;letter-spacing:-.04em}
+#cta h2 em.s{display:block}
+#cta p{font-size:18px;margin:28px auto 36px;max-width:40ch}
+#cta .pill{background:#140804;color:var(--acc);min-height:56px;padding:0 30px;font-size:17px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px max(5vw,16px);font-size:14px;color:var(--dim)}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#curtain{display:none}}
+</style>
+</head>
+<body>
+<div id="curtain"><b>DevFolio</b></div>
+<div id="cur"><span>View</span></div><div id="dot"></div>
+
+<nav>
+  <a class="logo" href="#hero" data-go><i></i>DevFolio</a>
+  <div class="links"><a href="#how" data-go>How it works</a><a href="#editor" data-go>Editor</a><a href="#templates" data-go>Templates</a><a href="#export" data-go>Export</a><a href="dashboard.html">My portfolios</a></div>
+  <a class="pill" href="dashboard.html" data-hover="Go">Build yours</a>
+</nav>
+
+<header id="hero">
+  <div class="glow"></div>
+  <div>
+    <h1><span class="ln"><span>Your resume,</span></span><span class="ln"><span>but <em class="s">alive.</em></span></span></h1>
+    <p>Upload a PDF. Get a portfolio site with the motion, type and nerve of an award-winning studio build. Tweak it with sliders and text boxes, watch it change live, then take the code home.</p>
+    <div class="cta-row">
+      <a class="pill acc" href="dashboard.html" data-hover="Go">Upload your resume</a>
+      <a class="ghost" href="#templates" data-go data-hover="See">See the templates</a>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <div class="sheet" data-depth="12">
+      <span class="tag">resume.pdf</span>
+      <h4>Tanmay Sahoo</h4><div style="color:#777">B.Tech CSE, 3rd year</div><hr>
+      <div class="r t"></div><div class="r"></div><div class="r s"></div><hr>
+      <div class="r"></div><div class="r t"></div><div class="r s"></div><div class="r"></div><hr>
+      <div class="r s"></div><div class="r t"></div>
+    </div>
+    <div class="browser" data-depth="28">
+      <div class="bar"><i></i><i></i><i></i><u>tanmay.devfolio.site</u></div>
+      <div class="site">
+        <div class="mini"><span>T.S.</span><span>Work · About · Contact</span></div>
+        <h5>Designs that<br><em>move</em> people.</h5>
+        <div class="row"><div><b>12</b>projects</div><div><b>3</b>hackathon wins</div><div><b>2027</b>graduating</div></div>
+        <div class="ring"></div>
+      </div>
+    </div>
+    <div class="chip c1" data-depth="44">Parsed <b>14 fields</b> in 3.2s</div>
+    <div class="chip c2" data-depth="60">Template: <b>Velocity</b></div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section id="manifesto" class="band"><div class="wrap">
+  <h2 id="mtext">Recruiters skim a PDF in seconds. A site that moves makes them stay, scroll and remember your name.</h2>
+  <div class="grid">
+    <div><b>1 file</b><p>Drop in the resume you already have. We read your education, projects, skills and links.</p></div>
+    <div><b>0 code</b><p>Every change happens in a plain form panel. No HTML, no CSS, no terminal.</p></div>
+    <div><b>100% yours</b><p>Download the full site as clean HTML, CSS and JS and host it wherever you like.</p></div>
+  </div>
+</div></section>
+
+<section id="how">
+  <div class="head"><h2>Three steps.<br>One <em class="s">stunning</em> site.</h2><p>From a flat document to a living portfolio, without leaving the browser.</p></div>
+  <div class="track" id="track">
+    <article class="step">
+      <div><div class="n">1</div><h3>Upload your resume</h3><p>Drop a PDF. The parser pulls out your name, education, experience, projects, skills and links, and fills every section of your site for you.</p></div>
+      <div class="vis">
+        <div class="drop"><div><b>resume.pdf</b>Drop here or browse</div></div>
+        <div class="parse"><div>name<span>Tanmay Sahoo</span></div><div>education<span>B.Tech CSE, 2027</span></div><div>skills<span>Python, Figma, React</span></div><div>projects<span>4 found</span></div></div>
+        <div class="prog"><i></i></div>
+      </div>
+    </article>
+    <article class="step">
+      <div><div class="n">2</div><h3>Edit with zero code</h3><p>Change your headline, colours, sections and template from a simple panel. Type a word, pick a colour, toggle a section. That is all.</p></div>
+      <div class="vis fields">
+        <div><label>Headline</label><div class="f on">Designs that move people.</div></div>
+        <div><label>Role</label><div class="f">Product designer and developer</div></div>
+        <div><label>Accent colour</label><div class="sw"><i style="background:#ff5a36"></i><i style="background:#d9ff3f"></i><i style="background:#7f7bff"></i><i style="background:#efeadf"></i></div></div>
+        <div><label>Sections</label><div class="f">Hero · Projects · Skills · Contact</div></div>
+      </div>
+    </article>
+    <article class="step">
+      <div><div class="n">3</div><h3>See it live, side by side</h3><p>Every keystroke re-renders the real site next to your panel. What you see is exactly the code you will download.</p></div>
+      <div class="vis"><span class="live">Live</span>
+        <div class="split" style="margin-top:28px"><div><div class="ln2" style="width:70%"></div><div class="ln2"></div><div class="ln2" style="width:50%"></div><div class="ln2" style="width:80%"></div></div><div class="pv"><b>Designs that <span style="color:var(--sup)">move</span></b><div class="ln2" style="width:60%"></div></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="editor" class="band"><div class="wrap">
+  <div class="top"><h2>Type here.<br>Watch <em class="s">there.</em></h2><p>Try the editor right here. Change the fields on the left and the preview on the right updates instantly.</p></div>
+  <div class="app">
+    <div class="appbar"><span class="logo"><i></i>DevFolio</span><div class="tabs"><span class="on">Content</span><span>Style</span><span>Sections</span></div><span class="sv">Saved</span></div>
+    <div class="appbody">
+      <div class="panel">
+        <h4>Content</h4>
+        <label for="fName">Your name<input id="fName" value="Tanmay Sahoo" maxlength="40"></label>
+        <label for="fHead">Headline<input id="fHead" value="Designs that move people." maxlength="60"></label>
+        <label for="fRole">One-line intro<textarea id="fRole" maxlength="140">Product designer and developer. CS at college, class of 2027. Builds playful interfaces.</textarea></label>
+        <label for="fSkills">Skills, comma separated<input id="fSkills" value="Python, Figma, React, Motion"></label>
+        <h4>Accent</h4>
+        <div class="swatches" id="sw"></div>
+        <h4>Template</h4>
+        <div class="tpls" id="tp"></div>
+      </div>
+      <div class="stage">
+        <div class="pframe">
+          <div class="bar"><i></i><i></i><i></i><u id="pUrl">tanmay.devfolio.site</u></div>
+          <div class="pview t-velocity" id="pv">
+            <div class="pn"><span id="pIni">T.S.</span><span>Work · About · Contact</span></div>
+            <div class="hi">Hi, I'm <span id="pName">Tanmay Sahoo</span></div>
+            <h6 id="pHead">Designs that move people.</h6>
+            <div class="ro" id="pRole"></div>
+            <div class="sk" id="pSk"></div>
+            <div class="orb"></div>
+            <div class="flash" id="fl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Example profile. Your own details go here.</p>
+</div></section>
+
+<section id="templates" class="band"><div class="wrap">
+  <div class="top"><h2>Four starting <em class="s">points.</em></h2><p class="lbl" style="max-width:36ch;margin:0">Each template is a full Jinja2 layout with its own motion system. Hover to preview.</p></div>
+  <div class="tgrid" id="tg">
+    <article class="tc" data-hover="Use"><div class="shot"><div class="t sv1"><div class="pn" style="display:flex;justify-content:space-between;font:500 12px 'JetBrains Mono'"><span>R.K.</span><span>Menu</span></div><div class="big">Built for<br><em>speed.</em></div><div class="stripe">PROJECTS ● RESUME ● CONTACT ● PROJECTS ● RESUME</div></div></div><div class="meta"><div><h3>Velocity</h3><p>Huge type, kinetic stripes, scroll-scrubbed reveals</p></div><span>Bold</span></div></article>
+    <article class="tc" data-hover="Use"><div class="shot"><div class="t sv2"><div style="display:flex;flex-direction:column;justify-content:space-between"><span style="font:13px Inter">Issue 01 · Portfolio</span><div class="big">Stories in<br>pixels &amp; ink.</div></div><div class="ph"></div></div></div><div class="meta"><div><h3>Grain</h3><p>Editorial magazine layout with serif display and paper texture</p></div><span>Editorial</span></div></article>
+    <article class="tc" data-hover="Use"><div class="shot"><div class="t sv3"><div class="pl"></div><div class="rg"></div><div class="big">Exploring<br>new orbits.</div></div></div><div class="meta"><div><h3>Orbit</h3><p>Glowing 3D-style planet hero with parallax depth</p></div><span>Immersive</span></div></article>
+    <article class="tc" data-hover="Use"><div class="shot"><div class="t sv4"><div>~/portfolio $ whoami</div><div class="big">dev.student<span class="cur"></span></div><div>&gt; ml, backend, open source</div><div>&gt; 27 repos · 3 internships</div><div>&gt; ls projects/</div></div></div><div class="meta"><div><h3>Signal</h3><p>Terminal aesthetic with typed text, for developers</p></div><span>Technical</span></div></article>
+  </div>
+</div></section>
+
+<section id="export" class="band"><div class="wrap">
+  <div><h2>Download it.<br>Host it <em class="s">anywhere.</em></h2><p>When it looks right, export a zip of plain HTML, CSS and JS. Drag it onto GitHub Pages, Netlify or any server. No lock-in and no monthly fee.</p></div>
+  <div class="tree"><span class="dl">tanmay-portfolio.zip</span>
+<b>tanmay-portfolio/</b><br>
+├── index.html<br>
+├── assets/<br>
+│&nbsp;&nbsp;&nbsp;├── style.css<br>
+│&nbsp;&nbsp;&nbsp;├── motion.js <i>gsap + scroll</i><br>
+│&nbsp;&nbsp;&nbsp;└── img/<br>
+├── resume.pdf<br>
+└── README.md <i>how to host</i>
+  </div>
+</div></section>
+
+<section id="cta" class="band">
+  <h2>Stand out.<em class="s">Start now.</em></h2>
+  <p>Free for students. Upload a resume and have a live preview of your site in under a minute.</p>
+  <a class="pill" href="dashboard.html" data-hover="Go">Upload your resume</a>
+</section>
+<footer><span>DevFolio — a portfolio builder for college students</span><span>Made with Python and FastAPI</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const hasG=typeof gsap!=='undefined';
+
+/* marquee */
+const words=['Portfolio','Resume','Motion','Projects','Live preview','No code','Export'];
+const one=words.map(w=>`<span>${w}</span>`).join('');
+$('#mq').innerHTML=one+one;
+
+/* split manifesto into words */
+const mt=$('#mtext');
+mt.innerHTML=mt.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join('');
+
+/* editor preview */
+const swc=['#ff5a36','#d9ff3f','#7f7bff','#3fd0ff','#ff3fa4'];
+const tpl=[['velocity','Velocity'],['grain','Grain'],['orbit','Orbit'],['signal','Signal']];
+$('#sw').innerHTML=swc.map((c,i)=>`<button type="button" id="sw${i}" style="--c:${c}" aria-label="Accent ${c}" aria-pressed="${i==0}" data-c="${c}"></button>`).join('');
+$('#tp').innerHTML=tpl.map(([k,n],i)=>`<button type="button" id="tp-${k}" aria-pressed="${i==0}" data-t="${k}">${n}</button>`).join('');
+const pv=$('#pv');
+const flash=()=>{if(hasG&&!reduce)gsap.fromTo('#fl',{opacity:1},{opacity:0,duration:.7})};
+const render=()=>{
+  const n=$('#fName').value.trim()||'Your Name';
+  $('#pName').textContent=n;
+  $('#pIni').textContent=n.split(/\s+/).map(p=>p[0]).join('.').toUpperCase()+'.';
+  $('#pUrl').textContent=(n.split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g,'')||'you')+'.devfolio.site';
+  $('#pHead').textContent=$('#fHead').value||'Your headline';
+  $('#pRole').textContent=$('#fRole').value;
+  const sk=$('#pSk');sk.textContent='';
+  $('#fSkills').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,8).forEach(s=>{const e=document.createElement('span');e.textContent=s;sk.appendChild(e)});
+};
+['#fName','#fHead','#fRole','#fSkills'].forEach(s=>$(s).addEventListener('input',()=>{render();flash()}));
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));pv.style.setProperty('--a',b.dataset.c);flash()});
+$('#tp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tp button').forEach(x=>x.setAttribute('aria-pressed',x===b));pv.className='pview t-'+b.dataset.t;
+  if(hasG&&!reduce)gsap.from('#pv h6, #pv .hi, #pv .ro, #pv .sk span',{y:30,opacity:0,stagger:.05,duration:.6,ease:'power3.out'});flash()});
+render();
+
+/* cursor */
+if(fine&&!reduce){
+  document.body.classList.add('cc');
+  const cur=$('#cur'),dot=$('#dot');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;dot.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`});
+  const loop=()=>{cx+=(x-cx)*.16;cy+=(y-cy)*.16;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)};loop();
+  document.addEventListener('mouseover',e=>{const h=e.target.closest('[data-hover]');if(h){cur.classList.add('big');cur.firstElementChild.textContent=h.dataset.hover}});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hover]'))cur.classList.remove('big')});
+  /* magnetic pills */
+  $$('.pill,.ghost').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+  /* hero mouse parallax */
+  const sc=$('#scene');
+  addEventListener('mousemove',e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;$$('#scene [data-depth]').forEach(el=>{const d=+el.dataset.depth;el.style.translate=`${-dx*d}px ${-dy*d}px`})});
+  /* template tilt */
+  $$('.tc').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${dx*8}deg) rotateX(${-dy*8}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+}
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&typeof Lenis!=='undefined'){
+  lenis=new Lenis({lerp:.09});
+  if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+}
+
+/* page-transition style nav: curtain wipe then jump */
+const curtain=$('#curtain');
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');const t=$(id);if(!t)return;e.preventDefault();
+  const jump=()=>{if(lenis)lenis.scrollTo(t,{immediate:true});else t.scrollIntoView()};
+  if(!hasG||reduce){jump();return}
+  curtain.firstElementChild.textContent=a.textContent.trim();
+  gsap.timeline().set(curtain,{transformOrigin:'bottom',scaleY:0}).to(curtain,{scaleY:1,duration:.45,ease:'power3.in'}).add(()=>{jump();if(hasG)ScrollTrigger.refresh()}).set(curtain,{transformOrigin:'top'}).to(curtain,{scaleY:0,duration:.6,ease:'power3.out',delay:.08});
+}));
+
+if(hasG&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  /* intro */
+  gsap.set('#curtain',{scaleY:1});
+  const intro=gsap.timeline();
+  intro.from('#curtain b',{yPercent:110,duration:.7,ease:'power4.out'})
+       .to('#curtain',{scaleY:0,duration:.8,ease:'power4.inOut',delay:.25})
+       .from('#hero h1 .ln>span',{yPercent:110,duration:1,stagger:.1,ease:'power4.out'},'-=.4')
+       .from('#hero p, #hero .cta-row',{y:30,opacity:0,duration:.8,stagger:.1,ease:'power3.out'},'-=.7')
+       .from('.sheet',{x:-80,rotate:-20,opacity:0,duration:1.1,ease:'power3.out'},'-=1')
+       .from('.browser',{y:120,rotateX:25,opacity:0,duration:1.2,ease:'power3.out'},'-=.95')
+       .from('.chip',{scale:.6,opacity:0,stagger:.12,duration:.6,ease:'back.out(2)'},'-=.6');
+  /* hero scroll parallax */
+  gsap.to('.sheet',{yPercent:-30,rotate:-14,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.browser',{yPercent:-12,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#hero h1',{yPercent:30,opacity:.25,scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+  /* manifesto word highlight */
+  gsap.to('#mtext .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#mtext',start:'top 80%',end:'bottom 45%',scrub:true}});
+  gsap.from('#manifesto .grid>div',{y:50,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#manifesto .grid',start:'top 85%'}});
+  /* pinned horizontal steps on wide screens */
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:861px)',()=>{
+    const tr=$('#track');
+    gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#how',start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),pin:true,scrub:1,invalidateOnRefresh:true}});
+  });
+  /* section headings rise */
+  $$('#editor h2, #templates h2, #export h2, #how .head h2').forEach(h=>gsap.from(h,{y:80,opacity:0,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+  gsap.from('.app',{y:100,scale:.94,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.app',start:'top 90%'}});
+  gsap.from('.tc',{y:90,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#tg',start:'top 85%'}});
+  gsap.from('.tree',{x:60,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.tree',start:'top 85%'}});
+  gsap.from('#cta h2',{scale:.8,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'#cta',start:'top 75%'}});
+  gsap.to('.prog i',{width:'100%',duration:2,repeat:-1,ease:'power1.inOut',yoyo:true});
+}else{
+  curtain.style.display='none';
+  $$('#mtext .w').forEach(w=>w.style.opacity=1);
+}
+}
+</script>
+</body>
+</html>

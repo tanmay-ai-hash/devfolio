@@ -4,6 +4,10 @@
 
 ![The four DevFolio templates: Velocity, Grain, Orbit and Signal](docs/screenshots/00-cover-all-templates.png)
 
+**[Try it in your browser](https://tanmay-ai-hash.github.io/devfolio/)**
+
+> **You're on the `gh-pages` branch.** It adds a version that runs entirely in the browser, because GitHub Pages can't run Python. There are no accounts: portfolios are saved in your browser, and resumes are read on your device and never uploaded. The pages are at the top level, their scripts are in `web/`, and they use the same `site_templates/` as the Python app.
+
 ## Features
 
 - **Resume upload:** reads the name, email, skills, education and projects from a PDF to give you a head start.
