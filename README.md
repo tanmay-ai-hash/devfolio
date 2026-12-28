@@ -1,55 +1,186 @@
-# DevFolio v2: landing page demo
+<div align="center">
 
-A 3D landing page: a tree grows out of an abandoned basement, six sample designs circle it,
-and a laptop at the foot builds a site in front of you. Black, white and grey with one orange accent.
+<img src="docs/v2/banner.svg" alt="DevFolio v2. Resume to website, zero code." width="100%">
 
-This is a static demo. It has no sign-up, editor or export; those belong to the full DevFolio app on the
-[`main` branch](https://github.com/tanmay-ai-hash/devfolio/tree/main). The browser-only version is on
-[`gh-pages`](https://github.com/tanmay-ai-hash/devfolio/tree/gh-pages).
-The text in the designs is placeholder content.
+<p>
+<img alt="version: v2" src="https://img.shields.io/badge/version-v2-ff5a36?style=for-the-badge&labelColor=070707">
+<img alt="landing page: live demo" src="https://img.shields.io/badge/landing_page-live_demo-ff5a36?style=for-the-badge&labelColor=070707">
+<img alt="builder: in progress" src="https://img.shields.io/badge/builder-in_progress-555555?style=for-the-badge&labelColor=070707">
+<img alt="3D: Three.js" src="https://img.shields.io/badge/3D-Three.js-555555?style=for-the-badge&labelColor=070707">
+</p>
 
-## Run it
+**An end-to-end rework:** a new 3D landing page, six new designs, and a builder and backend being rebuilt from the ground up.
 
-It needs a web server (opening `index.html` straight from disk will not work):
+[🌳 The tree](#-the-spiral-tree) &nbsp;·&nbsp; [🚀 Landing page](#-the-new-landing-page) &nbsp;·&nbsp; [🎨 Designs](#-designs) &nbsp;·&nbsp; [✨ Overhaul](#-from-basic-to-enhanced) &nbsp;·&nbsp; [🛠️ Builder](#%EF%B8%8F-builder-and-backend-work-in-progress) &nbsp;·&nbsp; [▶️ Run it](#%EF%B8%8F-run-it)
+
+</div>
+
+> [!IMPORTANT]
+> **The builder is a work in progress.** This branch is a static demo of the landing page and designs. It has no sign-up, editor or export yet. The working v1 app is on [`main`](https://github.com/tanmay-ai-hash/devfolio/tree/main).
+
+## 🌳 The spiral tree
+
+https://github.com/user-attachments/assets/450319bf-40dd-415a-a476-a56651652f69
+
+<div align="center">
+
+**[▶ Watch in 1080p, 60 fps](docs/v2/spiral-tree.mp4)**
+
+</div>
+
+The centrepiece of v2. As you scroll, you travel down a living tree while the designs spiral around it.
+
+- **Built in code:** the trunk, furrowed bark, boughs, leaves and wires are all generated with Three.js. No downloaded 3D model.
+- **Alive:** pulses of data run along the glowing wires, and berries glow at the branch tips.
+- **A story:** particles gather into the tree, and the tree grows out of an abandoned basement with a laptop that builds a site in front of you.
+- **Clickable:** each floating screen opens into a live preview of that design.
+- **Adapts to your machine:** choose Fast or High quality.
+
+## 🚀 The new landing page
+
+The old landing page introduced a tool. The new one is an experience you scroll through.
+
+It takes its inspiration from **Site of the Year and Site of the Day** award winners, and a large amount of work and creativity went into it.
+
+```mermaid
+flowchart LR
+  A([Wordmark breaks<br>into particles]) --> B([A site made<br>from your resume]) --> C([Six designs circle<br>the tree]) --> D([The basement<br>and laptop]) --> E([Now build<br>yours])
+  style E fill:#ff5a36,stroke:#ff5a36,color:#0b0b0b
+```
+
+The details:
+
+- One visual language: black, white and grey with a single orange accent.
+- Glass navigation with a bead that follows your pointer.
+- Preview windows that grow out of the screen you click.
+- Wheel, touch and keyboard controls, plus direct links to a design (`?site=03`).
+- Respects reduced-motion settings, and falls back to a plain list without WebGL2.
+
+### Down in the basement
+
+<img src="docs/v2/basement.webp" alt="The laptop in the basement building a portfolio site" width="100%">
+
+## 🎨 Designs
+
+v1 called them *templates* and *themes*. v2 calls them **designs**, because each one is now a complete idea with its own layout, typography and motion. The text in them is placeholder content.
+
+| Velocity | Vinyl |
+| --- | --- |
+| ![Velocity design](docs/v2/design-01.jpg) | ![Vinyl design](docs/v2/design-02.jpg) |
+| A wide, slanted typeface that leans and stretches with your scroll speed. | A spinning record, with your work as a tracklist. |
+
+| Orbit | Signal |
+| --- | --- |
+| ![Orbit design](docs/v2/design-03.jpg) | ![Signal design](docs/v2/design-04.jpg) |
+| A planet made of grains, your skills circling it, clear glass panels. | An instrument panel with dot-matrix headlines and a terminal you can talk to. |
+
+| Reel | Blueprint |
+| --- | --- |
+| ![Reel design](docs/v2/design-05.jpg) | ![Blueprint design](docs/v2/design-06.jpg) |
+| A title sequence, a sideways strip of film and end credits. | A drawing set on a ruled grid, with a model you can drag to turn. |
+
+> [!TIP]
+> Run the demo and click any floating screen to open that design live.
+
+More designs are in the works.
+
+## ✨ From basic to enhanced
+
+The designs were overhauled end to end.
+
+| | v1 templates | v2 designs |
+| --- | --- | --- |
+| Count | 4 | 6, with more coming |
+| Idea | A styled page | A distinct concept for each |
+| Motion | Scroll effects | Motion that is part of the concept |
+| Interaction | Mostly reading | Things to play, drag and talk to |
+| Line-up | Velocity, Grain, Orbit, Signal | Velocity, Orbit and Signal redesigned; Vinyl, Reel and Blueprint new |
+
+### Before and after
+
+Open a design to compare.
+
+<details open>
+<summary><b>Velocity</b>: v1 → v2</summary>
+
+| v1 | v2 |
+| --- | --- |
+| ![Velocity in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/07-template-velocity.png) | ![Velocity in v2](docs/v2/design-01.jpg) |
+
+</details>
+
+<details>
+<summary><b>Orbit</b>: v1 → v2</summary>
+
+| v1 | v2 |
+| --- | --- |
+| ![Orbit in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png) | ![Orbit in v2](docs/v2/design-03.jpg) |
+
+</details>
+
+<details>
+<summary><b>Signal</b>: v1 → v2</summary>
+
+| v1 | v2 |
+| --- | --- |
+| ![Signal in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png) | ![Signal in v2](docs/v2/design-04.jpg) |
+
+</details>
+
+## 🛠️ Builder and backend: work in progress
+
+**The builder and backend are being worked on extensively.** The goal is a completely new application, not an update to the previous version.
+
+| Part | Status |
+| --- | --- |
+| Landing page | 🟢 Ready to view in this demo |
+| Six designs | 🟢 Ready to preview with placeholder content |
+| New builder | 🟠 In progress |
+| New backend | 🟠 In progress |
+| Accounts and export | ⚪ Not in v2 yet |
+
+Until then, **Log in**, **Build** and **Build your site** open a "Still growing" page.
+
+## ▶️ Run it
+
+You need Python and an internet connection (Three.js and the fonts load from their own servers).
 
 ```bash
 python serve.py
 ```
 
-Then open http://localhost:8002. Any static server works; this one stops the browser keeping old copies.
+Then open <http://localhost:8002>. Opening `index.html` straight from disk will not work. Any static web server does.
 
-## Publish it
+### Publish it
 
-No build step. All paths are relative, so it works from the root of a site or from any folder in it.
+There is no build step, and all paths are relative.
 
-- **GitHub Pages:** in Settings → Pages choose "Deploy from a branch", `v2`, `/ (root)`.
-- **Inside another site:** copy the folder in (for example to `/demos/devfolio/`) and link to it.
+- **GitHub Pages:** Settings → Pages → "Deploy from a branch", `v2`, `/ (root)`.
+- **Inside another site:** copy the folder in and link to it.
 - **In a frame:** give it the full window, because it takes over scrolling.
 
-```html
-<iframe src="/demos/devfolio/" title="DevFolio demo" style="width:100%;height:100vh;border:0"></iframe>
-```
-
-## What is where
+## 🗂️ Project layout
 
 | Path | What it holds |
-|---|---|
-| `index.html` | The page |
-| `canopy/main.js` | Navigation, buttons, preview window |
-| `canopy/scene.js` and the other scripts | The 3D scene |
-| `canopy/canopy.css` | All styling |
-| `previews/` | The six designs, filled with placeholder content |
+| --- | --- |
+| `index.html` | The landing page |
+| `canopy/tree.js` | The spiral tree |
+| `canopy/scene.js` | Camera, scrolling and the journey |
+| `canopy/basement.js` | The basement and laptop |
+| `canopy/main.js` | Navigation, buttons, preview window, `CONTACT` and `LINKS` settings |
+| `canopy/canopy.css` | Styling |
+| `previews/` | The six designs |
+| `wip.html` | The "Still growing" page |
 | `serve.py` | Local server |
 
-## Links
+## 🧱 Built with
 
-- **Contact** opens a pop-up. Edit `CONTACT` at the top of `canopy/main.js`.
-- **Log in**, **Build** and **Build your site** open `wip.html`. Change `LINKS` in the same place once they work.
+[Three.js](https://threejs.org) (MIT), plain JavaScript, HTML and CSS. Fonts: Switzer, Boska and General Sans from [Fontshare](https://www.fontshare.com); Share Tech Mono, Archivo, Bricolage Grotesque, Doto, JetBrains Mono, Big Shoulders Display, Inter Tight, Familjen Grotesk and DM Mono from Google Fonts.
 
-## Uses
+## 🏆 Credits
 
-Loaded from their own servers when the page opens: [Three.js](https://threejs.org) (MIT),
-Switzer, Boska and General Sans from [Fontshare](https://www.fontshare.com); Share Tech Mono, Archivo,
-Bricolage Grotesque, Doto, JetBrains Mono, Big Shoulders
-Display, Inter Tight, Familjen Grotesk and DM Mono from Google Fonts.
-The scene needs WebGL2; without it the page shows the plain list of designs.
+<div align="center">
+
+**Designed and built by Tanmay Sahoo.**
+
+</div>
