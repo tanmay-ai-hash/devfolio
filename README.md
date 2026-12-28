@@ -1,77 +1,109 @@
-# DevFolio
+<div align="center">
 
-**Your resume, but alive.** DevFolio turns a student's PDF resume into an animated portfolio website, with no code. Upload a resume, edit the details beside a live preview, pick a template, and download the finished site as plain files you can host anywhere.
+<a href="https://tanmay-ai-hash.github.io/devfolio/v2/"><img src="docs/media/banner.svg" alt="DevFolio. Resume to website, zero code." width="100%"></a>
 
-![The four DevFolio templates: Velocity, Grain, Orbit and Signal](docs/screenshots/00-cover-all-templates.png)
+**Turn a PDF resume into an animated portfolio website, without writing code.**
+
+[![v1](https://img.shields.io/badge/v1-phasing_out-8a6d1d?style=flat-square)](https://tanmay-ai-hash.github.io/devfolio/)
+[![v2](https://img.shields.io/badge/v2-in_progress-ff5a36?style=flat-square)](https://tanmay-ai-hash.github.io/devfolio/v2/)
+![Last commit](https://img.shields.io/github/last-commit/tanmay-ai-hash/devfolio?style=flat-square&color=555555)
+
+[**Try the builder**](https://tanmay-ai-hash.github.io/devfolio/) &nbsp;·&nbsp; [**See v2**](https://tanmay-ai-hash.github.io/devfolio/v2/) &nbsp;·&nbsp; [Documentation](#overview) &nbsp;·&nbsp; [What's new](#version-2)
+
+</div>
+
+> [!IMPORTANT]
+> **DevFolio is moving to v2.** v1 is being phased out and gets no new features. It is still the version that builds and downloads a site today.
+
+## Contents
+
+[Overview](#overview) · [Demo](#demo) · [How it works](#how-it-works) · [Features](#features) · [Templates](#templates) · [Architecture](#architecture) · [Quick start](#quick-start) · [Limits](#limits) · [Version 2](#version-2)
+
+## Overview
+
+DevFolio is a portfolio builder for students. It reads your resume, fills in your details, and lets you edit them beside a live preview. The result downloads as plain HTML, CSS and JavaScript that you can host anywhere.
+
+## Demo
+
+<a href="docs/media/v1.mp4"><img src="docs/media/v1.webp" alt="DevFolio v1: the landing page, then the editor switching between four templates" width="100%"></a>
+
+<p align="center"><sub>DevFolio v1: landing page, editor and templates &nbsp;·&nbsp; <a href="docs/media/v1.mp4">watch as video</a></sub></p>
+
+## How it works
+
+```mermaid
+flowchart LR
+  A([Upload resume]) --> B([Edit with live preview]) --> C([Pick a template]) --> D([Download zip]) --> E([Host anywhere])
+```
 
 ## Features
 
-- **Resume upload:** reads the name, email, skills, education and projects from a PDF to give you a head start.
-- **Live preview:** the real site updates beside the form shortly after you stop typing.
-- **Four animated templates:** switch between them at any time without losing your content.
-- **Styling:** five accent colours plus a custom one, project photos, and switches for the Projects, Education and Skills sections.
-- **Autosave:** changes save on their own, with a status light and automatic retry.
-- **Several portfolios per account:** create, rename, duplicate and delete them from a dashboard.
-- **Zip export:** `index.html`, CSS, JavaScript and photos, with hosting instructions inside.
+| Feature | What you get |
+| :-- | :-- |
+| **Resume upload** | Name, email, skills, education and projects read from your PDF |
+| **Live preview** | The real site updates as you type |
+| **Styling** | Five accent colours plus a custom one, project photos, section switches |
+| **Autosave** | Changes save on their own |
+| **Dashboard** | Several portfolios per account: create, rename, duplicate, delete |
+| **Export** | A zip with your site and hosting instructions |
 
-| Template | Look |
-| --- | --- |
-| Velocity | Huge type, a moving banner that speeds up as you scroll, custom cursor |
-| Grain | Magazine layout with serif type on a paper texture |
-| Orbit | Deep space, with a planet in your accent colour and glass cards |
-| Signal | A terminal window with typed text, using no animation libraries |
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/03-editor-live-preview.png" alt="Editor with live preview" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/04-resume-filled.png" alt="Form filled in from a resume" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>Editor with live preview</sub></td>
+<td align="center"><sub>Filled in from a resume</sub></td>
+</tr>
+</table>
 
-## Screenshots
+## Templates
 
-| Landing page | Editor with live preview |
-| --- | --- |
-| ![Landing page with the headline "Your resume, but alive."](docs/screenshots/01-landing-page.png) | ![Form on the left, live site on the right](docs/screenshots/03-editor-live-preview.png) |
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/07-template-velocity.png" alt="Velocity template" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/08-template-grain.png" alt="Grain template" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><b>Velocity</b><br><sub>Huge type that moves with your scroll</sub></td>
+<td align="center"><b>Grain</b><br><sub>A magazine layout on paper</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/09-template-orbit.png" alt="Orbit template" width="100%"></td>
+<td><img src="docs/screenshots/10-template-signal.png" alt="Signal template" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><b>Orbit</b><br><sub>A planet in deep space, with glass cards</sub></td>
+<td align="center"><b>Signal</b><br><sub>A terminal, for developers</sub></td>
+</tr>
+</table>
 
-| Filled in from a resume | Style tab |
-| --- | --- |
-| ![Skills, projects and education filled in from a PDF](docs/screenshots/04-resume-filled.png) | ![Accent colours and template picker](docs/screenshots/05-style-tab.png) |
+## Architecture
 
-| Velocity | Grain |
-| --- | --- |
-| ![Velocity template](docs/screenshots/07-template-velocity.png) | ![Grain template](docs/screenshots/08-template-grain.png) |
-
-| Orbit | Signal |
-| --- | --- |
-| ![Orbit template](docs/screenshots/09-template-orbit.png) | ![Signal template](docs/screenshots/10-template-signal.png) |
-
-<details>
-<summary>More screenshots</summary>
-
-| Dashboard | Projects section of a generated site |
-| --- | --- |
-| ![Dashboard with three portfolios](docs/screenshots/02-dashboard.png) | ![Selected work section](docs/screenshots/06-projects-section.png) |
-
-| Phone: landing | Phone: editor |
-| --- | --- |
-| ![Landing page on a phone](docs/screenshots/11-phone-landing.png) | ![Editor on a phone](docs/screenshots/12-phone-editor.png) |
-
-</details>
-
-The portfolios in the screenshots are sample content.
-
-## Tech stack
+```mermaid
+flowchart LR
+  B[Browser<br>editor + preview] -->|form data| F[FastAPI]
+  F --> R[Renderer<br>Jinja2]
+  F --> P[Resume parser<br>pdfplumber]
+  F --> D[(SQLite)]
+  R --> B
+  R --> Z[Zip export]
+```
 
 | Layer | Tools |
-| --- | --- |
-| Back end | Python, FastAPI, Uvicorn, Pydantic |
-| Database | SQLite through SQLAlchemy |
-| Pages and generated sites | Jinja2 |
-| Login | bcrypt password hashes, JWT in an httpOnly cookie |
-| Resume reading | pdfplumber and rules (not AI) |
-| Front end | HTML, CSS, plain JavaScript |
-| Animation | GSAP, ScrollTrigger, Lenis |
+| :-- | :-- |
+| Back end | Python, FastAPI, Pydantic |
+| Data | SQLite, SQLAlchemy |
+| Front end | HTML, CSS, JavaScript, GSAP, Lenis |
+| Security | bcrypt password hashes, httpOnly login cookie |
 | Tests | pytest |
 
-## Run it locally
+The [online version](https://tanmay-ai-hash.github.io/devfolio/) runs entirely in your browser: no account, and your resume is never uploaded.
 
-You need Python 3.11 or newer and an internet connection for the packages, fonts and animation libraries.
+## Quick start
 
-### Windows (PowerShell)
+Needs Python 3.11 or newer.
 
 ```powershell
 python -m venv .venv
@@ -81,96 +113,59 @@ copy .env.example .env
 uvicorn app.main:app --reload
 ```
 
-If PowerShell refuses to activate, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+Open <http://127.0.0.1:8000>. On macOS or Linux, tests, demo login and security notes: see the [full guide](docs/V1.md).
 
-### macOS and Linux
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-uvicorn app.main:app --reload
-```
-
-Then open <http://127.0.0.1:8000>. Sign up, or log in with the demo account:
-
-| Email | Password |
-| --- | --- |
-| `demo@example.com` | `demo1234` |
-
-To try the resume upload, choose [`docs/sample-resume.pdf`](docs/sample-resume.pdf) in the editor.
-
-The database, `devfolio.db`, is created on the first start with three sample portfolios. To start fresh, stop the server and delete that file. This erases every account and portfolio in it.
-
-## Tests
-
-With the virtual environment active:
-
-```bash
-pytest -q
-```
-
-The 26 tests cover accounts, access rules, saving, export, uploads, the resume parser and error pages. They use a temporary database, so your own data is never touched.
-
-## How it works
-
-1. The editor collects the form into one JSON object and sends it to `POST /api/preview`.
-2. Pydantic checks the data, and Jinja2 fills in the chosen template.
-3. The finished page is shown in the preview frame.
-4. Export uses the same renderer, so the download matches the preview.
-
-Portfolio content is stored as JSON, so a new field needs no database change.
-
-### Project layout
-
-```
-app/main.py             routes, demo data, error pages
-app/auth.py             password hashing and login token
-app/models.py           database tables
-app/schemas.py          the fields a portfolio can contain
-app/services/           renderer, zip exporter, resume parser
-app/templates/          DevFolio's own pages
-app/static/             CSS and the editor script
-site_templates/<name>/  one folder per portfolio design
-tests/                  pytest suite
-docs/                   screenshots and a sample resume
-```
-
-With the server running, interactive API docs are at `/docs`.
-
-### Add a template
-
-1. Copy `site_templates/velocity` to a new folder, using a lowercase name.
-2. Edit `schema.json`, `layout.html`, `style.css` and `motion.js`. Keep the `{% if inline %}` blocks, because the preview and the export both need them.
-3. Restart the server. The template appears in the editor on its own.
-4. For its small picture in the editor, add a `.th-<name>` style to `app/static/editor.css`.
-
-## Security
-
-- Passwords are stored as salted bcrypt hashes.
-- The login cookie can't be read by page scripts and expires after 7 days.
-- Each portfolio can only be opened, changed or exported by its owner.
-- Photos are checked by their contents, limited to 3 MB and saved under random names.
-
-### Before you put it online
-
-DevFolio is a working prototype for local use. Before hosting it:
-
-1. Set `SECRET_KEY` in `.env` to a long random value. The one in `.env.example` is public.
-2. Remove the demo account, because its password is public.
-3. Serve it over HTTPS and mark the login cookie as `Secure`.
-4. Add a limit on login attempts, CSRF tokens and a size limit for resume uploads.
-5. Allow only `http` and `https` project links.
-
-## Known limits
+## Limits
 
 - The resume parser works best on simple, one-column resumes. Scanned PDFs can't be read.
-- A `|` typed inside a project or education line splits it in the wrong place.
 - There is no password reset or email verification.
-- Generated sites need internet for their fonts, and for the animations in Velocity, Grain and Orbit.
-- Uploaded photos can be viewed by anyone with the link, and stay on disk after their portfolio is deleted.
+- It is a working prototype. Read [before you put it online](docs/V1.md#before-you-put-it-online).
 
-## Credits
+---
 
-Built by Tanmay Sahoo in collaboration with a teammate for a college mini-project.
+## Version 2
+
+A rebuild from the ground up: a new 3D landing page, six new designs, and a new builder and backend.
+
+https://github.com/user-attachments/assets/450319bf-40dd-415a-a476-a56651652f69
+
+<p align="center"><a href="https://tanmay-ai-hash.github.io/devfolio/v2/"><b>Open v2 →</b></a> &nbsp;·&nbsp; <a href="https://github.com/tanmay-ai-hash/devfolio/tree/v2">Source</a></p>
+
+### What changes
+
+| | v1 | v2 |
+| :-- | :-- | :-- |
+| Landing page | Introduces a tool | A 3D journey down a living tree |
+| Designs | 4 templates | 6 designs, with more coming |
+| Motion | Scroll effects | Part of each design's concept |
+| Line-up | Velocity, Grain, Orbit, Signal | Velocity, Orbit, Signal redesigned; Vinyl, Reel, Blueprint new |
+
+### Before and after
+
+<table>
+<tr><th>v1</th><th>v2</th></tr>
+<tr><td width="50%"><img src="docs/screenshots/07-template-velocity.png" alt="Velocity in v1" width="100%"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-01.jpg" alt="Velocity in v2" width="100%"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/09-template-orbit.png" alt="Orbit in v1" width="100%"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-03.jpg" alt="Orbit in v2" width="100%"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/10-template-signal.png" alt="Signal in v1" width="100%"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-04.jpg" alt="Signal in v2" width="100%"></td></tr>
+</table>
+
+### New designs
+
+<table>
+<tr><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-02.jpg" alt="Vinyl" width="100%"></td><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-05.jpg" alt="Reel" width="100%"></td><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-06.jpg" alt="Blueprint" width="100%"></td></tr>
+<tr><td align="center"><b>Vinyl</b></td><td align="center"><b>Reel</b></td><td align="center"><b>Blueprint</b></td></tr>
+</table>
+
+### Status
+
+| Part | State |
+| :-- | :-- |
+| Landing page | 🟢 Live |
+| Six designs (placeholder content) | 🟢 Live |
+| Builder and backend | 🟠 In progress |
+| Accounts and export | ⚪ Not started |
+| v1 retirement | ⚪ Once v2 can build and export |
+
+---
+
+<p align="center"><sub>Made by Tanmay Sahoo as part of a two-person college mini project, and built with Claude, an AI assistant.</sub></p>

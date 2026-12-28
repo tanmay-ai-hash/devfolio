@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="DevFolio v2. Resume to website, zero code.">
+<style>
+  .w{font:italic 700 150px Georgia,'Times New Roman',serif;fill:#f2f2f0}
+  .t{font:600 26px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#a3a3a3;letter-spacing:6px}
+  .b{fill:none;stroke:#e8e8e8;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 14;animation:flow 3s linear infinite}
+  .o{stroke:#ff5a36;stroke-width:3;animation-duration:2s}
+  .rise{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .late{animation-delay:.5s}
+  .dot{fill:#ff5a36;animation:blink 1.8s ease-in-out infinite}
+  @keyframes flow{to{stroke-dashoffset:-160}}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}}
+  @keyframes blink{50%{opacity:.2}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="340" rx="22" fill="#070707"/>
+<path class="b" d="M1010 360C900 300 1120 250 1010 190S900 90 1010 -20"/>
+<path class="b o" d="M1010 360C1120 300 900 250 1010 190S1120 90 1010 -20"/>
+<path class="b" d="M1010 360C950 280 1070 230 1010 150S960 60 1010 -20"/>
+<circle class="dot" cx="1068" cy="108" r="6"/><circle class="dot" cx="942" cy="232" r="5" style="animation-delay:.6s"/>
+<g class="rise"><text class="w" x="70" y="195">Devfolio</text></g>
+<g class="rise late"><text class="t" x="78" y="265">RESUME TO WEBSITE · ZERO CODE</text><circle class="dot" cx="86" cy="62" r="8"/></g>
+</svg>
