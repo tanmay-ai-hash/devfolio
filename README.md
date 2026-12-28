@@ -1,22 +1,21 @@
 <div align="center">
 
-<img src="docs/v2/banner.svg" alt="DevFolio v2. Resume to website, zero code." width="100%">
+<a href="https://tanmay-ai-hash.github.io/devfolio/v2/"><img src="docs/v2/banner.svg" alt="DevFolio v2. Resume to website, zero code." width="100%"></a>
 
-<p>
-<a href="#from-basic-to-enhanced"><img alt="version: v2" src="https://img.shields.io/badge/version-v2-ff5a36?style=for-the-badge&labelColor=070707"></a>
-<a href="#run-it"><img alt="landing page: live demo" src="https://img.shields.io/badge/landing_page-live_demo-ff5a36?style=for-the-badge&labelColor=070707"></a>
-<a href="#builder-and-backend-work-in-progress"><img alt="builder: in progress" src="https://img.shields.io/badge/builder-in_progress-555555?style=for-the-badge&labelColor=070707"></a>
-<a href="#the-spiral-tree"><img alt="3D: Three.js" src="https://img.shields.io/badge/3D-Three.js-555555?style=for-the-badge&labelColor=070707"></a>
-</p>
+**An end-to-end rework of DevFolio:** a new 3D landing page, six new designs, and a builder and backend being rebuilt from the ground up.
 
-**An end-to-end rework:** a new 3D landing page, six new designs, and a builder and backend being rebuilt from the ground up.
+[![landing page: live](https://img.shields.io/badge/landing_page-live-ff5a36?style=flat-square)](https://tanmay-ai-hash.github.io/devfolio/v2/)
+[![builder: in progress](https://img.shields.io/badge/builder-in_progress-555555?style=flat-square)](#status)
+[![v1: phasing out](https://img.shields.io/badge/v1-phasing_out-8a6d1d?style=flat-square)](https://github.com/tanmay-ai-hash/devfolio/tree/main)
 
-[The tree](#the-spiral-tree) &nbsp;·&nbsp; [Landing page](#the-new-landing-page) &nbsp;·&nbsp; [Designs](#designs) &nbsp;·&nbsp; [Overhaul](#from-basic-to-enhanced) &nbsp;·&nbsp; [Builder](#builder-and-backend-work-in-progress) &nbsp;·&nbsp; [Run it](#run-it)
+[**Open the live site →**](https://tanmay-ai-hash.github.io/devfolio/v2/)
+
+[The tree](#the-spiral-tree) · [Landing page](#the-new-landing-page) · [Designs](#designs) · [v1 vs v2](#v1-vs-v2) · [Status](#status) · [Run it](#run-it)
 
 </div>
 
 > [!IMPORTANT]
-> **The builder is a work in progress.** This branch is a static demo of the landing page and designs. It has no sign-up, editor or export yet. The working v1 app is on [`main`](https://github.com/tanmay-ai-hash/devfolio/tree/main).
+> **The builder is a work in progress.** v2 is a static preview of the landing page and designs, with no sign-up, editor or export yet. To build a site today, use [v1](https://tanmay-ai-hash.github.io/devfolio/).
 
 ## The spiral tree
 
@@ -82,11 +81,9 @@ v1 called them *templates* and *themes*. v2 calls them **designs**, because each
 | A title sequence, a sideways strip of film and end credits. | A drawing set on a ruled grid, with a model you can drag to turn. |
 
 > [!TIP]
-> Run the demo and click any floating screen to open that design live.
+> On the [live site](https://tanmay-ai-hash.github.io/devfolio/v2/), click any floating screen to open that design. More designs are in the works.
 
-More designs are in the works.
-
-## From basic to enhanced
+## v1 vs v2
 
 The designs were overhauled end to end.
 
@@ -106,19 +103,16 @@ The designs were overhauled end to end.
 | **Orbit** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png" alt="Orbit in v1" width="1600" height="900"> | <img src="docs/v2/design-03.jpg" alt="Orbit in v2" width="1280" height="720"> |
 | **Signal** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png" alt="Signal in v1" width="1600" height="900"> | <img src="docs/v2/design-04.jpg" alt="Signal in v2" width="1280" height="720"> |
 
-## Builder and backend: work in progress
+## Status
 
-**The builder and backend are being worked on extensively.** The goal is a completely new application, not an update to the previous version.
+| Part | State |
+| :-- | :-- |
+| Landing page | 🟢 Live |
+| Six designs (placeholder content) | 🟢 Live |
+| New builder and backend | 🟠 In progress |
+| Accounts and export | ⚪ Not started |
 
-| Part | Status |
-| --- | --- |
-| Landing page | 🟢 Ready to view in this demo |
-| Six designs | 🟢 Ready to preview with placeholder content |
-| New builder | 🟠 In progress |
-| New backend | 🟠 In progress |
-| Accounts and export | ⚪ Not in v2 yet |
-
-Until then, **Log in**, **Build** and **Build your site** open a "Still growing" page.
+The goal is a completely new application, not an update to v1. Until it is ready, **Log in**, **Build** and **Build your site** open a "Still growing" page.
 
 ## Run it
 
@@ -134,7 +128,7 @@ Then open <http://localhost:8002>. Opening `index.html` straight from disk will 
 
 There is no build step, and all paths are relative.
 
-- **GitHub Pages:** Settings → Pages → "Deploy from a branch", `v2`, `/ (root)`.
+- **GitHub Pages:** the live copy is served from the `v2/` folder of the `gh-pages` branch.
 - **Inside another site:** copy the folder in and link to it.
 - **In a frame:** give it the full window, because it takes over scrolling.
 
