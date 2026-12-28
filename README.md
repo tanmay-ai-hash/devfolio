@@ -25,16 +25,15 @@ DevFolio is a portfolio builder for students. It reads your resume, fills in you
 
 ## Demo
 
-<a href="docs/media/v1.mp4"><img src="docs/media/v1.webp" alt="DevFolio v1: the landing page, then the editor switching between four templates" width="100%"></a>
+<a href="docs/media/v1.mp4"><img src="docs/screenshots/01-landing-page.png" alt="Play the DevFolio v1 demo video" width="1600" height="900"></a>
 
-<p align="center"><sub>DevFolio v1: landing page, editor and templates &nbsp;·&nbsp; <a href="docs/media/v1.mp4">watch as video</a></sub></p>
+<p align="center"><sub>DevFolio v1: landing page, editor and templates &nbsp;·&nbsp; <a href="docs/media/v1.mp4">▶ watch the 27-second video</a></sub></p>
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A([Upload resume]) --> B([Edit with live preview]) --> C([Pick a template]) --> D([Download zip]) --> E([Host anywhere])
-```
+| 1. Upload | 2. Edit | 3. Pick | 4. Download |
+| :-: | :-: | :-: | :-: |
+| Your PDF resume | Beside a live preview | A template | A zip you can host anywhere |
 
 ## Features
 
@@ -49,8 +48,8 @@ flowchart LR
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/03-editor-live-preview.png" alt="Editor with live preview" width="100%"></td>
-<td width="50%"><img src="docs/screenshots/04-resume-filled.png" alt="Form filled in from a resume" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/03-editor-live-preview.png" alt="Editor with live preview" width="1600" height="900"></td>
+<td width="50%"><img src="docs/screenshots/04-resume-filled.png" alt="Form filled in from a resume" width="1600" height="900"></td>
 </tr>
 <tr>
 <td align="center"><sub>Editor with live preview</sub></td>
@@ -62,16 +61,16 @@ flowchart LR
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/07-template-velocity.png" alt="Velocity template" width="100%"></td>
-<td width="50%"><img src="docs/screenshots/08-template-grain.png" alt="Grain template" width="100%"></td>
+<td width="50%"><img src="docs/screenshots/07-template-velocity.png" alt="Velocity template" width="1600" height="900"></td>
+<td width="50%"><img src="docs/screenshots/08-template-grain.png" alt="Grain template" width="1600" height="900"></td>
 </tr>
 <tr>
 <td align="center"><b>Velocity</b><br><sub>Huge type that moves with your scroll</sub></td>
 <td align="center"><b>Grain</b><br><sub>A magazine layout on paper</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/09-template-orbit.png" alt="Orbit template" width="100%"></td>
-<td><img src="docs/screenshots/10-template-signal.png" alt="Signal template" width="100%"></td>
+<td><img src="docs/screenshots/09-template-orbit.png" alt="Orbit template" width="1600" height="900"></td>
+<td><img src="docs/screenshots/10-template-signal.png" alt="Signal template" width="1600" height="900"></td>
 </tr>
 <tr>
 <td align="center"><b>Orbit</b><br><sub>A planet in deep space, with glass cards</sub></td>
@@ -81,15 +80,7 @@ flowchart LR
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  B[Browser<br>editor + preview] -->|form data| F[FastAPI]
-  F --> R[Renderer<br>Jinja2]
-  F --> P[Resume parser<br>pdfplumber]
-  F --> D[(SQLite)]
-  R --> B
-  R --> Z[Zip export]
-```
+The browser sends the form to FastAPI. Jinja2 renders the preview, and the same renderer builds the zip, so the download matches what you saw.
 
 | Layer | Tools |
 | :-- | :-- |
@@ -144,15 +135,15 @@ https://github.com/user-attachments/assets/450319bf-40dd-415a-a476-a56651652f69
 
 <table>
 <tr><th>v1</th><th>v2</th></tr>
-<tr><td width="50%"><img src="docs/screenshots/07-template-velocity.png" alt="Velocity in v1" width="100%"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-01.jpg" alt="Velocity in v2" width="100%"></td></tr>
-<tr><td width="50%"><img src="docs/screenshots/09-template-orbit.png" alt="Orbit in v1" width="100%"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-03.jpg" alt="Orbit in v2" width="100%"></td></tr>
-<tr><td width="50%"><img src="docs/screenshots/10-template-signal.png" alt="Signal in v1" width="100%"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-04.jpg" alt="Signal in v2" width="100%"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/07-template-velocity.png" alt="Velocity in v1" width="1600" height="900"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-01.jpg" alt="Velocity in v2" width="1280" height="720"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/09-template-orbit.png" alt="Orbit in v1" width="1600" height="900"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-03.jpg" alt="Orbit in v2" width="1280" height="720"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/10-template-signal.png" alt="Signal in v1" width="1600" height="900"></td><td width="50%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-04.jpg" alt="Signal in v2" width="1280" height="720"></td></tr>
 </table>
 
 ### New designs
 
 <table>
-<tr><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-02.jpg" alt="Vinyl" width="100%"></td><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-05.jpg" alt="Reel" width="100%"></td><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-06.jpg" alt="Blueprint" width="100%"></td></tr>
+<tr><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-02.jpg" alt="Vinyl" width="1280" height="720"></td><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-05.jpg" alt="Reel" width="1280" height="720"></td><td width="33%"><img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/v2/docs/v2/design-06.jpg" alt="Blueprint" width="1280" height="720"></td></tr>
 <tr><td align="center"><b>Vinyl</b></td><td align="center"><b>Reel</b></td><td align="center"><b>Blueprint</b></td></tr>
 </table>
 
