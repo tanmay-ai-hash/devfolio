@@ -60,7 +60,7 @@ The details:
 
 ### Down in the basement
 
-<img src="docs/v2/basement.webp" alt="The laptop in the basement building a portfolio site" width="100%">
+<img src="docs/v2/basement.jpg" alt="The laptop in the basement, at the foot of the tree" width="1280" height="720">
 
 ## Designs
 
@@ -68,17 +68,17 @@ v1 called them *templates* and *themes*. v2 calls them **designs**, because each
 
 | Velocity | Vinyl |
 | --- | --- |
-| ![Velocity design](docs/v2/design-01.jpg) | ![Vinyl design](docs/v2/design-02.jpg) |
+| <img src="docs/v2/design-01.jpg" alt="Velocity design" width="1280" height="720"> | <img src="docs/v2/design-02.jpg" alt="Vinyl design" width="1280" height="720"> |
 | A wide, slanted typeface that leans and stretches with your scroll speed. | A spinning record, with your work as a tracklist. |
 
 | Orbit | Signal |
 | --- | --- |
-| ![Orbit design](docs/v2/design-03.jpg) | ![Signal design](docs/v2/design-04.jpg) |
+| <img src="docs/v2/design-03.jpg" alt="Orbit design" width="1280" height="720"> | <img src="docs/v2/design-04.jpg" alt="Signal design" width="1280" height="720"> |
 | A planet made of grains, your skills circling it, clear glass panels. | An instrument panel with dot-matrix headlines and a terminal you can talk to. |
 
 | Reel | Blueprint |
 | --- | --- |
-| ![Reel design](docs/v2/design-05.jpg) | ![Blueprint design](docs/v2/design-06.jpg) |
+| <img src="docs/v2/design-05.jpg" alt="Reel design" width="1280" height="720"> | <img src="docs/v2/design-06.jpg" alt="Blueprint design" width="1280" height="720"> |
 | A title sequence, a sideways strip of film and end credits. | A drawing set on a ruled grid, with a model you can drag to turn. |
 
 > [!TIP]
@@ -102,9 +102,9 @@ The designs were overhauled end to end.
 
 | | v1 | v2 |
 | --- | --- | --- |
-| **Velocity** | ![Velocity in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/07-template-velocity.png) | ![Velocity in v2](docs/v2/design-01.jpg) |
-| **Orbit** | ![Orbit in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png) | ![Orbit in v2](docs/v2/design-03.jpg) |
-| **Signal** | ![Signal in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png) | ![Signal in v2](docs/v2/design-04.jpg) |
+| **Velocity** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/07-template-velocity.png" alt="Velocity in v1" width="1600" height="900"> | <img src="docs/v2/design-01.jpg" alt="Velocity in v2" width="1280" height="720"> |
+| **Orbit** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png" alt="Orbit in v1" width="1600" height="900"> | <img src="docs/v2/design-03.jpg" alt="Orbit in v2" width="1280" height="720"> |
+| **Signal** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png" alt="Signal in v1" width="1600" height="900"> | <img src="docs/v2/design-04.jpg" alt="Signal in v2" width="1280" height="720"> |
 
 ## Builder and backend: work in progress
 
