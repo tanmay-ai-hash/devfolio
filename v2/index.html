@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>DevFolio · Turn your resume into a portfolio site</title>
+<meta name="description" content="Climb a living tree of portfolio designs. A demo of DevFolio, which turns a resume into an animated personal website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@500,600,700,800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@701&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="canopy/canopy.css?v=4">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="canopy/data.js">
+<link rel="modulepreload" href="canopy/pixels.js?v=3">
+<link rel="modulepreload" href="canopy/pixelstore.js?v=3">
+<link rel="modulepreload" href="canopy/scene.js?v=3">
+<link rel="modulepreload" href="canopy/tree.js?v=2">
+<link rel="modulepreload" href="canopy/textures.js?v=2">
+<link rel="modulepreload" href="canopy/particles.js">
+<link rel="modulepreload" href="canopy/wordmark.js">
+<link rel="modulepreload" href="canopy/drips.js">
+<link rel="modulepreload" href="canopy/basement.js?v=3">
+<link rel="modulepreload" href="canopy/studio.js?v=2">
+<link rel="modulepreload" href="canopy/ruin.js">
+<link rel="modulepreload" href="canopy/screens.js">
+<link rel="modulepreload" href="canopy/post.js?v=2">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Reflector.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js">
+<script type="module" src="canopy/main.js?v=3"></script>
+</head>
+<body data-at="start">
+<canvas id="gl" aria-label="Design screens circling a tree. Scroll or use arrow keys to move between them."></canvas>
+<div id="loading" role="status" aria-label="Loading Devfolio">
+  <p class="ld-word" aria-hidden="true">Devfolio</p>
+  <i class="ld-line" aria-hidden="true"></i>
+</div>
+<div id="grain" aria-hidden="true"></div>
+
+<button type="button" class="logo" data-go="-1">Devfolio</button>
+
+<nav class="nav glass" aria-label="Main">
+  <i class="bead" aria-hidden="true"></i>
+  <button type="button" data-go="0" data-nav="work">Designs</button>
+  <button type="button" data-link="build" data-nav="end">Build</button>
+  <button type="button" data-link="contact">Contact</button>
+  <button type="button" data-link="login">Log in</button>
+</nav>
+
+<main>
+  <section id="hero">
+    <h1>DevFolio. Turn your resume into a portfolio website</h1>
+    <div class="intro">
+      <p class="lead">Resume to website. Zero code.</p>
+      <p class="acts">
+        <button type="button" class="act" data-go="0" data-label="See the designs">See the designs</button>
+        <button type="button" class="act ghost" data-link="build" data-label="Build your site">Build your site</button>
+      </p>
+    </div>
+    <button type="button" class="cue" data-go="0">Scroll to find out more</button>
+  </section>
+
+  <section id="about" aria-labelledby="about-t">
+    <h2 id="about-t">
+      <span class="ln"><span>A portfolio site,</span></span>
+      <span class="ln"><span>made from</span></span>
+      <span class="ln"><span><em>your resume.</em></span></span>
+    </h2>
+    <p>
+      <span class="ln"><span>For students. Upload your resume,</span></span>
+      <span class="ln"><span>pick a design and download the site.</span></span>
+    </p>
+  </section>
+
+  <section id="outro">
+    <h2>Now build<br>yours</h2>
+    <div>
+      <p class="lead">Your resume goes in, your site comes out</p>
+      <p class="acts">
+        <button type="button" class="act" data-link="build" data-label="Build your site">Build your site</button>
+      </p>
+    </div>
+  </section>
+  <section id="list" hidden>
+    <h2>All designs</h2>
+    <div id="cards"></div>
+  </section>
+</main>
+
+<div id="bar" aria-hidden="true"><i id="thumb"></i></div>
+<footer><span id="counter"></span></footer>
+
+<button type="button" class="top glass" data-go="-1" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <span aria-hidden="true">Back to top</span>
+</button>
+
+<div class="motion glass" role="group" aria-label="Animation quality">
+  <i class="knob" aria-hidden="true"></i>
+  <button type="button" data-q="fast" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Fast
+  </button>
+  <button type="button" data-q="high" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6.5L20.5 12 14 14.5 12 21l-2-6.5L3.5 12 10 9.5z"/></svg>High
+  </button>
+</div>
+<p class="sr" id="say" aria-live="polite"></p>
+
+<dialog id="contact" aria-labelledby="c-title">
+  <b id="c-title">Contact</b>
+  <div id="c-list"></div>
+  <button class="btn" type="button" id="c-close">Close</button>
+</dialog>
+
+<dialog id="modal" aria-labelledby="m-title" tabindex="-1">
+  <div class="m-glass">
+    <div class="m-view">
+      <iframe id="m-frame" title="Design preview" sandbox="allow-scripts allow-popups"></iframe>
+      <canvas id="m-poster" class="gone" width="0" height="0" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <button class="m-x" type="button" id="m-close">Close preview</button>
+  <b id="m-title"></b>
+</dialog>
+</body>
+</html>

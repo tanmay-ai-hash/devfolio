@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Your Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>/* Signal: an instrument panel. Dot-matrix headlines, a field of characters, a live trace. */
+:root{--bg:#080808;--panel:#0e0e0e;--fg:#ececea;--soft:#8f8f8b;--line:#ffffff1f;--on:#0b0b0b;--pad:clamp(18px,4.4vw,72px);
+  --mono:"JetBrains Mono",ui-monospace,monospace;--dot:"Doto",var(--mono);--lit:color-mix(in srgb,var(--accent) 75%,#fff)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:60px}
+body{color:var(--fg);font:400 15px/1.65 var(--mono);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lit);outline-offset:3px}
+::selection{background:var(--accent);color:var(--on)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h3,.who,.mail{overflow-wrap:anywhere}
+
+nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px var(--pad);background:#080808d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-size:13px}
+.path{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caret{display:inline-block;width:8px;height:15px;margin-left:5px;vertical-align:-2px;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav div{display:flex;gap:clamp(10px,2vw,26px);flex:none}
+nav div a{display:inline-flex;align-items:center;gap:8px;color:var(--soft);transition:color .2s}
+nav div a:hover{color:var(--fg)}
+kbd{font:500 11px/1 var(--mono);padding:4px 6px;border-radius:5px;border:1px solid var(--line);border-bottom-width:2px;color:var(--lit)}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px var(--pad) 60px}
+.field{position:absolute;inset:0;width:100%;height:100%}
+.lede{position:relative;display:grid;gap:14px;justify-items:start;width:100%;max-width:880px;text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
+.cmd{color:var(--soft)}
+.who{font-size:clamp(17px,1.8vw,23px);color:var(--lit);font-weight:700}
+.hero h1{font-family:var(--dot);font-weight:900;font-size:clamp(42px,7.4vw,122px);line-height:1.02;letter-spacing:-.01em;max-width:13ch;margin:6px 0 10px}
+.intro{max-width:54ch;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;text-shadow:none}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-weight:500;font-size:14px;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.btn::before{content:"> ";color:var(--lit)}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:translateY(2px)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+.btn.solid::before{color:inherit}
+.btn.solid:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+.wave{display:block;width:100%;height:clamp(110px,18vh,190px);border-block:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:100% 25%,6.25% 100%}
+
+section{padding:clamp(80px,13vh,150px) var(--pad) 0;max-width:1400px;margin:0 auto}
+section>h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(17px,2vw,24px);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:36px}
+section>h2 em{font-style:normal;font-weight:400;font-size:13px;color:var(--soft)}
+.file{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin-bottom:22px;transition:border-color .25s}
+.file:hover{border-color:var(--accent)}
+.file header{display:flex;gap:14px;padding:9px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
+.file header span:first-child{color:var(--lit)}
+.fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.body{display:grid;grid-template-columns:1.15fr 1fr}
+.body>div:first-child{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}
+.file h3{font-family:var(--dot);font-weight:900;font-size:clamp(34px,4.4vw,70px);line-height:1}
+.file p{color:var(--soft);max-width:46ch}
+.scope{position:relative;min-height:230px;border-left:1px solid var(--line)}
+.scope canvas,.scope img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scope img{filter:grayscale(1) contrast(1.1);transition:filter .4s}
+.file:hover .scope img{filter:none}
+.empty{color:var(--soft)}
+
+.say{font-size:clamp(20px,2.6vw,34px);line-height:1.5;max-width:40ch}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px;margin-top:40px;background:var(--line);border:1px solid var(--line)}
+.skills li{background:var(--bg);padding:26px 20px;font-family:var(--dot);font-weight:900;font-size:clamp(24px,2.6vw,36px);line-height:1.1;overflow-wrap:anywhere;transition:background .15s,color .15s,opacity .6s,transform .7s}
+.skills li:hover{background:var(--accent);color:var(--on)}
+
+.log{display:grid;grid-template-columns:minmax(150px,1fr) 3.4fr;gap:20px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.log>span{color:var(--lit);font-size:13px;padding-top:5px}
+.log h3{font-size:clamp(18px,2vw,26px)}
+.log p{color:var(--soft)}
+
+footer{padding:clamp(100px,18vh,200px) var(--pad) 26px;display:grid;justify-items:start;gap:22px}
+.mail{font-family:var(--dot);font-weight:900;font-size:clamp(30px,6.6vw,108px);line-height:1.05;max-width:100%}
+.mail:hover{color:var(--lit)}
+.fine{justify-self:stretch;display:flex;justify-content:space-between;gap:16px;margin-top:80px;border-top:1px solid var(--line);padding-top:18px;color:var(--soft);font-size:13px}
+
+.anim .rv{opacity:0;transform:translateY(18px);transition:opacity .4s steps(5),transform .5s cubic-bezier(.16,1,.3,1)}
+.anim .rv.in{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .body{grid-template-columns:1fr}
+  .scope{order:-1;border-left:0;border-bottom:1px solid var(--line);min-height:170px}
+  kbd{display:none}
+  .log{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- the terminal you can talk to, and the commit history ---------- */
+.term-wrap{padding-top:clamp(60px,9vh,100px)}
+.term{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;box-shadow:0 40px 80px -40px #000,0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
+.bar span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.bar span:first-child{background:var(--accent)}
+.bar b{margin-left:auto;font-weight:500}
+.out{height:clamp(220px,34vh,340px);overflow:auto;padding:18px 20px;scrollbar-width:thin}
+.out p{white-space:pre-wrap;overflow-wrap:anywhere}
+.out .you{color:var(--lit);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.chips button{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;transition:background .15s,color .15s}
+.chips button:hover{background:var(--accent);color:var(--on)}
+.prompt{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line)}
+.prompt label{color:var(--lit);font-weight:700}
+.prompt input{flex:1;min-width:0;background:none;border:0;color:var(--fg);font:500 16px var(--mono);outline:0;caret-color:var(--accent)}
+.prompt:focus-within{box-shadow:inset 0 0 0 1px var(--accent)}
+.git{list-style:none;position:relative;padding-left:38px}
+.git::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.git li{position:relative;padding-bottom:34px}
+.git li::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.git li:first-child::before{background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 20%,transparent)}
+.git span{color:var(--lit);font-size:13px}
+.git h3{font-family:var(--dot);font-weight:900;font-size:clamp(26px,3.4vw,46px);line-height:1.1}
+.git b{display:block}
+.git p{color:var(--soft);max-width:60ch}
+</style>
+<style>:root{--accent: #ff5a36;}</style>
+<style>*{scrollbar-width:none!important}::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+  <nav>
+    <a class="path" href="#top">~/your-name<i class="caret" aria-hidden="true"></i></a>
+    <div>
+      <a href="#work"><kbd>1</kbd>work</a>
+      <a href="#about"><kbd>2</kbd>about</a>
+      <a href="#contact"><kbd>3</kbd>contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas class="field" data-letters="YN" aria-hidden="true"></canvas>
+    <div class="lede">
+      <p class="cmd">$ whoami</p>
+      <p class="who">Your Name</p>
+      <h1 data-decode>Your headline goes here.</h1>
+      <p class="intro">Your role. One line about what you do.</p>
+      <p class="acts">
+        <a class="btn solid" href="#work">ls ./work</a>
+        <a class="btn" href="#contact">mail your</a>
+      </p>
+    </div>
+  </header>
+
+  <canvas class="wave" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="term-wrap">
+      <div class="term rv">
+        <div class="bar"><span></span><span></span><span></span><b>ask this page</b></div>
+        <div class="out" aria-live="polite"><p>Type a command, or press one of these.</p></div>
+        <div class="chips"><button type="button" data-cmd="about">about</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="work">work</button><button type="button" data-cmd="experience">experience</button><button type="button" data-cmd="contact">contact</button></div>
+        <form class="prompt"><label for="cmd">$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="help"></form>
+      </div>
+    </section>
+    
+    <section id="work">
+      <h2 class="rv"><span>$ ls ./work</span><em>4 found</em></h2>
+      
+      
+      <article class="file rv">
+        <header><span>01</span><span class="fname">project_one</span></header>
+        <div class="body">
+          <div>
+            <h3>Project one</h3>
+            <p>A short line about what it does.</p>
+            
+          </div>
+          <div class="scope"><canvas data-seed="1" aria-hidden="true"></canvas></div>
+        </div>
+      </article>
+      
+      <article class="file rv">
+        <header><span>02</span><span class="fname">project_two</span></header>
+        <div class="body">
+          <div>
+            <h3>Project two</h3>
+            <p>Who it is for and why it matters.</p>
+            
+          </div>
+          <div class="scope"><canvas data-seed="2" aria-hidden="true"></canvas></div>
+        </div>
+      </article>
+      
+      <article class="file rv">
+        <header><span>03</span><span class="fname">project_three</span></header>
+        <div class="body">
+          <div>
+            <h3>Project three</h3>
+            <p>Add the problem you set out to solve.</p>
+            
+          </div>
+          <div class="scope"><canvas data-seed="3" aria-hidden="true"></canvas></div>
+        </div>
+      </article>
+      
+      <article class="file rv">
+        <header><span>04</span><span class="fname">project_four</span></header>
+        <div class="body">
+          <div>
+            <h3>Project four</h3>
+            <p>Say what changed once it was built.</p>
+            
+          </div>
+          <div class="scope"><canvas data-seed="4" aria-hidden="true"></canvas></div>
+        </div>
+      </article>
+      
+      
+    </section>
+    
+
+    <section id="about">
+      <h2 class="rv"><span>$ cat about.txt</span></h2>
+      <p class="say rv">This is where a few sentences about you go: what you make, how you like to work and what you want to do next. Keep it short and plain.</p>
+      
+      <ul class="skills"><li class="rv">Skill one</li><li class="rv">Skill two</li><li class="rv">Skill three</li><li class="rv">Skill four</li><li class="rv">Skill five</li><li class="rv">Skill six</li><li class="rv">Skill seven</li></ul>
+      
+    </section>
+
+    
+    <section id="experience">
+      <h2 class="rv"><span>$ git log --experience</span><em>2 commits</em></h2>
+      <ol class="git">
+        
+        <li class="rv"><span>2026</span><h3>Role title</h3><b>Company name</b><p>One or two lines about what you did there and what came of it.</p></li>
+        
+        <li class="rv"><span>2025</span><h3>Earlier role</h3><b>Team or club name</b><p>Mention something you built, ran or improved.</p></li>
+        
+      </ol>
+    </section>
+    
+
+    
+    <section id="education">
+      <h2 class="rv"><span>$ tail education.log</span></h2>
+      
+      <div class="log rv"><span>[2023 - 2027]</span><div><h3>Your university</h3><p>Your degree</p></div></div>
+      
+      <div class="log rv"><span>[2021 - 2023]</span><div><h3>Your school</h3><p>Your subjects</p></div></div>
+      
+    </section>
+    
+  </main>
+
+  <footer id="contact">
+    <p class="cmd rv">$ mail --to</p>
+    <h2 class="sr">Contact</h2>
+    
+    <a class="mail rv" href="mailto:hello@example.com">hello@example.com</a>
+    <button type="button" class="btn rv" data-copy="hello@example.com">copy address</button>
+    
+    <div class="fine"><span>&copy; Your Name</span><a href="#top">exit &#8593;</a></div>
+  </footer>
+
+  <script>// Signal: initials drawn out of live characters, a trace that reacts, a headline that decodes.
+(function () {
+  var doc = document.documentElement, body = document.body;
+  var preview = body.classList.contains('is-preview');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var accent = getComputedStyle(doc).getPropertyValue('--accent').trim() || '#ff5a36';
+
+  // a long headline or a very long word: smaller type, so no word is cut in half
+  var head = document.querySelector('h1');
+  function fitHead() {
+    if (!head || !head.parentElement.clientWidth) return;
+    head.style.fontSize = head.style.maxWidth = '';
+    head.style.overflowWrap = 'normal';
+    var box = head.parentElement, pad = getComputedStyle(box);
+    var room = box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    var size = parseFloat(getComputedStyle(head).fontSize);
+    var long = head.textContent.length > 48;
+    if (long) size *= 0.72;
+    head.style.fontSize = size + 'px';
+    // a width limit counted in characters would shrink along with the type, so drop it
+    if (long || head.scrollWidth > head.clientWidth + 1) head.style.maxWidth = '100%';
+    for (var i = 0; i < 24 && size > 22 && (head.scrollWidth > head.clientWidth + 1 || head.offsetWidth > room + 1); i++) head.style.fontSize = (size *= 0.93) + 'px';
+    head.style.overflowWrap = '';
+  }
+  fitHead();
+  if (document.fonts) document.fonts.ready.then(fitHead);
+  addEventListener('resize', fitHead);
+
+  // in-page links scroll, also inside a preview frame
+  function go(id) { var to = document.getElementById(id); if (to) to.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return !!to; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && go(a.getAttribute('href').slice(1))) e.preventDefault();
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var done = function (text) { b.textContent = text; setTimeout(function () { b.textContent = 'copy address'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(function () { done('copied'); }, function () { done('select it above'); });
+    else done('select it above');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var id = { 1: 'work', 2: 'about', 3: 'contact' }[e.key];
+    if (id) go(id);
+  });
+
+  var probe = document.createElement('canvas').getContext('2d');
+  probe.fillStyle = accent;
+  if (probe.fillStyle.charAt(0) === '#') {
+    var l = [1, 3, 5].map(function (i) { var v = parseInt(probe.fillStyle.substr(i, 2), 16) / 255; return v <= 0.04 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    doc.style.setProperty('--on', 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.18 ? '#0b0b0b' : '#ffffff');
+  }
+
+  function prepare(canvas) {
+    var r = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * r; canvas.height = h * r;
+    var g = canvas.getContext('2d');
+    g.setTransform(r, 0, 0, r, 0, 0);
+    return { g: g, w: w, h: h };
+  }
+
+  // the headline comes into focus from noise, left to right
+  var h1 = document.querySelector('[data-decode]');
+  if (h1 && !preview && !reduce) {
+    var text = h1.textContent, noise = '01<>/\\[]{}#$%&*+=';
+    h1.setAttribute('aria-label', text);
+    var start = performance.now();
+    (function step(now) {
+      var k = Math.min(((now || start) - start) / 1100, 1), upto = Math.floor(k * text.length);
+      h1.textContent = text.split('').map(function (ch, i) { return i < upto || ch === ' ' ? ch : noise[Math.random() * noise.length | 0]; }).join('');
+      if (k < 1) requestAnimationFrame(step); else h1.textContent = text;
+    })();
+  }
+
+  var field = document.querySelector('.field'), F, cells = [], CELL = 14;
+  var wave = document.querySelector('.wave'), V;
+  var scopes = Array.prototype.map.call(document.querySelectorAll('.scope canvas'), function (c) { return { el: c, seed: +c.dataset.seed, hot: 0 }; });
+  var mouse = { x: -999, y: -999 }, energy = 0.2, lastY = scrollY;
+
+  function build() {
+    F = prepare(field); V = prepare(wave);
+    scopes.forEach(function (s) { s.p = prepare(s.el); });
+    var cols = Math.ceil(F.w / CELL), rows = Math.ceil(F.h / CELL), m = document.createElement('canvas');
+    m.width = cols; m.height = rows;
+    var g = m.getContext('2d'), letters = field.dataset.letters.slice(0, 2).toUpperCase() || '#';
+    var wide = F.w > 860;
+    var size = Math.min(rows * (wide ? 0.72 : 0.4), cols * (wide ? 0.4 : 0.9) / Math.max(letters.length, 1) * 1.5);
+    g.fillStyle = '#000'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '800 ' + size + 'px "JetBrains Mono", monospace';
+    g.fillText(letters, cols * (wide ? 0.72 : 0.5), rows * (wide ? 0.5 : 0.8));
+    var data = g.getImageData(0, 0, cols, rows).data;
+    cells = [];
+    F.dim = wide ? 1 : 0.4;   // on a phone the initials sit behind the words
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) cells.push({ x: x * CELL, y: y * CELL, on: data[(y * cols + x) * 4 + 3] > 110, seed: Math.random() });
+  }
+
+  var GLYPHS = '01+*=-:.<>/#';
+  function drawField(t) {
+    var g = F.g;
+    g.clearRect(0, 0, F.w, F.h);
+    g.font = '700 13px "JetBrains Mono", monospace';
+    g.textBaseline = 'top';
+    cells.forEach(function (c) {
+      var d = Math.hypot(c.x - mouse.x, c.y - mouse.y), near = Math.max(0, 1 - d / 150);
+      var sweep = Math.max(0, 1 - Math.abs(((t * 130) % (F.h + 300)) - 150 - c.y) / 90);
+      if (!c.on && !near && c.seed > 0.14 + sweep * 0.2) return;
+      var ch = GLYPHS[Math.floor(c.seed * 97 + t * (c.on ? 3 : 0.6) * (0.4 + c.seed)) % GLYPHS.length];
+      g.globalAlpha = c.on ? Math.min(1, 0.72 + c.seed * 0.28 + sweep * 0.2) * F.dim : 0.1 + near * 0.8 + sweep * 0.1;
+      g.fillStyle = near > 0.25 || (c.on && c.seed < 0.82) ? accent : '#ececea';
+      g.fillText(ch, c.x, c.y);
+    });
+    g.globalAlpha = 1;
+  }
+
+  // one trace: calm at rest, busy while you scroll or move
+  function trace(p, t, amp, seed, colour, width) {
+    var g = p.g;
+    g.strokeStyle = colour; g.lineWidth = width; g.beginPath();
+    for (var x = 0; x <= p.w; x += 3) {
+      var u = x / p.w;
+      var env = Math.pow(Math.sin(u * Math.PI), 0.7);
+      var y = Math.sin(u * (14 + seed * 5) + t * 2.2 + seed) * 0.55 + Math.sin(u * (37 + seed * 11) - t * 3.4) * 0.3 + Math.sin(u * 97 + t * 7 + seed * 3) * 0.15;
+      g[x ? 'lineTo' : 'moveTo'](x, p.h / 2 + y * env * amp * p.h);
+    }
+    g.stroke();
+  }
+
+  function draw(t) {
+    var moved = Math.abs(scrollY - lastY); lastY = scrollY;
+    energy += (Math.min(0.16 + moved / 60, 1) - energy) * 0.06;
+    if (field.getBoundingClientRect().bottom > 0) drawField(t);
+    var r = wave.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      V.g.clearRect(0, 0, V.w, V.h);
+      trace(V, t * 0.6, energy * 0.22, 4, '#ffffff38', 1);
+      trace(V, t, energy * 0.42, 1, accent, 2);
+    }
+    scopes.forEach(function (s) {
+      var b = s.el.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight) return;
+      var g = s.p.g;
+      g.clearRect(0, 0, s.p.w, s.p.h);
+      g.fillStyle = '#ffffff1f';
+      for (var y = 14; y < s.p.h; y += 22) for (var x = 14; x < s.p.w; x += 22) g.fillRect(x, y, 1.5, 1.5);
+      trace(s.p, t * (1 + s.hot), 0.16 + s.hot * 0.22, s.seed, accent, 2);
+    });
+  }
+
+  document.querySelectorAll('.file').forEach(function (f) {
+    var c = f.querySelector('.scope canvas');
+    var s = scopes.filter(function (s) { return s.el === c; })[0];
+    if (!s) return;
+    f.addEventListener('pointerenter', function () { s.hot = 1; });
+    f.addEventListener('pointerleave', function () { s.hot = 0; });
+  });
+  field.parentNode.addEventListener('pointermove', function (e) { var b = field.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; energy = Math.min(1, energy + 0.02); });
+  field.parentNode.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+
+  function all() { if (!innerWidth || !innerHeight) return; build(); draw(2); }
+  all();
+  if (document.fonts) document.fonts.load('800 40px "JetBrains Mono"').then(all, all);
+  var again; addEventListener('resize', function () { clearTimeout(again); again = setTimeout(all, 150); });
+  if (!reduce) {
+    var last = 0;
+    (function loop(now) {
+      if (!now || now - last > 33) { last = now || 0; draw((now || 0) / 1000); }   // thirty a second is plenty for text
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  if (!preview && !reduce && 'IntersectionObserver' in window) {
+    doc.classList.add('anim');
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { seen.observe(el); });
+  }
+})();
+
+// the terminal answers from what is already written on the page
+(function () {
+  var out = document.querySelector('.out'), form = document.querySelector('.prompt');
+  if (!out || !form) return;
+  var input = form.querySelector('input');
+  function all(sel) { return Array.prototype.map.call(document.querySelectorAll(sel), function (e) { return e.textContent.trim(); }); }
+  var answers = {
+    help: function () { return 'about  skills  work  experience  contact  clear'; },
+    about: function () { return all('.say')[0] || all('.intro')[0] || 'Nothing written yet.'; },
+    skills: function () { return all('.skills li').join('  /  ') || 'No skills listed yet.'; },
+    work: function () { return all('.file h3').map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') || 'No projects listed yet.'; },
+    experience: function () { return Array.prototype.map.call(document.querySelectorAll('.git li'), function (li) { return li.querySelector('span').textContent + '  ' + li.querySelector('h3').textContent + ', ' + li.querySelector('b').textContent; }).join('\n') || 'No experience listed yet.'; },
+    contact: function () { return all('.mail')[0] || 'No address listed.'; },
+    whoami: function () { return all('.who')[0]; }
+  };
+  function line(text, cls) { var p = document.createElement('p'); if (cls) p.className = cls; out.appendChild(p); return p; }
+  function run(cmd) {
+    cmd = cmd.trim().toLowerCase();
+    if (!cmd) return;
+    if (cmd === 'clear') { out.textContent = ''; return; }
+    line('', 'you').textContent = '$ ' + cmd;
+    var text = answers.hasOwnProperty(cmd) ? answers[cmd]() : 'command not found: ' + cmd + '. Try help.';
+    var p = line(''), i = 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) p.textContent = text;
+    else (function type() { i += 3; p.textContent = text.slice(0, i); out.scrollTop = out.scrollHeight; if (i < text.length) requestAnimationFrame(type); })();
+    out.scrollTop = out.scrollHeight;
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); input.value = ''; });
+  // inside a sandboxed preview a form may not submit, so Enter is handled here too
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(input.value); input.value = ''; } });
+  document.querySelectorAll('[data-cmd]').forEach(function (b) { b.addEventListener('click', function () { run(b.dataset.cmd); }); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Your Name</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>/* Orbit: a planet made of grains, your skills circling it, everything else behind clear glass. */
+:root{--bg:#07070a;--fg:#f4f4f6;--soft:#a4a4ad;--line:#ffffff1c;--on:#0b0b0b;--pad:clamp(18px,4.4vw,72px);
+  --font:"General Sans",system-ui,sans-serif;--lit:color-mix(in srgb,var(--accent) 72%,#fff);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:80px}
+body{color:var(--fg);font:400 17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--lit);outline-offset:3px}
+::selection{background:var(--accent);color:var(--on)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02;overflow-wrap:anywhere;text-wrap:balance}
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glass{background:linear-gradient(160deg,#ffffff12,#ffffff04);backdrop-filter:blur(9px) saturate(1.3);-webkit-backdrop-filter:blur(9px) saturate(1.3);
+  box-shadow:inset 0 1px 0 #ffffff33,inset 0 -1px 0 color-mix(in srgb,var(--accent) 50%,transparent),inset 0 0 0 1px #ffffff12,0 24px 50px -24px #000}
+
+nav{position:fixed;z-index:20;top:16px;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,4vw,56px);width:max-content;max-width:calc(100vw - 24px);padding:7px 8px 7px 20px;border-radius:999px}
+nav>a{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav div{display:flex;gap:2px;flex:none}
+nav div a{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--soft);transition:background .25s,color .25s}
+nav div a:hover{background:var(--fg);color:var(--bg)}
+
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;min-height:100vh;min-height:100svh;padding:100px var(--pad) 50px;gap:20px}
+.lede{display:grid;gap:24px;justify-items:start;position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,6.4vw,108px);line-height:.98;letter-spacing:-.05em}
+.lede p{max-width:42ch;color:var(--soft);font-size:clamp(16px,1.35vw,20px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:15px;line-height:1.2;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:var(--accent);color:var(--on)}
+.system{position:relative;aspect-ratio:1;width:100%;max-width:760px;justify-self:center}
+.planet{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;left:0;top:0;padding:8px 15px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;will-change:transform}
+
+section{padding:clamp(90px,14vh,180px) var(--pad) 0;max-width:1500px;margin:0 auto}
+section h2{font-size:clamp(42px,6vw,96px);margin-bottom:clamp(34px,6vh,64px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,28px)}
+.panel{border-radius:30px;padding:10px;display:flex;flex-direction:column;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
+.panel:last-child:nth-child(odd){grid-column:1/-1}
+.view{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#050507}
+.panel:last-child:nth-child(odd) .view{aspect-ratio:21/9}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* without a photo each project gets its own world */
+.view i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;right:-8%;bottom:-24%;
+  background:radial-gradient(circle at 32% 28%,#fff,var(--accent) 24%,#140b10 58%,#050507 72%);box-shadow:0 0 90px color-mix(in srgb,var(--accent) 45%,transparent);transition:transform .8s var(--ease)}
+.view i::after{content:"";position:absolute;inset:38% -34%;border:1.5px solid #ffffff8c;border-radius:50%;transform:rotate(-18deg)}
+.v1 i{width:40%;right:auto;left:14%;bottom:18%}
+.v2 i{width:110%;right:-5%;bottom:-86%}
+.v3 i{width:30%;right:18%;bottom:34%}
+.v1::after,.v3::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff99 1px,transparent 1.6px);background-size:61px 53px}
+.panel:hover .view i{transform:translate(-4%,-5%) scale(1.06)}
+.about-it{padding:24px 18px 16px;display:grid;gap:12px;justify-items:start;align-content:start}
+.panel h3{font-size:clamp(26px,2.6vw,42px)}
+.about-it p{color:var(--soft);max-width:44ch}
+.empty{color:var(--soft)}
+
+.say{font-size:clamp(26px,3.4vw,52px);line-height:1.2;letter-spacing:-.025em;font-weight:500;max-width:26ch}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.skills li{padding:14px 24px;border-radius:999px;border:1px solid var(--line);font-size:clamp(18px,1.8vw,26px);font-weight:500;transition:border-color .3s,background .3s,color .3s,opacity .8s,transform .9s var(--ease)}
+.skills li:hover{background:var(--accent);border-color:var(--accent);color:var(--on)}
+
+.path{position:relative;padding-left:40px;display:grid;gap:44px}
+.path::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),transparent)}
+.path li{position:relative}
+.path li::before{content:"";position:absolute;left:-40px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent)}
+.path span{color:var(--lit);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.path h3{font-size:clamp(24px,2.8vw,42px);margin:4px 0}
+.path p{color:var(--soft)}
+
+footer{padding:clamp(120px,22vh,260px) var(--pad) 28px;text-align:center;background:radial-gradient(80% 70% at 50% 115%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%)}
+footer h2{font-size:clamp(66px,13vw,220px);letter-spacing:-.06em;margin-bottom:40px}
+.big{font-size:clamp(16px,1.8vw,24px);padding:20px 36px;max-width:100%;overflow-wrap:anywhere}
+.fine{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(90px,14vh,150px);color:var(--soft);font-size:14px}
+
+.anim .rv{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity .8s,filter .8s,transform .9s var(--ease)}
+.anim .rv.in{opacity:1;transform:none;filter:none}
+.anim .panel.rv.in{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.anim .lede>*{animation:in 1s var(--ease) backwards}
+.anim .lede>:nth-child(2){animation-delay:.12s}.anim .lede>:nth-child(3){animation-delay:.24s}
+@keyframes in{from{opacity:0;translate:0 26px;filter:blur(12px)}}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:90px;align-content:center}
+  .system{order:-1;max-width:440px}
+  .grid{grid-template-columns:1fr}
+  .panel:last-child:nth-child(odd) .view{aspect-ratio:16/10}
+  nav>a{display:none}
+  nav{padding-left:8px}
+  .moon{font-size:12px;padding:6px 11px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- drifting light, counted rings, constellation, flight log ---------- */
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);animation:nebula 26s ease-in-out infinite alternate}
+body::before{left:-30vmax;top:20vh}
+body::after{right:-36vmax;bottom:-30vmax;animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes nebula{to{translate:16vw -14vh;scale:1.25}}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,6vw,100px);padding:40px var(--pad) 0}
+.stats div{position:relative;width:clamp(150px,18vw,250px);aspect-ratio:1;display:grid;place-content:center;justify-items:center}
+.stats svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--line);stroke-width:.6}
+.stats .arc{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:70 289;stroke-linecap:round;transform-origin:50% 50%;animation:turn 9s linear infinite}
+.stats div:nth-child(2) .arc{animation-duration:13s;animation-direction:reverse}
+.stats div:nth-child(3) .arc{animation-duration:17s}
+@keyframes turn{to{rotate:360deg}}
+.stats b{font-size:clamp(52px,6vw,96px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stats span{color:var(--soft)}
+.stars{display:block;width:100%;height:clamp(320px,52vh,520px);margin-top:44px;touch-action:pan-y}
+.log{display:grid;grid-auto-flow:column;grid-auto-columns:min(440px,82vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;scrollbar-width:thin}
+.log article{scroll-snap-align:start;border-radius:28px;padding:30px;display:grid;gap:10px;align-content:start;min-height:280px}
+.log span{color:var(--lit);font-weight:600;font-size:14px}
+.log h3{font-size:clamp(26px,2.6vw,38px)}
+.log p{color:var(--soft)}
+
+/* the constellation already shows the skills; the list stays for screen readers */
+.stars~.skills{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<style>:root{--accent: #ff5a36;}</style>
+<style>*{scrollbar-width:none!important}::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <nav class="glass">
+    <a href="#top">Your Name</a>
+    <div>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="lede">
+      <h1>Your headline goes here.</h1>
+      <p>Your role. One line about what you do.</p>
+      <div class="acts">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn glass" href="#contact">Say hello</a>
+      </div>
+    </div>
+    <div class="system" aria-hidden="true">
+      <canvas class="planet"></canvas>
+      <span class="moon glass">Skill one</span><span class="moon glass">Skill two</span><span class="moon glass">Skill three</span><span class="moon glass">Skill four</span><span class="moon glass">Skill five</span><span class="moon glass">Skill six</span><span class="moon glass">Skill seven</span>
+    </div>
+  </header>
+
+  <main>
+    
+    
+    <div class="stats"><div class="rv"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><b data-count="4">4</b><span>projects</span></div><div class="rv"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><b data-count="7">7</b><span>skills</span></div><div class="rv"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg><b data-count="2">2</b><span>roles</span></div></div>
+    
+    
+    <section id="work">
+      <h2 class="rv">Selected work</h2>
+      
+      <div class="grid">
+        
+        <article class="panel glass rv">
+          <div class="view v0"><i aria-hidden="true"></i></div>
+          <div class="about-it">
+            <h3>Project one</h3>
+            <p>A short line about what it does.</p>
+            
+          </div>
+        </article>
+        
+        <article class="panel glass rv">
+          <div class="view v1"><i aria-hidden="true"></i></div>
+          <div class="about-it">
+            <h3>Project two</h3>
+            <p>Who it is for and why it matters.</p>
+            
+          </div>
+        </article>
+        
+        <article class="panel glass rv">
+          <div class="view v2"><i aria-hidden="true"></i></div>
+          <div class="about-it">
+            <h3>Project three</h3>
+            <p>Add the problem you set out to solve.</p>
+            
+          </div>
+        </article>
+        
+        <article class="panel glass rv">
+          <div class="view v3"><i aria-hidden="true"></i></div>
+          <div class="about-it">
+            <h3>Project four</h3>
+            <p>Say what changed once it was built.</p>
+            
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+
+    <section id="about">
+      <h2 class="rv">What I do</h2>
+      <p class="say rv">This is where a few sentences about you go: what you make, how you like to work and what you want to do next. Keep it short and plain.</p>
+      <canvas class="stars rv" aria-hidden="true" data-skills="Skill one|Skill two|Skill three|Skill four|Skill five|Skill six|Skill seven"></canvas>
+      
+      <ul class="skills"><li class="rv">Skill one</li><li class="rv">Skill two</li><li class="rv">Skill three</li><li class="rv">Skill four</li><li class="rv">Skill five</li><li class="rv">Skill six</li><li class="rv">Skill seven</li></ul>
+      
+    </section>
+
+    
+    <section id="experience">
+      <h2 class="rv">Flight log</h2>
+      <div class="log">
+        
+        <article class="glass rv"><span>2026</span><h3>Role title</h3><b>Company name</b><p>One or two lines about what you did there and what came of it.</p></article>
+        
+        <article class="glass rv"><span>2025</span><h3>Earlier role</h3><b>Team or club name</b><p>Mention something you built, ran or improved.</p></article>
+        
+      </div>
+    </section>
+    
+
+    
+    <section id="education">
+      <h2 class="rv">Where I studied</h2>
+      <ol class="path">
+        
+        <li class="rv"><span>2023 - 2027</span><h3>Your university</h3><p>Your degree</p></li>
+        
+        <li class="rv"><span>2021 - 2023</span><h3>Your school</h3><p>Your subjects</p></li>
+        
+      </ol>
+    </section>
+    
+  </main>
+
+  <footer id="contact">
+    <h2 class="rv">Say hello.</h2>
+    <a class="btn solid big rv" href="mailto:hello@example.com">hello@example.com</a>
+    <div class="fine"><span>&copy; Your Name</span><a href="#top">Back to top &#8593;</a></div>
+  </footer>
+
+  <script>// Orbit: a planet and its ring drawn grain by grain, with the skills riding round it. No libraries.
+(function () {
+  var doc = document.documentElement, body = document.body;
+  var preview = body.classList.contains('is-preview');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var accent = getComputedStyle(doc).getPropertyValue('--accent').trim() || '#ff5a36';
+
+  // a long headline or a very long word: smaller type, so no word is cut in half
+  var head = document.querySelector('h1');
+  function fitHead() {
+    if (!head || !head.parentElement.clientWidth) return;
+    head.style.fontSize = head.style.maxWidth = '';
+    head.style.overflowWrap = 'normal';
+    var box = head.parentElement, pad = getComputedStyle(box);
+    var room = box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    var size = parseFloat(getComputedStyle(head).fontSize);
+    var long = head.textContent.length > 48;
+    if (long) size *= 0.72;
+    head.style.fontSize = size + 'px';
+    // a width limit counted in characters would shrink along with the type, so drop it
+    if (long || head.scrollWidth > head.clientWidth + 1) head.style.maxWidth = '100%';
+    for (var i = 0; i < 24 && size > 22 && (head.scrollWidth > head.clientWidth + 1 || head.offsetWidth > room + 1); i++) head.style.fontSize = (size *= 0.93) + 'px';
+    head.style.overflowWrap = '';
+  }
+  fitHead();
+  if (document.fonts) document.fonts.ready.then(fitHead);
+  addEventListener('resize', fitHead);
+
+  // in-page links scroll, also inside a preview frame
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    var to = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (to) { e.preventDefault(); to.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  var probe = document.createElement('canvas').getContext('2d');
+  probe.fillStyle = accent;
+  if (probe.fillStyle.charAt(0) === '#') {
+    var l = [1, 3, 5].map(function (i) { var v = parseInt(probe.fillStyle.substr(i, 2), 16) / 255; return v <= 0.04 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    doc.style.setProperty('--on', 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.18 ? '#0b0b0b' : '#ffffff');
+  }
+
+  function prepare(canvas) {
+    var r = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * r; canvas.height = h * r;
+    var g = canvas.getContext('2d');
+    g.setTransform(r, 0, 0, r, 0, 0);
+    return { g: g, w: w, h: h };
+  }
+
+  var sky = document.querySelector('.sky'), planet = document.querySelector('.planet');
+  var moons = document.querySelectorAll('.moon');
+  var S, P, stars = [];
+  // the planet is points on a sphere, spread evenly; the ring is a flat band of dust
+  var ball = [], ring = [], N = 2600;
+  for (var i = 0; i < N; i++) {
+    var y = 1 - 2 * (i + 0.5) / N, s = Math.sqrt(1 - y * y), a = i * 2.39996;
+    var band = Math.sin(y * 11 + Math.sin(a * 2 + y * 4) * 1.6);
+    ball.push({ x: Math.cos(a) * s, y: y, z: Math.sin(a) * s, hot: band > 0.35, size: 0.7 + Math.random() * 0.9 });
+  }
+  for (var k = 0; k < 1100; k++) ring.push({ a: Math.random() * 6.283, r: 1.34 + Math.pow(Math.random(), 1.5) * 0.52, h: (Math.random() - 0.5) * 0.04, hot: Math.random() < 0.34 });
+
+  function size() {
+    S = prepare(sky);
+    if (planet) P = prepare(planet);
+    stars = [];
+    for (var i = 0; i < Math.min(260, S.w * S.h / 6000); i++) stars.push({ x: Math.random() * S.w, y: Math.random() * S.h, z: Math.random(), hot: Math.random() < 0.08 });
+  }
+  size();
+  addEventListener('resize', size);
+
+  var tilt = { x: 0, y: 0 }, want = { x: 0, y: 0 };
+  addEventListener('pointermove', function (e) { want.x = e.clientX / innerWidth - 0.5; want.y = e.clientY / innerHeight - 0.5; });
+
+  function draw(t) {
+    var g = S.g;
+    g.clearRect(0, 0, S.w, S.h);
+    stars.forEach(function (s) {
+      var y = ((s.y - scrollY * (0.04 + s.z * 0.16)) % S.h + S.h) % S.h;
+      g.globalAlpha = 0.18 + s.z * 0.6 * (0.7 + 0.3 * Math.sin(t * 1.3 + s.x));
+      g.fillStyle = s.hot ? accent : '#ffffff';
+      g.fillRect(s.x, y, 0.6 + s.z * 1.4, 0.6 + s.z * 1.4);
+    });
+    g.globalAlpha = 1;
+    if (!P || planet.getBoundingClientRect().bottom < 0) return;
+
+    g = P.g;
+    g.clearRect(0, 0, P.w, P.h);
+    tilt.x += (want.x - tilt.x) * 0.05; tilt.y += (want.y - tilt.y) * 0.05;
+    var cx = P.w / 2, cy = P.h / 2, R = Math.min(P.w, P.h) * 0.285;
+    var spin = t * 0.14 + tilt.x * 1.1 + scrollY * 0.0016;
+    var lean = -0.42 + tilt.y * 0.5, roll = -0.28;
+    var cl = Math.cos(lean), sl = Math.sin(lean), cr = Math.cos(roll), sr = Math.sin(roll);
+    function place(x, y, z) {
+      var y2 = y * cl - z * sl, z2 = y * sl + z * cl;
+      var f = 1 + z2 * 0.14;
+      return { x: cx + (x * cr - y2 * sr) * R * f, y: cy + (x * sr + y2 * cr) * R * f, z: z2, f: f };
+    }
+    var halo = g.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 1.9);
+    halo.addColorStop(0, accent); halo.addColorStop(1, 'transparent');
+    g.globalAlpha = 0.16; g.fillStyle = halo; g.fillRect(0, 0, P.w, P.h);
+
+    function dust(front) {
+      ring.forEach(function (d) {
+        var a = d.a + t * 0.2 / d.r, p = place(Math.cos(a) * d.r, d.h, Math.sin(a) * d.r);
+        if ((p.z >= 0) !== front) return;
+        if (!front && Math.hypot(p.x - cx, p.y - cy) < R) return;   // hidden behind the planet
+        g.globalAlpha = front ? 0.85 : 0.38;
+        g.fillStyle = d.hot ? accent : '#e9e9f0';
+        g.fillRect(p.x, p.y, 1.4 * p.f, 1.4 * p.f);
+      });
+    }
+    dust(false);
+    var cs = Math.cos(spin), ss = Math.sin(spin);
+    ball.forEach(function (b) {
+      var x = b.x * cs + b.z * ss, z = b.z * cs - b.x * ss, p = place(x, b.y, z);
+      if (p.z < -0.05) return;
+      var light = Math.max(0, x * -0.55 + b.y * -0.5 + z * 0.66);   // sun up and to the left
+      g.globalAlpha = 0.2 + light * 0.8;
+      g.fillStyle = b.hot ? accent : '#f4f4f6';
+      var d = b.size * (0.9 + light) * (R / 170 + 0.55);
+      g.fillRect(p.x - d / 2, p.y - d / 2, d, d);
+    });
+    dust(true);
+    g.globalAlpha = 1;
+
+    var wide = P.w / 2;
+    moons.forEach(function (m, i) {
+      var a = i / moons.length * 6.283 + t * 0.16, orbit = i % 2 ? 1.72 : 1.5;
+      var p = place(Math.cos(a) * orbit, (i % 2 ? 0.28 : -0.22) * Math.sin(a * 2 + i), Math.sin(a) * orbit);
+      var half = m.offsetWidth / 2;
+      var x = Math.max(half + 2, Math.min(wide * 2 - half - 2, p.x));
+      m.style.transform = 'translate(' + (x - half) + 'px,' + (p.y - m.offsetHeight / 2) + 'px) scale(' + (0.86 + p.z * 0.1) + ')';
+      m.style.opacity = p.z < 0 && Math.hypot(p.x - cx, p.y - cy) < R * 1.05 ? 0 : 0.55 + Math.max(0, p.z) * 0.3;
+      m.style.zIndex = p.z > 0 ? 2 : 0;
+    });
+  }
+
+  if (reduce) draw(0);
+  else (function loop(now) { draw((now || 0) / 1000); requestAnimationFrame(loop); })();
+
+  // cards lean towards the pointer
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.panel').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var b = c.getBoundingClientRect();
+        c.style.setProperty('--ry', ((e.clientX - b.left) / b.width - 0.5) * 5 + 'deg');
+        c.style.setProperty('--rx', -((e.clientY - b.top) / b.height - 0.5) * 5 + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+    });
+  }
+
+  if (!preview && !reduce && 'IntersectionObserver' in window) {
+    doc.classList.add('anim');
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { seen.observe(el); });
+  }
+})();
+
+// counting numbers, and the skills as a constellation that reaches for the pointer
+(function () {
+  var doc = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var accent = getComputedStyle(doc).getPropertyValue('--accent').trim() || '#ff5a36';
+  if (doc.classList.contains('anim')) document.querySelectorAll('[data-count]').forEach(function (b) {
+    var end = +b.dataset.count, done = false;
+    b.textContent = '0';
+    new IntersectionObserver(function (all) {
+      if (done || !all[0].isIntersecting) return;
+      done = true;
+      var from = performance.now();
+      requestAnimationFrame(function step(now) { var k = Math.min((now - from) / 1200, 1); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); });
+    }).observe(b);
+  });
+
+  var c = document.querySelector('.stars');
+  if (!c) return;
+  var names = c.dataset.skills.split('|'), g = c.getContext('2d'), w = 0, h = 0, pts = [], mouse = { x: -999, y: -999 };
+  function build() {
+    w = c.clientWidth; h = c.clientHeight;
+    if (!w) return;
+    var r = Math.min(devicePixelRatio || 1, 2);
+    c.width = w * r; c.height = h * r; g.setTransform(r, 0, 0, r, 0, 0);
+    var cols = Math.max(2, Math.ceil(Math.sqrt(names.length * w / h))), rows = Math.ceil(names.length / cols);
+    pts = names.map(function (n, i) { return { n: n, x: ((i % cols) + 0.25 + 0.5 * ((i * 0.618) % 1)) * w / cols, y: (Math.floor(i / cols) + 0.3 + 0.4 * ((i * 0.381) % 1)) * h / rows, p: i * 1.7, big: true }; });
+    for (var i = 0; i < w / 14; i++) pts.push({ x: (i * 97.3) % w, y: (i * 53.9) % h, p: i, big: false });
+  }
+  function draw(t) {
+    if (!w) return;
+    g.clearRect(0, 0, w, h);
+    var now = pts.map(function (p) { return { n: p.n, big: p.big, x: p.x + Math.sin(t * 0.5 + p.p) * (p.big ? 10 : 4), y: p.y + Math.cos(t * 0.4 + p.p) * (p.big ? 8 : 4) }; });
+    var bright = now.filter(function (p) { return p.big; });
+    bright.forEach(function (a, i) {
+      var b = bright[i + 1];
+      if (b) { g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
+    });
+    now.forEach(function (p) {
+      var near = Math.max(0, 1 - Math.hypot(p.x - mouse.x, p.y - mouse.y) / 170);
+      if (near > 0) { g.globalAlpha = near * 0.7; g.strokeStyle = accent; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(mouse.x, mouse.y); g.stroke(); }
+      g.globalAlpha = p.big ? 1 : 0.35 + near * 0.6;
+      g.fillStyle = p.big || near > 0.2 ? accent : '#ffffff';
+      g.beginPath(); g.arc(p.x, p.y, p.big ? 4 + near * 5 : 1.2, 0, 6.283); g.fill();
+      if (p.big) {
+        g.fillStyle = '#f4f4f6'; g.font = '600 ' + Math.round((w < 600 ? 13 : 18) + near * 8) + 'px "General Sans", sans-serif';
+        var left = p.x + g.measureText(p.n).width + 16 > w;
+        g.textAlign = left ? 'right' : 'left';
+        g.fillText(p.n, p.x + (left ? -12 : 12), p.y + 6);
+      }
+    });
+    g.globalAlpha = 1;
+  }
+  c.addEventListener('pointermove', function (e) { var b = c.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
+  c.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+  build();
+  addEventListener('resize', build);
+  if (reduce) return draw(0);
+  requestAnimationFrame(function loop(now) { var b = c.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) draw(now / 1000); requestAnimationFrame(loop); });
+})();
+</script>
+</body>
+</html>
