@@ -1,180 +1,55 @@
-# DevFolio
+# DevFolio v2: landing page demo
 
-**Your resume, but alive.** DevFolio turns a student's PDF resume into an animated portfolio website, with no code. Upload a resume, edit the details beside a live preview, pick a template, and download the finished site as plain files you can host anywhere.
+A 3D landing page: a tree grows out of an abandoned basement, six sample designs circle it,
+and a laptop at the foot builds a site in front of you. Black, white and grey with one orange accent.
 
-![The four DevFolio templates: Velocity, Grain, Orbit and Signal](docs/screenshots/00-cover-all-templates.png)
+This is a static demo. It has no sign-up, editor or export; those belong to the full DevFolio app on the
+[`main` branch](https://github.com/tanmay-ai-hash/devfolio/tree/main). The browser-only version is on
+[`gh-pages`](https://github.com/tanmay-ai-hash/devfolio/tree/gh-pages).
+The text in the designs is placeholder content.
 
-**[Try it in your browser](https://tanmay-ai-hash.github.io/devfolio/)**
+## Run it
 
-> **You're on the `gh-pages` branch.** It adds a version that runs entirely in the browser, because GitHub Pages can't run Python. There are no accounts: portfolios are saved in your browser, and resumes are read on your device and never uploaded. The pages are at the top level, their scripts are in `web/`, and they use the same `site_templates/` as the Python app.
-
-## Features
-
-- **Resume upload:** reads the name, email, skills, education and projects from a PDF to give you a head start.
-- **Live preview:** the real site updates beside the form shortly after you stop typing.
-- **Four animated templates:** switch between them at any time without losing your content.
-- **Styling:** five accent colours plus a custom one, project photos, and switches for the Projects, Education and Skills sections.
-- **Autosave:** changes save on their own, with a status light and automatic retry.
-- **Several portfolios per account:** create, rename, duplicate and delete them from a dashboard.
-- **Zip export:** `index.html`, CSS, JavaScript and photos, with hosting instructions inside.
-
-| Template | Look |
-| --- | --- |
-| Velocity | Huge type, a moving banner that speeds up as you scroll, custom cursor |
-| Grain | Magazine layout with serif type on a paper texture |
-| Orbit | Deep space, with a planet in your accent colour and glass cards |
-| Signal | A terminal window with typed text, using no animation libraries |
-
-## Screenshots
-
-| Landing page | Editor with live preview |
-| --- | --- |
-| ![Landing page with the headline "Your resume, but alive."](docs/screenshots/01-landing-page.png) | ![Form on the left, live site on the right](docs/screenshots/03-editor-live-preview.png) |
-
-| Filled in from a resume | Style tab |
-| --- | --- |
-| ![Skills, projects and education filled in from a PDF](docs/screenshots/04-resume-filled.png) | ![Accent colours and template picker](docs/screenshots/05-style-tab.png) |
-
-| Velocity | Grain |
-| --- | --- |
-| ![Velocity template](docs/screenshots/07-template-velocity.png) | ![Grain template](docs/screenshots/08-template-grain.png) |
-
-| Orbit | Signal |
-| --- | --- |
-| ![Orbit template](docs/screenshots/09-template-orbit.png) | ![Signal template](docs/screenshots/10-template-signal.png) |
-
-<details>
-<summary>More screenshots</summary>
-
-| Dashboard | Projects section of a generated site |
-| --- | --- |
-| ![Dashboard with three portfolios](docs/screenshots/02-dashboard.png) | ![Selected work section](docs/screenshots/06-projects-section.png) |
-
-| Phone: landing | Phone: editor |
-| --- | --- |
-| ![Landing page on a phone](docs/screenshots/11-phone-landing.png) | ![Editor on a phone](docs/screenshots/12-phone-editor.png) |
-
-</details>
-
-The portfolios in the screenshots are sample content.
-
-## Tech stack
-
-| Layer | Tools |
-| --- | --- |
-| Back end | Python, FastAPI, Uvicorn, Pydantic |
-| Database | SQLite through SQLAlchemy |
-| Pages and generated sites | Jinja2 |
-| Login | bcrypt password hashes, JWT in an httpOnly cookie |
-| Resume reading | pdfplumber and rules (not AI) |
-| Front end | HTML, CSS, plain JavaScript |
-| Animation | GSAP, ScrollTrigger, Lenis |
-| Tests | pytest |
-
-## Run it locally
-
-You need Python 3.11 or newer and an internet connection for the packages, fonts and animation libraries.
-
-### Windows (PowerShell)
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env
-uvicorn app.main:app --reload
-```
-
-If PowerShell refuses to activate, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
-
-### macOS and Linux
+It needs a web server (opening `index.html` straight from disk will not work):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-uvicorn app.main:app --reload
+python serve.py
 ```
 
-Then open <http://127.0.0.1:8000>. Sign up, or log in with the demo account:
+Then open http://localhost:8002. Any static server works; this one stops the browser keeping old copies.
 
-| Email | Password |
-| --- | --- |
-| `demo@example.com` | `demo1234` |
+## Publish it
 
-To try the resume upload, choose [`docs/sample-resume.pdf`](docs/sample-resume.pdf) in the editor.
+No build step. All paths are relative, so it works from the root of a site or from any folder in it.
 
-The database, `devfolio.db`, is created on the first start with three sample portfolios. To start fresh, stop the server and delete that file. This erases every account and portfolio in it.
+- **GitHub Pages:** in Settings → Pages choose "Deploy from a branch", `v2`, `/ (root)`.
+- **Inside another site:** copy the folder in (for example to `/demos/devfolio/`) and link to it.
+- **In a frame:** give it the full window, because it takes over scrolling.
 
-## Tests
-
-With the virtual environment active:
-
-```bash
-pytest -q
+```html
+<iframe src="/demos/devfolio/" title="DevFolio demo" style="width:100%;height:100vh;border:0"></iframe>
 ```
 
-The 26 tests cover accounts, access rules, saving, export, uploads, the resume parser and error pages. They use a temporary database, so your own data is never touched.
+## What is where
 
-## How it works
+| Path | What it holds |
+|---|---|
+| `index.html` | The page |
+| `canopy/main.js` | Navigation, buttons, preview window |
+| `canopy/scene.js` and the other scripts | The 3D scene |
+| `canopy/canopy.css` | All styling |
+| `previews/` | The six designs, filled with placeholder content |
+| `serve.py` | Local server |
 
-1. The editor collects the form into one JSON object and sends it to `POST /api/preview`.
-2. Pydantic checks the data, and Jinja2 fills in the chosen template.
-3. The finished page is shown in the preview frame.
-4. Export uses the same renderer, so the download matches the preview.
+## Links
 
-Portfolio content is stored as JSON, so a new field needs no database change.
+- **Contact** opens a pop-up. Edit `CONTACT` at the top of `canopy/main.js`.
+- **Log in**, **Build** and **Build your site** open `wip.html`. Change `LINKS` in the same place once they work.
 
-### Project layout
+## Uses
 
-```
-app/main.py             routes, demo data, error pages
-app/auth.py             password hashing and login token
-app/models.py           database tables
-app/schemas.py          the fields a portfolio can contain
-app/services/           renderer, zip exporter, resume parser
-app/templates/          DevFolio's own pages
-app/static/             CSS and the editor script
-site_templates/<name>/  one folder per portfolio design
-tests/                  pytest suite
-docs/                   screenshots and a sample resume
-```
-
-With the server running, interactive API docs are at `/docs`.
-
-### Add a template
-
-1. Copy `site_templates/velocity` to a new folder, using a lowercase name.
-2. Edit `schema.json`, `layout.html`, `style.css` and `motion.js`. Keep the `{% if inline %}` blocks, because the preview and the export both need them.
-3. Restart the server. The template appears in the editor on its own.
-4. For its small picture in the editor, add a `.th-<name>` style to `app/static/editor.css`.
-
-## Security
-
-- Passwords are stored as salted bcrypt hashes.
-- The login cookie can't be read by page scripts and expires after 7 days.
-- Each portfolio can only be opened, changed or exported by its owner.
-- Photos are checked by their contents, limited to 3 MB and saved under random names.
-
-### Before you put it online
-
-DevFolio is a working prototype for local use. Before hosting it:
-
-1. Set `SECRET_KEY` in `.env` to a long random value. The one in `.env.example` is public.
-2. Remove the demo account, because its password is public.
-3. Serve it over HTTPS and mark the login cookie as `Secure`.
-4. Add a limit on login attempts, CSRF tokens and a size limit for resume uploads.
-5. Allow only `http` and `https` project links.
-
-## Known limits
-
-- The resume parser works best on simple, one-column resumes. Scanned PDFs can't be read.
-- A `|` typed inside a project or education line splits it in the wrong place.
-- There is no password reset or email verification.
-- Generated sites need internet for their fonts, and for the animations in Velocity, Grain and Orbit.
-- Uploaded photos can be viewed by anyone with the link, and stay on disk after their portfolio is deleted.
-
-## Credits
-
-Built by Tanmay Sahoo in collaboration with a teammate for a college mini-project.
+Loaded from their own servers when the page opens: [Three.js](https://threejs.org) (MIT),
+Switzer, Boska and General Sans from [Fontshare](https://www.fontshare.com); Share Tech Mono, Archivo,
+Bricolage Grotesque, Doto, JetBrains Mono, Big Shoulders
+Display, Inter Tight, Familjen Grotesk and DM Mono from Google Fonts.
+The scene needs WebGL2; without it the page shows the plain list of designs.

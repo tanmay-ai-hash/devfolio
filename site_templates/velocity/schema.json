@@ -1,5 +1,0 @@
-{
-  "name": "Velocity",
-  "description": "Huge type, kinetic stripe, scroll-triggered reveals.",
-  "fields": ["name", "headline", "intro", "email", "skills", "projects", "accent"]
-}

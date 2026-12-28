@@ -1,5 +1,0 @@
-{
-  "name": "Orbit",
-  "description": "Deep-space look with a glowing planet hero, star field and glass cards.",
-  "fields": ["name", "headline", "intro", "email", "skills", "projects", "education", "accent"]
-}
