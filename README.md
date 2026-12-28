@@ -3,22 +3,22 @@
 <img src="docs/v2/banner.svg" alt="DevFolio v2. Resume to website, zero code." width="100%">
 
 <p>
-<img alt="version: v2" src="https://img.shields.io/badge/version-v2-ff5a36?style=for-the-badge&labelColor=070707">
-<img alt="landing page: live demo" src="https://img.shields.io/badge/landing_page-live_demo-ff5a36?style=for-the-badge&labelColor=070707">
-<img alt="builder: in progress" src="https://img.shields.io/badge/builder-in_progress-555555?style=for-the-badge&labelColor=070707">
-<img alt="3D: Three.js" src="https://img.shields.io/badge/3D-Three.js-555555?style=for-the-badge&labelColor=070707">
+<a href="#from-basic-to-enhanced"><img alt="version: v2" src="https://img.shields.io/badge/version-v2-ff5a36?style=for-the-badge&labelColor=070707"></a>
+<a href="#run-it"><img alt="landing page: live demo" src="https://img.shields.io/badge/landing_page-live_demo-ff5a36?style=for-the-badge&labelColor=070707"></a>
+<a href="#builder-and-backend-work-in-progress"><img alt="builder: in progress" src="https://img.shields.io/badge/builder-in_progress-555555?style=for-the-badge&labelColor=070707"></a>
+<a href="#the-spiral-tree"><img alt="3D: Three.js" src="https://img.shields.io/badge/3D-Three.js-555555?style=for-the-badge&labelColor=070707"></a>
 </p>
 
 **An end-to-end rework:** a new 3D landing page, six new designs, and a builder and backend being rebuilt from the ground up.
 
-[🌳 The tree](#-the-spiral-tree) &nbsp;·&nbsp; [🚀 Landing page](#-the-new-landing-page) &nbsp;·&nbsp; [🎨 Designs](#-designs) &nbsp;·&nbsp; [✨ Overhaul](#-from-basic-to-enhanced) &nbsp;·&nbsp; [🛠️ Builder](#%EF%B8%8F-builder-and-backend-work-in-progress) &nbsp;·&nbsp; [▶️ Run it](#%EF%B8%8F-run-it)
+[The tree](#the-spiral-tree) &nbsp;·&nbsp; [Landing page](#the-new-landing-page) &nbsp;·&nbsp; [Designs](#designs) &nbsp;·&nbsp; [Overhaul](#from-basic-to-enhanced) &nbsp;·&nbsp; [Builder](#builder-and-backend-work-in-progress) &nbsp;·&nbsp; [Run it](#run-it)
 
 </div>
 
 > [!IMPORTANT]
 > **The builder is a work in progress.** This branch is a static demo of the landing page and designs. It has no sign-up, editor or export yet. The working v1 app is on [`main`](https://github.com/tanmay-ai-hash/devfolio/tree/main).
 
-## 🌳 The spiral tree
+## The spiral tree
 
 https://github.com/user-attachments/assets/450319bf-40dd-415a-a476-a56651652f69
 
@@ -36,17 +36,19 @@ The centrepiece of v2. As you scroll, you travel down a living tree while the de
 - **Clickable:** each floating screen opens into a live preview of that design.
 - **Adapts to your machine:** choose Fast or High quality.
 
-## 🚀 The new landing page
+## The new landing page
 
 The old landing page introduced a tool. The new one is an experience you scroll through.
 
 It takes its inspiration from **Site of the Year and Site of the Day** award winners, and a large amount of work and creativity went into it.
 
-```mermaid
-flowchart LR
-  A([Wordmark breaks<br>into particles]) --> B([A site made<br>from your resume]) --> C([Six designs circle<br>the tree]) --> D([The basement<br>and laptop]) --> E([Now build<br>yours])
-  style E fill:#ff5a36,stroke:#ff5a36,color:#0b0b0b
-```
+| Step | What you see |
+| --- | --- |
+| 1. Opening | A giant *Devfolio* wordmark that breaks into particles |
+| 2. Introduction | "A portfolio site, made from your resume." |
+| 3. The tree | Six designs circling the spiral trunk |
+| 4. The basement | The roots of the tree, and a laptop building a site |
+| 5. Your turn | "Now build yours" |
 
 The details:
 
@@ -60,7 +62,7 @@ The details:
 
 <img src="docs/v2/basement.webp" alt="The laptop in the basement building a portfolio site" width="100%">
 
-## 🎨 Designs
+## Designs
 
 v1 called them *templates* and *themes*. v2 calls them **designs**, because each one is now a complete idea with its own layout, typography and motion. The text in them is placeholder content.
 
@@ -84,7 +86,7 @@ v1 called them *templates* and *themes*. v2 calls them **designs**, because each
 
 More designs are in the works.
 
-## ✨ From basic to enhanced
+## From basic to enhanced
 
 The designs were overhauled end to end.
 
@@ -98,36 +100,13 @@ The designs were overhauled end to end.
 
 ### Before and after
 
-Open a design to compare.
+| | v1 | v2 |
+| --- | --- | --- |
+| **Velocity** | ![Velocity in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/07-template-velocity.png) | ![Velocity in v2](docs/v2/design-01.jpg) |
+| **Orbit** | ![Orbit in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png) | ![Orbit in v2](docs/v2/design-03.jpg) |
+| **Signal** | ![Signal in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png) | ![Signal in v2](docs/v2/design-04.jpg) |
 
-<details open>
-<summary><b>Velocity</b>: v1 → v2</summary>
-
-| v1 | v2 |
-| --- | --- |
-| ![Velocity in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/07-template-velocity.png) | ![Velocity in v2](docs/v2/design-01.jpg) |
-
-</details>
-
-<details>
-<summary><b>Orbit</b>: v1 → v2</summary>
-
-| v1 | v2 |
-| --- | --- |
-| ![Orbit in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png) | ![Orbit in v2](docs/v2/design-03.jpg) |
-
-</details>
-
-<details>
-<summary><b>Signal</b>: v1 → v2</summary>
-
-| v1 | v2 |
-| --- | --- |
-| ![Signal in v1](https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png) | ![Signal in v2](docs/v2/design-04.jpg) |
-
-</details>
-
-## 🛠️ Builder and backend: work in progress
+## Builder and backend: work in progress
 
 **The builder and backend are being worked on extensively.** The goal is a completely new application, not an update to the previous version.
 
@@ -141,7 +120,7 @@ Open a design to compare.
 
 Until then, **Log in**, **Build** and **Build your site** open a "Still growing" page.
 
-## ▶️ Run it
+## Run it
 
 You need Python and an internet connection (Three.js and the fonts load from their own servers).
 
@@ -159,7 +138,7 @@ There is no build step, and all paths are relative.
 - **Inside another site:** copy the folder in and link to it.
 - **In a frame:** give it the full window, because it takes over scrolling.
 
-## 🗂️ Project layout
+## Project layout
 
 | Path | What it holds |
 | --- | --- |
@@ -173,11 +152,11 @@ There is no build step, and all paths are relative.
 | `wip.html` | The "Still growing" page |
 | `serve.py` | Local server |
 
-## 🧱 Built with
+## Built with
 
 [Three.js](https://threejs.org) (MIT), plain JavaScript, HTML and CSS. Fonts: Switzer, Boska and General Sans from [Fontshare](https://www.fontshare.com); Share Tech Mono, Archivo, Bricolage Grotesque, Doto, JetBrains Mono, Big Shoulders Display, Inter Tight, Familjen Grotesk and DM Mono from Google Fonts.
 
-## 🏆 Credits
+## Credits
 
 <div align="center">
 
