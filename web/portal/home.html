@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Home · DevFolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5a36'/%3E%3C/svg%3E">
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/portal/portal.css">
+<link rel="stylesheet" href="/portal/home.css">
+<script type="module" src="/portal/home.js"></script>
+</head>
+<body>
+<header class="topbar portal-top">
+  <a class="wordmark" href="/" aria-label="Devfolio home">Devfolio</a>
+  <nav class="navpill glass" aria-label="Main">
+    <a href="/home" id="nav-home" aria-current="page">Home</a>
+    <a href="/dashboard" id="nav-sites">My sites</a>
+    <a href="/account" id="nav-account">Account</a>
+    <a href="/signout">Sign out</a>
+  </nav>
+</header>
+
+<main class="page home">
+  <div class="head">
+    <div>
+      <h1><span class="ln"><span id="greeting">Welcome <span class="accent">back.</span></span></span></h1>
+      <p class="rise" style="--d:.12s" id="summary" role="status">Loading your work</p>
+    </div>
+    <a class="btn btn-primary rise" style="--d:.18s" href="/builder">New site</a>
+  </div>
+  <p class="error" id="failed" role="alert"></p>
+
+  <section class="latest glass" id="latest" aria-labelledby="latest-title" hidden>
+    <a class="shot" id="latest-shot" tabindex="-1" aria-hidden="true"><iframe title="" tabindex="-1" sandbox="allow-scripts" scrolling="no"></iframe></a>
+    <div class="latest-words">
+      <p class="note">Last edited</p>
+      <h2 id="latest-title"></h2>
+      <p class="note" id="latest-meta"></p>
+      <a class="btn btn-primary" id="latest-go">Keep editing</a>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="start-title" hidden>
+    <div class="heading"><h2 id="start-title">Your first site</h2></div>
+    <ol class="steps">
+      <li><b>1. Drop in your resume</b><span>We read the PDF and fill in the site for you.</span></li>
+      <li><b>2. Check and pick a design</b><span>Fix anything we got wrong and choose a look.</span></li>
+      <li><b>3. Download it</b><span>Get a zip you can host anywhere. It stays saved here too.</span></li>
+    </ol>
+  </section>
+
+  <section id="work" aria-labelledby="work-title" hidden>
+    <div class="heading"><h2 id="work-title">Other sites</h2><a class="btn btn-sm" href="/dashboard">All my sites</a></div>
+    <ul class="tiles" id="recent"></ul>
+  </section>
+
+  <section id="looks" aria-labelledby="looks-title" hidden>
+    <div class="heading"><h2 id="looks-title">Start from a design</h2></div>
+    <ul class="tiles" id="designs"></ul>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Your Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>/* Velocity: a wide, slanted grotesk that leans and stretches with the speed of the scroll. */
+:root{--bg:#0a0a0a;--fg:#f2f2f0;--soft:#a5a5a1;--line:#ffffff22;--on:#0b0b0b;--v:0;--pad:clamp(18px,4.4vw,72px);
+  --font:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:70px}
+body{color:var(--fg);font:450 17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--on)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3,.who,.band span,.run span,.num,.mail{font-style:italic;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.025em;line-height:.9;overflow-wrap:anywhere}
+
+nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--pad) 34px;background:linear-gradient(#0a0a0af2 30%,#0a0a0a00)}
+.ini{font-style:italic;font-weight:900;font-stretch:125%;font-size:22px;text-transform:uppercase;background:var(--accent);color:var(--on);padding:4px 14px 4px 10px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.links{display:flex;gap:4px;padding:5px;border-radius:999px;background:#0a0a0ab3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line)}
+.links a{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;transition:background .25s,color .25s}
+.links a:hover{background:#ffffff1f}
+.links a.solid{background:var(--fg);color:var(--bg)}
+.links a.solid:hover{background:var(--accent);color:var(--on)}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(14px,2.4vh,28px);padding:110px var(--pad) 56px;overflow:hidden}
+.field{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.who{font-size:clamp(16px,2vw,24px);color:var(--accent);font-stretch:125%}
+.hero h1{font-size:clamp(46px,10.4vw,176px);transform:skewX(calc(var(--v) * -9deg));transform-origin:left bottom;max-width:13ch;text-wrap:balance}
+.under{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px;border-top:1px solid var(--line);padding-top:22px}
+.intro{max-width:44ch;color:var(--soft);font-size:clamp(16px,1.4vw,20px)}
+.go{display:inline-flex;align-items:center;gap:16px;padding:6px 6px 6px 24px;border-radius:999px;background:var(--accent);color:var(--on);font-weight:700;transition:transform .2s}
+.go i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0a0a0a;color:#fff;font-style:normal;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.go:hover i{transform:rotate(-45deg) scale(1.08)}
+.go:active{transform:scale(.97)}
+
+.bands{position:relative;height:clamp(150px,19vw,280px);z-index:1;overflow:hidden}
+.band{position:absolute;left:-4vw;right:-4vw;top:50%;overflow:hidden;white-space:nowrap}
+.band.a{background:var(--accent);color:var(--on);transform:translateY(-50%) rotate(-3.5deg);z-index:1;padding:14px 0}
+.band.b{color:transparent;transform:translateY(-50%) rotate(3deg);border-block:1px solid var(--line);padding:12px 0;background:var(--bg)}
+.track{display:flex;width:max-content;will-change:transform}
+.group{display:flex;flex:none;align-items:center}
+.group span{display:flex;align-items:center;font-size:clamp(28px,4.6vw,68px);padding-right:.45em;white-space:nowrap}
+.group span::after{content:"";width:.34em;height:.34em;background:currentColor;margin-left:.45em;transform:skewX(-18deg)}
+.band.b span{-webkit-text-stroke:1px #f2f2f099}
+.band.b span::after{background:var(--accent)}
+
+section{padding:clamp(80px,13vh,170px) var(--pad) 0}
+section>h2{font-size:clamp(54px,9vw,150px);margin-bottom:clamp(34px,6vh,70px)}
+.stack{display:grid;gap:clamp(28px,8vh,90px)}
+.card{position:sticky;top:calc(84px + var(--i) * 14px);display:grid;grid-template-columns:1fr 1fr;min-height:min(66vh,560px);border-radius:26px;overflow:hidden;background:#151515;box-shadow:0 -18px 50px #000c,inset 0 0 0 1px var(--line)}
+.card:nth-child(3n+2){background:var(--fg);color:#0b0b0b}
+.card:nth-child(3n){background:var(--accent);color:var(--on)}
+.words{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px;padding:clamp(24px,3.4vw,52px)}
+.num{font-size:clamp(18px,1.6vw,24px);margin-bottom:auto;opacity:.6}
+.card h3{font-size:clamp(34px,4.6vw,76px)}
+.card p{max-width:36ch;opacity:.82}
+.card .go{background:currentColor}
+.card .go span{color:var(--bg)}
+.card:nth-child(3n+2) .go span{color:#f2f2f0}
+.card:nth-child(3n) .go span{color:var(--accent)}
+.card:nth-child(3n) .go{background:var(--on)}
+.art{position:relative;overflow:hidden;display:grid;place-items:center;min-height:240px;background:#0a0a0a;color:var(--accent)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art::before{content:"";position:absolute;inset:-30%;transform:translateX(calc(var(--shift,0) * 1%))}
+.art-0::before{background:repeating-linear-gradient(108deg,transparent 0 22px,var(--accent) 22px 25px,transparent 25px 64px);mask-image:linear-gradient(90deg,transparent,#000 70%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.art-1::before{background:repeating-radial-gradient(circle at 70% 62%,transparent 0 34px,var(--accent) 34px 36px)}
+.art-2::before{background-image:radial-gradient(var(--accent) 30%,transparent 32%);background-size:26px 26px;mask-image:radial-gradient(circle at 60% 40%,#000,transparent 62%);-webkit-mask-image:radial-gradient(circle at 60% 40%,#000,transparent 62%)}
+.art span{position:relative;font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(160px,22vw,360px);line-height:1;text-transform:uppercase;color:#f2f2f0;text-shadow:.04em .04em 0 var(--accent)}
+.empty{color:var(--soft)}
+
+.say{font-size:clamp(30px,4.4vw,70px);line-height:1.08;font-weight:600;letter-spacing:-.025em;max-width:20ch;text-wrap:balance}
+.say .w{transition:opacity .2s}
+.skills{margin-top:clamp(50px,9vh,100px);border-top:1px solid var(--line)}
+.skills li{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.skills li::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.skills li span{position:relative;display:block;padding:.34em .1em;font-style:italic;font-weight:800;font-stretch:110%;text-transform:uppercase;font-size:clamp(28px,4.4vw,66px);line-height:1;transition:padding .35s,color .25s,font-stretch .35s}
+.skills li:hover::before{transform:none}
+.skills li:hover span{color:var(--on);padding-left:.4em;font-stretch:125%}
+
+.edu{display:grid;grid-template-columns:minmax(120px,1fr) 3fr;gap:24px;padding:30px 0;border-top:1px solid var(--line)}
+.years{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.edu h3{font-size:clamp(24px,3vw,44px)}
+.edu p{color:var(--soft);margin-top:8px}
+
+footer{margin-top:clamp(100px,16vh,200px);padding-bottom:30px}
+.run{overflow:hidden;border-block:1px solid var(--line);padding:.6em 0;white-space:nowrap}
+.run span{font-size:clamp(70px,14vw,240px)}
+.run span::after{background:var(--accent)}
+.mail{display:block;margin:clamp(40px,8vh,90px) var(--pad);font-size:clamp(24px,5.4vw,90px);text-transform:none;border-bottom:.08em solid var(--accent);padding-bottom:.18em;transition:color .25s}
+.mail:hover{color:var(--accent)}
+.fine{display:flex;justify-content:space-between;gap:16px;padding:0 var(--pad);color:var(--soft);font-size:14px}
+
+.anim .rv{opacity:0;transform:translateY(46px) skewY(2deg);transition:opacity .7s,transform .9s cubic-bezier(.16,1,.3,1)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .hero h1,.anim .who,.anim .under{animation:in 1s cubic-bezier(.16,1,.3,1) backwards}
+.anim .who{animation-delay:.05s}.anim .under{animation-delay:.28s}
+@keyframes in{from{opacity:0;translate:-60px 0}}
+
+@media(max-width:760px){
+  .links a:not(.solid){padding:8px 10px}
+  .card{grid-template-columns:1fr;position:relative;top:auto}
+  .art{order:-1;min-height:200px}
+  .art span{font-size:170px}
+  .words{min-height:260px}
+  .edu{grid-template-columns:1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{position:relative;top:auto}}
+
+/* ---------- numbers on a slab of accent ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:var(--accent);color:var(--on);margin-top:40px;transform:rotate(-1.4deg) scale(1.02)}
+.stats div{padding:clamp(28px,5vh,60px) var(--pad);display:flex;flex-direction:column;border-left:1px solid color-mix(in srgb,var(--on) 25%,transparent)}
+.stats b{font-style:italic;font-weight:900;font-stretch:125%;font-size:clamp(80px,13vw,210px);line-height:.85;font-variant-numeric:tabular-nums}
+.stats span{font-weight:700;text-transform:uppercase;font-style:italic;font-size:clamp(16px,1.8vw,24px)}
+.lap{position:relative;display:grid;grid-template-columns:1fr 2.4fr 2fr;gap:24px;align-items:center;padding:34px 0;border-top:1px solid var(--line);transition:padding .35s cubic-bezier(.16,1,.3,1),background .35s,color .35s}
+.lap h3{font-size:clamp(28px,4vw,62px)}
+.lap b{display:block;font-size:19px;margin-bottom:6px}
+.lap p{color:var(--soft);transition:color .35s}
+.lap:hover{background:var(--fg);color:#0b0b0b;padding-inline:22px}
+.lap:hover p{color:#333}
+.lap:hover .years{color:#0b0b0b}
+.titles{overflow:hidden;margin-top:clamp(90px,14vh,170px);white-space:nowrap;padding:18px 0;background:var(--fg);color:#0b0b0b;transform:rotate(2deg) scale(1.03)}
+.titles .group span::after{background:var(--accent)}
+.titles span{font-style:italic;font-weight:900;text-transform:uppercase}
+.art::before{animation:drift 9s linear infinite alternate}
+@keyframes drift{from{translate:-6% -3%}to{translate:6% 3%}}
+.art{perspective:900px}
+.art span{transition:transform .4s cubic-bezier(.16,1,.3,1);transform:rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg))}
+.hero h1 .wd{display:inline-block}
+.anim .hero h1 .wd{animation:slam .8s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--n) * 90ms + 120ms)}
+.anim .hero h1{animation:none}
+@keyframes slam{from{opacity:0;translate:-.6em 0;rotate:-4deg}}
+.ring{position:fixed;left:0;top:0;z-index:25;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on);font-weight:800;font-style:italic;text-transform:uppercase;pointer-events:none;scale:0;transition:scale .3s cubic-bezier(.16,1,.3,1)}
+.ring.on{scale:1}
+@media(max-width:760px){.lap{grid-template-columns:1fr;gap:8px}.ring{display:none}}
+
+/* the tilted bands stay inside the page, on phones too */
+html{overflow-x:clip}
+body{overflow-x:clip}
+</style>
+<style>:root{--accent: #ff5a36;}</style>
+<style>*{scrollbar-width:none!important}::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+  <nav>
+    <a class="ini" href="#top">YN</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="solid" href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <p class="who">Your Name</p>
+    <h1>Your headline goes here.</h1>
+    <div class="under">
+      <p class="intro">Your role. One line about what you do.</p>
+      <a class="go" href="#work"><span>See the work</span><i aria-hidden="true">&#8595;</i></a>
+    </div>
+  </header>
+
+  
+  <div class="bands" aria-hidden="true">
+    <div class="band a"><div class="track" data-dir="-1"><div class="group"><span>Skill one</span><span>Skill two</span><span>Skill three</span><span>Skill four</span><span>Skill five</span><span>Skill six</span><span>Skill seven</span><span>Skill one</span><span>Skill two</span><span>Skill three</span><span>Skill four</span><span>Skill five</span><span>Skill six</span><span>Skill seven</span><span>Skill one</span><span>Skill two</span><span>Skill three</span><span>Skill four</span><span>Skill five</span><span>Skill six</span><span>Skill seven</span></div><div class="group"><span>Skill one</span><span>Skill two</span><span>Skill three</span><span>Skill four</span><span>Skill five</span><span>Skill six</span><span>Skill seven</span><span>Skill one</span><span>Skill two</span><span>Skill three</span><span>Skill four</span><span>Skill five</span><span>Skill six</span><span>Skill seven</span><span>Skill one</span><span>Skill two</span><span>Skill three</span><span>Skill four</span><span>Skill five</span><span>Skill six</span><span>Skill seven</span></div></div></div>
+    <div class="band b"><div class="track" data-dir="1"><div class="group"><span>Skill seven</span><span>Skill six</span><span>Skill five</span><span>Skill four</span><span>Skill three</span><span>Skill two</span><span>Skill one</span><span>Skill seven</span><span>Skill six</span><span>Skill five</span><span>Skill four</span><span>Skill three</span><span>Skill two</span><span>Skill one</span><span>Skill seven</span><span>Skill six</span><span>Skill five</span><span>Skill four</span><span>Skill three</span><span>Skill two</span><span>Skill one</span></div><div class="group"><span>Skill seven</span><span>Skill six</span><span>Skill five</span><span>Skill four</span><span>Skill three</span><span>Skill two</span><span>Skill one</span><span>Skill seven</span><span>Skill six</span><span>Skill five</span><span>Skill four</span><span>Skill three</span><span>Skill two</span><span>Skill one</span><span>Skill seven</span><span>Skill six</span><span>Skill five</span><span>Skill four</span><span>Skill three</span><span>Skill two</span><span>Skill one</span></div></div></div>
+  </div>
+
+  <main>
+    
+    
+    <div class="stats"><div class="rv"><b data-count="4">4</b><span>projects</span></div><div class="rv"><b data-count="7">7</b><span>tools</span></div><div class="rv"><b data-count="2">2</b><span>roles</span></div></div>
+    
+
+    
+    <section id="work">
+      <h2 class="rv">Selected<br>work</h2>
+      
+      <div class="stack">
+        
+        <article class="card" style="--i:0">
+          <div class="words">
+            <span class="num">01</span>
+            <h3>Project one</h3>
+            <p>A short line about what it does.</p>
+            
+          </div>
+          <div class="art art-0">
+            <span aria-hidden="true">P</span>
+          </div>
+        </article>
+        
+        <article class="card" style="--i:1">
+          <div class="words">
+            <span class="num">02</span>
+            <h3>Project two</h3>
+            <p>Who it is for and why it matters.</p>
+            
+          </div>
+          <div class="art art-1">
+            <span aria-hidden="true">P</span>
+          </div>
+        </article>
+        
+        <article class="card" style="--i:2">
+          <div class="words">
+            <span class="num">03</span>
+            <h3>Project three</h3>
+            <p>Add the problem you set out to solve.</p>
+            
+          </div>
+          <div class="art art-2">
+            <span aria-hidden="true">P</span>
+          </div>
+        </article>
+        
+        <article class="card" style="--i:3">
+          <div class="words">
+            <span class="num">04</span>
+            <h3>Project four</h3>
+            <p>Say what changed once it was built.</p>
+            
+          </div>
+          <div class="art art-0">
+            <span aria-hidden="true">P</span>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+
+    <section id="about">
+      <p class="say">This is where a few sentences about you go: what you make, how you like to work and what you want to do next. Keep it short and plain.</p>
+      
+      <ul class="skills"><li class="rv"><span>Skill one</span></li><li class="rv"><span>Skill two</span></li><li class="rv"><span>Skill three</span></li><li class="rv"><span>Skill four</span></li><li class="rv"><span>Skill five</span></li><li class="rv"><span>Skill six</span></li><li class="rv"><span>Skill seven</span></li></ul>
+      
+    </section>
+
+    
+    <section id="experience">
+      <h2 class="rv">Track<br>record</h2>
+      
+      <div class="lap rv"><span class="years">2026</span><h3>Role title</h3><div><b>Company name</b><p>One or two lines about what you did there and what came of it.</p></div></div>
+      
+      <div class="lap rv"><span class="years">2025</span><h3>Earlier role</h3><div><b>Team or club name</b><p>Mention something you built, ran or improved.</p></div></div>
+      
+    </section>
+    
+
+    
+    <section id="education">
+      <h2 class="rv">Where I<br>studied</h2>
+      
+      <div class="edu rv">
+        <span class="years">2023 - 2027</span>
+        <div><h3>Your university</h3><p>Your degree</p></div>
+      </div>
+      
+      <div class="edu rv">
+        <span class="years">2021 - 2023</span>
+        <div><h3>Your school</h3><p>Your subjects</p></div>
+      </div>
+      
+    </section>
+    
+  </main>
+
+  
+  <div class="titles" aria-hidden="true"><div class="track" data-dir="1"><div class="group"><span>Project one</span><span>Project two</span><span>Project three</span><span>Project four</span><span>Project one</span><span>Project two</span><span>Project three</span><span>Project four</span></div><div class="group"><span>Project one</span><span>Project two</span><span>Project three</span><span>Project four</span><span>Project one</span><span>Project two</span><span>Project three</span><span>Project four</span></div></div></div>
+  
+  <div class="ring" aria-hidden="true">View</div>
+
+  <footer id="contact">
+    <div class="run" aria-hidden="true"><div class="track" data-dir="-1"><div class="group"><span>Let's talk</span><span>Let's talk</span><span>Let's talk</span><span>Let's talk</span></div><div class="group"><span>Let's talk</span><span>Let's talk</span><span>Let's talk</span><span>Let's talk</span></div></div></div>
+    <h2 class="sr">Contact</h2>
+    <a class="mail rv" href="mailto:hello@example.com">hello@example.com</a>
+    <div class="fine"><span>&copy; Your Name</span><a href="#top">Back to top &#8593;</a></div>
+  </footer>
+
+  <script>// Velocity: everything answers to how fast you scroll. No libraries.
+(function () {
+  var doc = document.documentElement, body = document.body;
+  var preview = body.classList.contains('is-preview');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var accent = getComputedStyle(doc).getPropertyValue('--accent').trim() || '#ff5a36';
+
+  // a long headline or a very long word: smaller type, so no word is cut in half
+  var head = document.querySelector('h1');
+  function fitHead() {
+    if (!head || !head.parentElement.clientWidth) return;
+    head.style.fontSize = head.style.maxWidth = '';
+    head.style.overflowWrap = 'normal';
+    var box = head.parentElement, pad = getComputedStyle(box);
+    var room = box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    var size = parseFloat(getComputedStyle(head).fontSize);
+    var long = head.textContent.length > 48;
+    if (long) size *= 0.72;
+    head.style.fontStretch = long ? '100%' : '';
+    head.style.fontSize = size + 'px';
+    // a width limit counted in characters would shrink along with the type, so drop it
+    if (long || head.scrollWidth > head.clientWidth + 1) head.style.maxWidth = '100%';
+    for (var i = 0; i < 24 && size > 22 && (head.scrollWidth > head.clientWidth + 1 || head.offsetWidth > room + 1); i++) head.style.fontSize = (size *= 0.93) + 'px';
+    head.style.overflowWrap = '';
+  }
+  fitHead();
+  if (document.fonts) document.fonts.ready.then(fitHead);
+  addEventListener('resize', fitHead);
+
+  // in-page links scroll, also inside a preview frame
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    var to = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (to) { e.preventDefault(); to.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+
+  // black or white on the accent, whichever reads better
+  var probe = document.createElement('canvas').getContext('2d');
+  probe.fillStyle = accent;
+  if (probe.fillStyle.charAt(0) === '#') {
+    var l = [1, 3, 5].map(function (i) { var v = parseInt(probe.fillStyle.substr(i, 2), 16) / 255; return v <= 0.04 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    doc.style.setProperty('--on', 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.18 ? '#0b0b0b' : '#ffffff');
+  }
+
+  // the statement is read word by word as it passes
+  var say = document.querySelector('.say'), words = [];
+  if (say && !reduce) {
+    var parts = say.textContent.trim().split(/\s+/);
+    say.textContent = '';
+    parts.forEach(function (w) { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; say.appendChild(s); say.appendChild(document.createTextNode(' ')); words.push(s); });
+  }
+
+  if (!preview && !reduce && 'IntersectionObserver' in window) {
+    doc.classList.add('anim');
+    var seen = new IntersectionObserver(function (all) {
+      all.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { seen.observe(el); });
+  }
+
+  // speed lines behind the hero
+  var canvas = document.querySelector('.field'), g = canvas && canvas.getContext('2d'), lines = [], W = 0, H = 0;
+  function size() {
+    if (!g) return;
+    var r = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * r; canvas.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
+    lines = [];
+    for (var i = 0; i < Math.min(130, W / 9); i++) lines.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), hot: Math.random() < 0.14 });
+  }
+  function draw(dt, v) {
+    if (!g) return;
+    g.clearRect(0, 0, W, H);
+    var glow = g.createRadialGradient(W * 0.82, H * 0.2, 0, W * 0.82, H * 0.2, Math.max(W, H) * 0.6);
+    glow.addColorStop(0, accent); glow.addColorStop(1, 'transparent');
+    g.globalAlpha = 0.2; g.fillStyle = glow; g.fillRect(0, 0, W, H);
+    lines.forEach(function (s) {
+      var speed = 60 + s.z * 520 + v * 1900 * (0.3 + s.z);
+      s.x -= speed * dt;
+      var long = 14 + s.z * 90 + v * 260;
+      if (s.x + long < 0) { s.x = W + Math.random() * 200; s.y = Math.random() * H; }
+      g.globalAlpha = 0.1 + s.z * (s.hot ? 0.75 : 0.3);
+      g.strokeStyle = s.hot ? accent : '#ffffff';
+      g.lineWidth = 0.6 + s.z * 1.8;
+      g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x + long, s.y - long * 0.12); g.stroke();
+    });
+    g.globalAlpha = 1;
+  }
+  size();
+  addEventListener('resize', size);
+
+  // the tickers: moved by hand every frame, so the extra speed from scrolling is smooth,
+  // capped, and fades away. Kept in its own function so its variables clash with nothing.
+  (function marquee() {
+    if (reduce) return;
+    var BASE = 55, MAX_BOOST = 900;   // pixels per second
+    var tracks = Array.prototype.map.call(document.querySelectorAll('.track'), function (t) { return { el: t, x: 0, dir: +t.dataset.dir }; });
+    var was = scrollY, then = performance.now(), boost = 0;
+    requestAnimationFrame(function tick(now) {
+      var dt = Math.min((now - then) / 1000, 0.05); then = now;
+      var speed = dt > 0 ? Math.abs(scrollY - was) / dt : 0; was = scrollY;
+      boost += (Math.min(speed * 0.35, MAX_BOOST) - boost) * Math.min(dt * 5, 1);
+      tracks.forEach(function (t) {
+        var w = t.el.firstElementChild.offsetWidth;
+        if (!w) return;
+        t.x += t.dir * (BASE + boost) * dt;
+        t.x = ((t.x % w) - w) % w;
+        t.el.style.transform = 'translate3d(' + t.x + 'px,0,0)';
+        t.el.style.fontStretch = (100 + boost / MAX_BOOST * 25) + '%';
+      });
+      requestAnimationFrame(tick);
+    });
+  })();
+
+  var arts = document.querySelectorAll('.art');
+  var lastY = scrollY, last = performance.now(), v = 0;
+
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+    var y = scrollY, speed = dt > 0 ? (y - lastY) / dt : 0; lastY = y;
+    v += (Math.min(Math.abs(speed) / 2600, 1) - v) * Math.min(dt * 6, 1);
+    doc.style.setProperty('--v', v.toFixed(3));
+    if (y < innerHeight) draw(dt, v);
+    arts.forEach(function (a) {
+      var r = a.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) a.style.setProperty('--shift', ((r.top / innerHeight) * 9).toFixed(2));
+    });
+    if (words.length) {
+      var box = say.getBoundingClientRect(), lit = (innerHeight * 0.88 - box.top) / (innerHeight * 0.45 + box.height * 0.4) * words.length;
+      words.forEach(function (w, i) { w.style.opacity = i < lit ? 1 : 0.16; });
+    }
+    requestAnimationFrame(frame);
+  }
+  if (reduce) draw(0, 0); else requestAnimationFrame(frame);
+})();
+
+// entrance, counting numbers and the pointer
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var anim = document.documentElement.classList.contains('anim');
+  var h1 = document.querySelector('.hero h1');
+  if (h1 && anim) {
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.textContent = '';
+    words.forEach(function (w, i) { var s = document.createElement('span'); s.className = 'wd'; s.style.setProperty('--n', i); s.textContent = w; h1.appendChild(s); h1.appendChild(document.createTextNode(' ')); });
+  }
+  if (anim) document.querySelectorAll('[data-count]').forEach(function (b) {
+    var end = +b.dataset.count, done = false;
+    b.textContent = '0';
+    new IntersectionObserver(function (all) {
+      if (done || !all[0].isIntersecting) return;
+      done = true;
+      var from = performance.now();
+      requestAnimationFrame(function step(now) { var k = Math.min((now - from) / 1100, 1); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); });
+    }).observe(b);
+  });
+  var ring = document.querySelector('.ring');
+  if (reduce || !ring || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var at = { x: -100, y: -100 }, now = { x: -100, y: -100 };
+  addEventListener('pointermove', function (e) { at.x = e.clientX; at.y = e.clientY; });
+  (function follow() { now.x += (at.x - now.x) * 0.2; now.y += (at.y - now.y) * 0.2; ring.style.transform = 'translate(' + now.x + 'px,' + now.y + 'px)'; requestAnimationFrame(follow); })();
+  document.querySelectorAll('.art').forEach(function (a) {
+    var linked = a.closest('.card').querySelector('a.go');
+    a.addEventListener('pointerenter', function () { if (linked) ring.classList.add('on'); });
+    a.addEventListener('pointermove', function (e) { var b = a.getBoundingClientRect(); a.style.setProperty('--tx', ((e.clientX - b.left) / b.width - 0.5) * 34 + 'deg'); a.style.setProperty('--ty', -((e.clientY - b.top) / b.height - 0.5) * 34 + 'deg'); });
+    a.addEventListener('pointerleave', function () { ring.classList.remove('on'); a.style.removeProperty('--tx'); a.style.removeProperty('--ty'); });
+    a.addEventListener('click', function () { if (linked) linked.click(); });
+  });
+})();
+</script>
+</body>
+</html>

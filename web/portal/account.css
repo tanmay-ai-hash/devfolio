@@ -1,0 +1,81 @@
+/* Account: who you are, then what you can change, then (far apart) what you can destroy. */
+.acct{max-width:1120px}
+.acct .head h1{font-size:clamp(52px,8.4vw,120px)}
+
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3.5vw,44px);padding:clamp(22px,3.5vw,44px);border-radius:32px}
+.mono{position:relative;flex:none;width:clamp(96px,11vw,136px);aspect-ratio:1;display:grid;place-items:center}
+.mono svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.mono circle{fill:#ffffff0a;stroke:#ffffff3d;stroke-width:1.5;stroke-dasharray:100;animation:draw 1.6s var(--ease) .2s backwards}
+@keyframes draw{from{stroke-dashoffset:100}}
+.mono b{font:italic 700 clamp(38px,4.6vw,56px)/1 var(--display);letter-spacing:0}
+.mono i{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.orbit{animation:orbit 12s linear infinite}
+.orbit::after{content:"";position:absolute;left:calc(50% - 5px);top:-3px;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px 4px #ff5a3666}
+@keyframes orbit{to{rotate:360deg}}
+.me.away .orbit{animation-play-state:paused}
+.ripple{box-shadow:0 0 0 2px var(--acc);opacity:0}
+.me.saved .ripple{animation:ripple 1s var(--ease)}
+@keyframes ripple{from{opacity:1;scale:1}to{opacity:0;scale:1.35}}
+
+.me-words{flex:1 1 260px;display:grid;gap:4px}
+.me-name{font:italic 700 clamp(36px,4.8vw,64px)/1.08 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere;padding-bottom:.06em}
+.me-name span{display:inline-block;white-space:pre;animation:letter .7s var(--ease) backwards;animation-delay:calc(var(--i)*22ms)}
+.me-name .word{white-space:normal;animation:none}
+@keyframes letter{from{opacity:0;translate:0 .45em}}
+.me-name.long{font-size:clamp(25px,3.2vw,44px)}
+.me-mail{color:var(--fg-2);font-size:clamp(16px,1.4vw,19px);overflow-wrap:anywhere}
+.unsaved{color:var(--acc);font-size:14px;font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(22px,3vw,40px);margin:0;animation:rise .9s var(--ease) backwards}
+.facts dt{color:var(--dim);font-size:14px}
+.facts dd{margin:2px 0 0;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.facts a{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:6px}
+.me.loading .mono b,.me.loading .me-name{opacity:0}
+.me.broken .mono,.me.broken .me-name{display:none}
+
+.settings{margin-top:clamp(36px,6vw,80px)}
+.set{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:start;padding-block:clamp(30px,4.5vw,56px);border-top:1px solid var(--line)}
+.set-words{display:grid;gap:12px}
+.set h2,.danger h2{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.05em}
+.set-words p{color:var(--fg-2);font-size:17px;max-width:34ch}
+.set form{display:grid;gap:18px}
+.field>label{display:block}
+.field{display:grid;gap:6px;color:var(--fg-2);font-size:14px;font-weight:600}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.ok{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;opacity:0;translate:-8px 0;transition:opacity .35s,translate .5s var(--ease)}
+.ok svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease) .15s}
+.done .ok{opacity:1;translate:0}
+.done .ok path{stroke-dashoffset:0}
+.meter{display:block;height:3px;margin-top:4px;border-radius:3px;background:#ffffff17;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease),background-color .3s}
+.meter.full i{background:var(--fg)}
+
+.danger{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:clamp(56px,9vw,120px);padding:clamp(22px,3.5vw,44px);border-radius:var(--r);background:linear-gradient(160deg,#ff7a6614,#ff7a6605);box-shadow:inset 0 0 0 1px #ff7a6659}
+.danger>div{flex:1 1 320px;display:grid;gap:12px}
+.danger h2{color:var(--danger)}
+.danger p{color:var(--fg-2);max-width:52ch;overflow-wrap:anywhere}
+.danger a{text-underline-offset:4px;font-weight:600;color:var(--fg)}
+.doomed{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.doomed li{max-width:100%;padding:6px 13px;border-radius:999px;background:#ffffff0d;color:var(--fg-2);font-size:14px;overflow-wrap:anywhere}
+
+/* sections arrive as they are scrolled to; account.js only adds this when motion is welcome */
+.reveal.wait{opacity:0;translate:0 34px}
+.reveal{transition:opacity .8s var(--ease),translate .9s var(--ease)}
+
+@media (max-width:760px){
+  .set{grid-template-columns:minmax(0,1fr)}
+  .me{flex-direction:column;align-items:flex-start}
+  .me-words{flex:none;width:100%}
+  .orbit{animation-duration:20s}
+  .orbit::after{box-shadow:none}
+}
+@media (max-width:480px){
+  .act{flex-direction:column;align-items:stretch;gap:12px}
+  .danger>.btn{width:100%}
+  /* takes no room until there is something to say */
+  .ok{justify-content:center;height:0;margin-top:-12px}
+  .done .ok{height:24px;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .mono circle,.orbit,.me-name span,.facts,.me.saved .ripple{animation:none}
+}

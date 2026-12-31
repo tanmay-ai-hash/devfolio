@@ -1,0 +1,51 @@
+/* The Style tab. Loaded after builder.css. */
+.style-tab{container:style-tab/inline-size;display:grid;gap:18px}
+.look{display:grid;gap:8px}
+.look h2{font-size:17px;letter-spacing:-.02em}
+.look-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.accent{display:flex;align-items:center;gap:10px;color:var(--fg-2);font-size:14px;font-weight:600;cursor:pointer}
+.accent .swatch{width:36px;height:36px}
+
+.style-tab .palettes{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.style-tab .palettes button{gap:4px;padding:4px 4px 6px;font-size:12px}
+.style-tab .palettes span,.fonts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.style-tab .palettes i{height:40px}
+
+.fonts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fonts button{display:grid;align-content:center;gap:4px;min-height:68px;padding:8px 12px;border:0;border-radius:14px;background:#ffffff0a;color:var(--fg-2);text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.fonts button:hover{background:#ffffff1a;color:#fff}
+.fonts [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--fg);color:#fff}
+.fonts b{color:var(--fg);font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.fonts span{font-size:12px;line-height:1.3;letter-spacing:0}
+
+.quick{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px}
+.quick-name{display:grid;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.quick-name small{font-size:12px;letter-spacing:0}
+.quick-set{display:flex;gap:2px;padding:3px;border-radius:999px;background:#ffffff0a}
+.quick-set label{flex:1 1 auto}
+.quick-set label span{justify-content:center;min-height:34px;padding:0 8px;background:none}
+
+.more{border-top:1px solid var(--line)}
+.more summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 6px;border-radius:12px;color:var(--fg-2);font-size:15px;font-weight:600;list-style:none;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{color:#fff}
+.more summary:focus-visible{outline-offset:-2px}
+.more summary>span:first-child{flex:1}
+.more[open]>summary .ic-chevron,.part[open]>summary .ic-chevron{rotate:180deg}
+.parts{border-radius:18px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff12}
+.part+.part{border-top:1px solid #ffffff12}
+.part summary{min-height:52px;padding:0 16px;border-radius:18px;color:var(--fg)}
+.part .group-body{padding-top:6px}
+
+@container style-tab (max-width:390px){
+  .look{gap:6px}
+  .style-tab .palettes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .style-tab{gap:14px}
+  .style-tab .palettes i{height:34px}
+  .style-tab .palettes i::before{top:9px}
+  .style-tab .palettes i::after{bottom:8px}
+  .fonts button{padding:8px}
+  .quick{grid-template-columns:56px minmax(0,1fr)}
+  .quick-set label span{padding:0 6px;font-size:13px}
+}
+@media (pointer:coarse){.quick-set label span{min-height:42px}}
