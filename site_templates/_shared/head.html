@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-design="{{ slug }}" data-mode="{{ 'light' if light else 'dark' }}" data-motion="{{ st.motion }}" data-effects="{{ st.effects }}" data-radius="{{ st.radius }}" data-hero="{{ st.hero_align }}" data-projects="{{ st.project_layout }}" data-photo="{{ st.photo_shape }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="{{ 'light' if light else 'dark' }}">
+<meta name="theme-color" content="{{ bg }}">
+<meta name="darkreader-lock">
+<title>{{ st.page_title or c.name }}</title>
+<meta name="description" content="{{ st.page_description or c.intro or c.headline }}">
+<meta property="og:title" content="{{ st.page_title or c.name }}">
+<meta property="og:description" content="{{ st.page_description or c.intro or c.headline }}">
+<link rel="icon" href="{{ icon }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% for url in fonts %}
+<link rel="stylesheet" href="{{ url }}">
+{% endfor %}
+<style>{{ tokens | safe }}</style>
+{% if inline %}<style>{{ css | safe }}</style>{% else %}<link rel="stylesheet" href="assets/style.css">{% endif %}
+
+{% if st.custom_css.strip() %}
+<style>
+{{ st.custom_css | safe }}
+</style>
+{% endif %}
+</head>

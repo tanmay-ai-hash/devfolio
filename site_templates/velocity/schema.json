@@ -1,5 +1,93 @@
 {
   "name": "Velocity",
-  "description": "Huge type, kinetic stripe, scroll-triggered reveals.",
-  "fields": ["name", "headline", "intro", "email", "skills", "projects", "accent"]
+  "description": "Wide slanted type, speed lines and stacked project cards that react to your scroll.",
+  "fields": [
+    "name",
+    "headline",
+    "intro",
+    "about",
+    "email",
+    "phone",
+    "location",
+    "photo",
+    "links",
+    "skills",
+    "projects",
+    "experience",
+    "education",
+    "achievements",
+    "custom_sections",
+    "accent",
+    "style"
+  ],
+  "defaults": {
+    "accent": "#ff5a36",
+    "style": {
+      "mode": "design",
+      "background": "",
+      "text": "",
+      "heading_font": "design",
+      "body_font": "design",
+      "heading_scale": 1.0,
+      "text_scale": 1.0,
+      "heading_weight": "design",
+      "heading_case": "design",
+      "radius": "design",
+      "spacing": "regular",
+      "motion": "full",
+      "effects": "full",
+      "hero_align": "design",
+      "project_layout": "design",
+      "photo_place": "about",
+      "photo_shape": "design",
+      "section_order": [],
+      "hidden_sections": [],
+      "section_titles": {},
+      "show_nav": true,
+      "nav_cta": "",
+      "hero_button": "",
+      "footer_text": "",
+      "show_credit": true,
+      "page_title": "",
+      "page_description": "",
+      "custom_css": ""
+    }
+  },
+  "titles": {
+    "about": "About me",
+    "projects": "Selected work",
+    "skills": "Skills",
+    "experience": "Track record",
+    "education": "Where I studied",
+    "achievements": "Personal bests",
+    "contact": "Let's talk"
+  },
+  "labels": {
+    "about": "About",
+    "projects": "Work",
+    "skills": "Skills",
+    "experience": "Record",
+    "education": "Studies",
+    "achievements": "Bests",
+    "contact": "Contact"
+  },
+  "look": {
+    "heading": "archivo",
+    "body": "archivo",
+    "also": [],
+    "weight": 900,
+    "lit": 0,
+    "dark": {
+      "bg": "#0a0a0a",
+      "panel": "#151515",
+      "fg": "#f2f2f0",
+      "soft": "#a5a5a1"
+    },
+    "light": {
+      "bg": "#f3f2ee",
+      "panel": "#e6e4de",
+      "fg": "#0d0d0d",
+      "soft": "#5a5955"
+    }
+  }
 }

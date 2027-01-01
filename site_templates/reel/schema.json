@@ -1,0 +1,93 @@
+{
+  "name": "Reel",
+  "description": "A film about you: a title card, projects on a strip that runs sideways, end credits.",
+  "fields": [
+    "name",
+    "headline",
+    "intro",
+    "about",
+    "email",
+    "phone",
+    "location",
+    "photo",
+    "links",
+    "skills",
+    "projects",
+    "experience",
+    "education",
+    "achievements",
+    "custom_sections",
+    "accent",
+    "style"
+  ],
+  "defaults": {
+    "accent": "#ff5a36",
+    "style": {
+      "mode": "design",
+      "background": "",
+      "text": "",
+      "heading_font": "design",
+      "body_font": "design",
+      "heading_scale": 1.0,
+      "text_scale": 1.0,
+      "heading_weight": "design",
+      "heading_case": "design",
+      "radius": "design",
+      "spacing": "regular",
+      "motion": "full",
+      "effects": "full",
+      "hero_align": "design",
+      "project_layout": "design",
+      "photo_place": "about",
+      "photo_shape": "design",
+      "section_order": [],
+      "hidden_sections": [],
+      "section_titles": {},
+      "show_nav": true,
+      "nav_cta": "",
+      "hero_button": "",
+      "footer_text": "",
+      "show_credit": true,
+      "page_title": "",
+      "page_description": "",
+      "custom_css": ""
+    }
+  },
+  "titles": {
+    "about": "Synopsis",
+    "projects": "The scenes",
+    "skills": "Starring",
+    "experience": "Previously on",
+    "education": "Trained at",
+    "achievements": "Awards season",
+    "contact": "Fin."
+  },
+  "labels": {
+    "about": "Synopsis",
+    "projects": "Scenes",
+    "skills": "Cast",
+    "experience": "Credits",
+    "education": "Training",
+    "achievements": "Awards",
+    "contact": "Fin"
+  },
+  "look": {
+    "heading": "big-shoulders",
+    "body": "inter-tight",
+    "also": [],
+    "weight": 900,
+    "lit": 0,
+    "dark": {
+      "bg": "#09090a",
+      "panel": "#141416",
+      "fg": "#f1eee8",
+      "soft": "#a19d96"
+    },
+    "light": {
+      "bg": "#f2ede3",
+      "panel": "#e5dfd2",
+      "fg": "#12100d",
+      "soft": "#625c52"
+    }
+  }
+}

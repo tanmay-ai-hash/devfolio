@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: devfolio
+    runtime: docker
+    plan: starter  # persistent disks need a paid plan
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEVFOLIO_DATA
+        value: /data
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+    disk:
+      name: devfolio-data
+      mountPath: /data
+      sizeGB: 1

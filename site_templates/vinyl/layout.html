@@ -1,0 +1,86 @@
+{% import "_shared/parts.html" as ui %}
+{% include "_shared/head.html" %}
+<body class="{% if inline %}is-preview{% endif %}">
+  <nav>
+    <a href="#top">{{ c.name }}</a>
+    {% if st.show_nav and (menu or shown.contact) %}<div>{{ ui.menu(menu, cta, shown.contact, st.show_nav) }}</div>{% endif %}
+
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="copy">
+      <p class="kicker">{{ c.name }}, the album</p>
+      <h1>{{ c.headline }}</h1>
+      {{ ui.tag('p', c.intro, 'intro') }}
+      {% if start or shown.contact %}
+      <p class="acts">
+        {% if start %}<a class="btn solid" href="#{{ start.id }}">{{ st.hero_button or ('Play side A' if start.key == 'projects' else start.label) }}</a>{% endif %}
+
+        {% if shown.contact %}<a class="btn" href="#contact">Get in touch</a>{% endif %}
+
+      </p>
+      {% endif %}
+    </div>
+    <div class="deck"{% if not hero_photo %} aria-hidden="true"{% endif %}>
+      <div class="disc" aria-hidden="true"><div class="spin"><i class="label"><b>{{ initials }}</b></i></div></div>
+      <div class="sleeve{% if hero_photo %} has-photo{% endif %}">{% if hero_photo %}<img src="{{ img_base }}{{ hero_photo }}" alt="Portrait of {{ c.name }}">{% else %}<canvas class="cover" data-seed="0"></canvas><span>{{ initials }}</span>{% endif %}</div>
+    </div>
+  </header>
+
+  <canvas class="spectrum fx" aria-hidden="true"></canvas>
+
+  <main>
+  {% for s in sections %}
+  {% if s.key == 'contact' %}
+    <section class="contact" id="contact" data-section="contact" data-title="{{ s.title if s.renamed else 'Last track' }}">
+      <h2 class="rv">{{ s.title }}</h2>
+      {% if c.email %}<a class="btn solid big rv" href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+
+      <div class="rv">{{ ui.reach(c) }}</div>
+    </section>
+  {% else %}
+    <section id="{{ s.id }}" data-section="{{ s.key }}" data-title="{{ s.title }}">
+      <h2 class="rv">{{ s.title }}</h2>
+    {% if s.key == 'about' %}
+      <div class="{% if about_photo %}with-photo{% if not c.about.strip() %} alone{% endif %}{% endif %}">
+        {% if c.about.strip() %}<p class="read rv{% if c.about | length > 320 %} long{% endif %}">{{ c.about.strip() }}</p>{% endif %}
+
+        {{ ui.photo(about_photo, img_base, c.name, 'rv') }}
+      </div>
+    {% elif s.key == 'projects' %}
+      <ol class="tracks">
+        {% for p in c.projects %}
+        <li class="rv">
+          <span class="no">{{ 'A' if loop.index0 < (loop.length + 1) // 2 else 'B' }}{{ loop.index }}</span>
+          <div class="art">{% if p.image %}<img src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% else %}<canvas class="cover" data-seed="{{ loop.index }}" aria-hidden="true"></canvas>{% endif %}</div>
+          <div class="info"><h3>{{ p.title }}</h3>{{ ui.tag('p', p.description, 'text-block') }}{{ ui.tags(p.tags) }}</div>
+          {% if p.link %}<a class="btn" href="{{ p.link }}" target="_blank" rel="noopener">Open &#8599;</a>{% else %}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>{% endif %}
+
+        </li>
+        {% endfor %}
+      </ol>
+    {% elif s.key == 'skills' %}
+      <ul class="skills">{% for w in c.skills %}<li class="rv">{{ w }}</li>{% endfor %}</ul>
+    {% elif s.key in ('experience', 'achievements') %}
+      <div class="singles{% if s.key == 'achievements' %} gold{% endif %}">
+        {% for x in s.entries %}
+        <article class="single entry rv">
+          <i class="seven" aria-hidden="true"></i>
+          {{ ui.tag('span', x.years, 'years') }}{{ ui.head(x) }}{{ ui.tag('b', x.sub) }}{{ ui.tag('p', x.text) }}
+        </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% for x in s.entries %}
+      {% set lead = x.years or x.sub %}
+      <div class="studio entry rv{% if not lead %} nolead{% endif %}">{{ ui.tag('em', lead) }}{{ ui.head(x) }}{{ ui.tag('p', x.text or (x.sub if x.years else '')) }}</div>
+      {% endfor %}
+    {% endif %}
+    </section>
+  {% endif %}
+  {% endfor %}
+  </main>
+
+  {{ ui.fine(c, st, 'Flip back to side A ↑') }}
+  <div class="playing" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i></span><b>Intro</b><i class="seek"><i></i></i></div>
+{% include "_shared/foot.html" %}

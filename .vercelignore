@@ -1,0 +1,11 @@
+.env
+.env.*
+.venv
+/data
+/tests
+conftest.py
+requirements-dev.txt
+**/__pycache__
+.pytest_cache
+Dockerfile
+render.yaml

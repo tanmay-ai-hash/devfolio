@@ -1,13 +1,9 @@
-# Python
+data/
 .venv/
+.env
 __pycache__/
 *.pyc
 .pytest_cache/
-
-# Private settings
-.env
-
-# Created by the app: accounts, uploaded resumes and photos, exported sites
-*.db
-uploads/
-generated/
+.vercel/
+.env.*
+!.env.example

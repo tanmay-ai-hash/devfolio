@@ -1,5 +1,93 @@
 {
   "name": "Orbit",
-  "description": "Deep-space look with a glowing planet hero, star field and glass cards.",
-  "fields": ["name", "headline", "intro", "email", "skills", "projects", "education", "accent"]
+  "description": "A planet made of particles with your skills circling it, and glass project panels.",
+  "fields": [
+    "name",
+    "headline",
+    "intro",
+    "about",
+    "email",
+    "phone",
+    "location",
+    "photo",
+    "links",
+    "skills",
+    "projects",
+    "experience",
+    "education",
+    "achievements",
+    "custom_sections",
+    "accent",
+    "style"
+  ],
+  "defaults": {
+    "accent": "#ff5a36",
+    "style": {
+      "mode": "design",
+      "background": "",
+      "text": "",
+      "heading_font": "design",
+      "body_font": "design",
+      "heading_scale": 1.0,
+      "text_scale": 1.0,
+      "heading_weight": "design",
+      "heading_case": "design",
+      "radius": "design",
+      "spacing": "regular",
+      "motion": "full",
+      "effects": "full",
+      "hero_align": "design",
+      "project_layout": "design",
+      "photo_place": "about",
+      "photo_shape": "design",
+      "section_order": [],
+      "hidden_sections": [],
+      "section_titles": {},
+      "show_nav": true,
+      "nav_cta": "",
+      "hero_button": "",
+      "footer_text": "",
+      "show_credit": true,
+      "page_title": "",
+      "page_description": "",
+      "custom_css": ""
+    }
+  },
+  "titles": {
+    "about": "What I do",
+    "projects": "Selected work",
+    "skills": "Skills",
+    "experience": "Flight log",
+    "education": "Where I studied",
+    "achievements": "Milestones",
+    "contact": "Say hello."
+  },
+  "labels": {
+    "about": "About",
+    "projects": "Work",
+    "skills": "Skills",
+    "experience": "Log",
+    "education": "Studies",
+    "achievements": "Milestones",
+    "contact": "Contact"
+  },
+  "look": {
+    "heading": "general-sans",
+    "body": "general-sans",
+    "also": [],
+    "weight": 600,
+    "lit": 28,
+    "dark": {
+      "bg": "#07070a",
+      "panel": "#101015",
+      "fg": "#f4f4f6",
+      "soft": "#a4a4ad"
+    },
+    "light": {
+      "bg": "#eceff5",
+      "panel": "#f8f9fc",
+      "fg": "#101218",
+      "soft": "#545967"
+    }
+  }
 }

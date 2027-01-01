@@ -1,78 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ c.name }}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-{% if inline %}<style>{{ css | safe }}</style>{% else %}<link rel="stylesheet" href="assets/style.css">{% endif %}
-<style>:root{--accent: {{ c.accent }};}</style>
-</head>
+{% import "_shared/parts.html" as ui %}
+{% include "_shared/head.html" %}
 <body class="{% if inline %}is-preview{% endif %}">
-  <div class="scan" aria-hidden="true"></div>
-  <div class="term">
-    <div class="titlebar"><i></i><i></i><i></i><span>{{ c.name | lower | replace(' ', '-') }}@portfolio: ~</span></div>
+  <nav>
+    <a class="path" href="#top">~/{{ c.name | lower | replace(' ', '-') }}<i class="caret" aria-hidden="true"></i></a>
+    {% if st.show_nav and (menu or shown.contact) %}<div>{% for s in menu %}<a href="#{{ s.id }}"{% if s.extra %} class="extra"{% endif %}><kbd>{{ loop.index }}</kbd>{{ s.label }}</a>{% endfor %}{% if shown.contact %}<a class="cta" href="#contact"><kbd>{{ menu | length + 1 }}</kbd>{{ cta }}</a>{% endif %}</div>{% endif %}
 
-    <div class="screen">
-      <section class="blk">
-        <p class="cmd"><span class="ps">$</span> whoami</p>
-        <p class="out big">{{ c.name }}</p>
-      </section>
+  </nav>
 
-      <section class="blk">
-        <p class="cmd"><span class="ps">$</span> cat headline.txt</p>
-        <h1 class="out" data-type>{{ c.headline }}</h1>
-      </section>
+  <header class="hero" id="top">
+    <canvas class="field fx" data-letters="{{ initials }}" aria-hidden="true"></canvas>
+    <div class="lede">
+      {{ ui.photo(hero_photo, img_base, c.name, 'small') }}
+      <p class="cmd">$ whoami</p>
+      <p class="who">{{ c.name }}</p>
+      <h1 data-decode>{{ c.headline }}</h1>
+      {{ ui.tag('p', c.intro, 'intro') }}
+      {% if start or shown.contact %}
+      <p class="acts">
+        {% if start %}<a class="btn solid" href="#{{ start.id }}">{{ st.hero_button or ('ls ./work' if start.key == 'projects' else 'open ' ~ start.label) }}</a>{% endif %}
 
-      {% if c.intro %}
-      <section class="blk">
-        <p class="cmd"><span class="ps">$</span> cat about.md</p>
-        <p class="out">{{ c.intro }}</p>
-      </section>
+        {% if shown.contact %}<a class="btn" href="#contact">mail {{ c.name.split() | first | lower }}</a>{% endif %}
+
+      </p>
       {% endif %}
-
-      {% if c.show_projects %}<section class="blk" id="projects">
-        <p class="cmd"><span class="ps">$</span> ls projects/</p>
-        {% if c.projects %}
-        <div class="out rows">
-          {% for p in c.projects %}
-          <div class="row" {% if p.link %}data-href="{{ p.link }}"{% endif %}>
-            <span class="idx">[{{ loop.index }}]</span>
-            <div><b>{{ p.title }}</b><span class="d">{{ p.description }}</span>{% if p.image %}<img class="pimg" src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% endif %}{% if p.link %}<a href="{{ p.link }}" target="_blank" rel="noopener">&rarr; open</a>{% endif %}</div>
-          </div>
-          {% endfor %}
-        </div>
-        {% else %}<p class="out dim">(empty) Add projects in the editor, one per line.</p>{% endif %}
-      </section>{% endif %}
-
-      {% if c.show_education and c.education %}
-      <section class="blk" id="education">
-        <p class="cmd"><span class="ps">$</span> cat education.log</p>
-        <div class="out rows">
-          {% for e in c.education %}
-          <div class="row"><span class="idx">{{ e.years }}</span><div><b>{{ e.institution }}</b><span class="d">{{ e.degree }}</span></div></div>
-          {% endfor %}
-        </div>
-      </section>
-      {% endif %}
-
-      {% if c.show_skills and c.skills %}
-      <section class="blk" id="skills">
-        <p class="cmd"><span class="ps">$</span> skills --list</p>
-        <p class="out tags">{% for s in c.skills %}<span>{{ s }}</span>{% endfor %}</p>
-      </section>
-      {% endif %}
-
-      <section class="blk" id="contact">
-        <p class="cmd"><span class="ps">$</span> contact --now</p>
-        {% if c.email %}<p class="out"><a class="mail" href="mailto:{{ c.email }}">{{ c.email }}</a></p>{% else %}<p class="out dim">(no email set)</p>{% endif %}
-      </section>
-
-      <p class="cmd end"><span class="ps">$</span> <span class="caret"></span></p>
     </div>
-  </div>
-  {% if inline %}<script>{{ js | safe }}</script>{% else %}<script src="assets/motion.js"></script>{% endif %}
-</body>
-</html>
+  </header>
+
+  <canvas class="wave fx block" aria-hidden="true"></canvas>
+
+  <main>
+  {% if sections %}
+    <div class="term-wrap">
+      <div class="term rv">
+        <div class="bar"><span></span><span></span><span></span><b>ask this page</b></div>
+        <div class="out" aria-live="polite"><p>Type a command, or press one of these.</p></div>
+        <div class="chips">{% for s in sections %}{% set cmd = 'work' if s.key == 'projects' else 'awards' if s.key == 'achievements' else s.label | lower if s.custom else s.key %}<button type="button" data-cmd="{{ cmd }}" data-of="{{ s.id }}">{{ cmd }}</button>{% endfor %}</div>
+        <form class="prompt"><label for="cmd" aria-label="Command">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+      </div>
+    </div>
+  {% endif %}
+  {% for s in sections %}
+  {% if s.key == 'contact' %}
+    <section class="contact" id="contact" data-section="contact">
+      <h2 class="cmd rv">$ {{ s.title }}</h2>
+      {% if c.email %}
+      <a class="mail rv" href="mailto:{{ c.email }}">{{ c.email }}</a>
+      <button type="button" class="btn rv" data-copy="{{ c.email }}">copy address</button>
+      {% endif %}
+      <div class="rv">{{ ui.reach(c) }}</div>
+    </section>
+  {% else %}
+    <section id="{{ s.id }}" data-section="{{ s.key }}">
+      <h2 class="rv"><span>$ {{ s.title }}</span>{% if s.key == 'projects' %}<em>{{ c.projects | length }} found</em>{% elif s.key == 'experience' %}<em>{{ s.entries | length }} {{ 'commit' if s.entries | length == 1 else 'commits' }}</em>{% endif %}</h2>
+    {% if s.key == 'about' %}
+      <div class="{% if about_photo %}with-photo{% if not c.about.strip() %} alone{% endif %}{% endif %}">
+        {% if c.about.strip() %}<p class="say rv{% if c.about | length > 320 %} long{% endif %}">{{ c.about.strip() }}</p>{% endif %}
+
+        {{ ui.photo(about_photo, img_base, c.name, 'rv') }}
+      </div>
+    {% elif s.key == 'projects' %}
+      <div class="files">
+      {% for p in c.projects %}
+      <article class="file rv">
+        <header><span>{{ '%02d' % loop.index }}</span><span class="fname">{{ p.title | lower | replace(' ', '_') }}</span></header>
+        <div class="body">
+          <div>
+            <h3>{{ p.title }}</h3>
+            {{ ui.tag('p', p.description, 'text-block') }}
+            {{ ui.tags(p.tags) }}
+            {% if p.link %}<a class="btn" href="{{ p.link }}" target="_blank" rel="noopener">open &#8599;</a>{% endif %}
+
+          </div>
+          <div class="scope">{% if p.image %}<img src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% else %}<canvas data-seed="{{ loop.index }}" aria-hidden="true"></canvas>{% endif %}</div>
+        </div>
+      </article>
+      {% endfor %}
+      </div>
+    {% elif s.key == 'skills' %}
+      <ul class="skills">{% for w in c.skills %}<li class="rv">{{ w }}</li>{% endfor %}</ul>
+    {% elif s.key == 'experience' %}
+      <ol class="git">
+        {% for x in s.entries %}
+        <li class="entry rv">{{ ui.tag('span', x.years, 'years') }}{{ ui.head(x) }}{{ ui.tag('b', x.sub) }}{{ ui.tag('p', x.text) }}</li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      {% for x in s.entries %}
+      {% set lead = x.years or x.sub %}
+      <div class="log entry rv{% if not lead %} nolead{% endif %}">{% if lead %}<span class="years">[{{ lead }}]</span>{% endif %}<div>{{ ui.head(x) }}{{ ui.tag('p', x.sub if x.years else '') }}{{ ui.tag('p', x.text) }}</div></div>
+      {% endfor %}
+    {% endif %}
+    </section>
+  {% endif %}
+  {% endfor %}
+  </main>
+
+  {{ ui.fine(c, st, 'exit ↑') }}
+{% include "_shared/foot.html" %}

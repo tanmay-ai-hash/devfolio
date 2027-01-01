@@ -1,0 +1,95 @@
+{% import "_shared/parts.html" as ui %}
+{% include "_shared/head.html" %}
+<body class="{% if inline %}is-preview{% endif %}">
+  <div class="rules fx" aria-hidden="true"></div>
+  <div class="cross" aria-hidden="true"><i></i><i></i><span></span></div>
+  <nav>
+    <a href="#top">{{ c.name }}</a>
+    {% if st.show_nav and (menu or shown.contact) %}<div>{{ ui.menu(menu, cta, shown.contact, st.show_nav) }}</div>{% endif %}
+
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="copy">
+      {{ ui.photo(hero_photo, img_base, c.name, 'small') }}
+      <p class="note">Drawing 00: overview</p>
+      <h1>{{ c.headline }}</h1>
+      {{ ui.tag('p', c.intro, 'intro') }}
+      {% if start or shown.contact %}
+      <p class="acts">
+        {% if start %}<a class="btn solid" href="#{{ start.id }}">{{ st.hero_button or ('Open the sheets' if start.key == 'projects' else start.label) }}</a>{% endif %}
+
+        {% if shown.contact %}<a class="btn" href="#contact">Get in touch</a>{% endif %}
+
+      </p>
+      {% endif %}
+    </div>
+    <figure class="model">
+      <canvas role="img" aria-label="A wireframe model you can drag to turn"></canvas>
+      <figcaption>Model A. Drag to turn</figcaption>
+    </figure>
+    <dl class="titleblock">
+      <div><dt>Drawn by</dt><dd>{{ c.name }}</dd></div>
+      {% if c.location and shown.contact %}<div><dt>Site</dt><dd>{{ c.location }}</dd></div>{% endif %}
+
+      {% if shown.projects %}<div><dt>Projects</dt><dd>{{ '%02d' % (c.projects | length) }}</dd></div>{% endif %}
+
+      {% if shown.skills %}<div><dt>Skills</dt><dd>{{ '%02d' % (c.skills | length) }}</dd></div>{% endif %}
+
+      <div><dt>Scale</dt><dd>1:1</dd></div>
+    </dl>
+  </header>
+
+  <main>
+  {% for s in sections %}
+  {% if s.key == 'contact' %}
+    <section class="contact" id="contact" data-section="contact">
+      <p class="note rv">Issued for comment</p>
+      <h2 class="rv">{{ s.title }}</h2>
+      {% if c.email %}<a class="btn solid big rv" href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+
+      <div class="rv">{{ ui.reach(c) }}</div>
+    </section>
+  {% else %}
+    <section id="{{ s.id }}" data-section="{{ s.key }}">
+      <h2 class="{{ 'note' if s.key == 'about' and not s.renamed }} rv">{{ s.title }}</h2>
+    {% if s.key == 'about' %}
+      <div class="{% if about_photo %}with-photo{% if not c.about.strip() %} alone{% endif %}{% endif %}">
+        {% if c.about.strip() %}<p class="read rv{% if c.about | length > 320 %} long{% endif %}">{{ c.about.strip() }}</p>{% endif %}
+
+        {{ ui.photo(about_photo, img_base, c.name, 'rv') }}
+      </div>
+    {% elif s.key == 'projects' %}
+      <div class="sheets">
+      {% for p in c.projects %}
+      <article class="sheet rv">
+        <div class="drawing">
+          {% if p.image %}<img src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% else %}<svg viewBox="0 0 400 260" data-seed="{{ loop.index }}" aria-hidden="true"></svg>{% endif %}
+
+        </div>
+        <div class="text">
+          <span class="note">Sheet {{ '%02d' % loop.index }}</span>
+          <h3>{{ p.title }}</h3>
+          {{ ui.tag('p', p.description, 'text-block') }}
+          {{ ui.tags(p.tags) }}
+          {% if p.link %}<a class="btn" href="{{ p.link }}" target="_blank" rel="noopener">Open project &#8599;</a>{% endif %}
+
+        </div>
+      </article>
+      {% endfor %}
+      </div>
+    {% elif s.key == 'skills' %}
+      <ul class="parts">{% for w in c.skills %}<li class="rv"><span>{{ '%02d' % loop.index }}</span>{{ w }}</li>{% endfor %}</ul>
+    {% else %}
+      {% for x in s.entries %}
+      {% set lead = x.years or x.sub %}
+      <div class="rev entry rv{% if not lead %} nolead{% endif %}"><span class="tri" aria-hidden="true">{{ loop.revindex if s.key == 'experience' else loop.index }}</span>{{ ui.tag('em', lead) }}{{ ui.head(x) }}<div>{{ ui.tag('b', x.sub if x.years else '') }}{{ ui.tag('p', x.text) }}</div></div>
+      {% endfor %}
+    {% endif %}
+    </section>
+  {% endif %}
+  {% endfor %}
+  </main>
+
+  {{ ui.fine(c, st, 'Back to overview ↑') }}
+{% include "_shared/foot.html" %}

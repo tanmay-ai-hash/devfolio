@@ -1,0 +1,72 @@
+{% import "_shared/parts.html" as ui %}
+{% include "_shared/head.html" %}
+<body class="{% if inline %}is-preview{% endif %}">
+  <div class="grain fx" aria-hidden="true"></div>
+  <i class="progress" aria-hidden="true"></i>
+  <nav>
+    <a href="#top">{{ c.name }}</a>
+    {% if st.show_nav and (menu or shown.contact) %}<div>{{ ui.menu(menu, cta, shown.contact, st.show_nav) }}</div>{% endif %}
+
+  </nav>
+
+  <header class="title" id="top">
+    <canvas class="light fx" aria-hidden="true"></canvas>
+    <div class="card">
+      {{ ui.photo(hero_photo, img_base, c.name, 'small') }}
+      <p class="present">{{ c.name }} presents</p>
+      <h1>{{ c.headline }}</h1>
+      {{ ui.tag('p', c.intro, 'intro') }}
+      {% if start %}<a class="play" href="#{{ start.id }}"><i aria-hidden="true"></i>{{ st.hero_button or 'Roll film' }}</a>{% endif %}
+
+    </div>
+    <p class="code" aria-hidden="true">00:00:00:00</p>
+  </header>
+
+  <main>
+  {% for s in sections %}
+  {% if s.key == 'contact' %}
+    <section class="contact" id="contact" data-section="contact">
+      <h2 class="fin rv{% if s.title | length > 6 %} small{% endif %}">{{ s.title }}</h2>
+      {% if c.email %}
+      <p class="rv">Sequel starts with an email.</p>
+      <a class="mail rv" href="mailto:{{ c.email }}">{{ c.email }}</a>
+      {% endif %}
+      <div class="rv">{{ ui.reach(c) }}</div>
+    </section>
+  {% elif s.key == 'projects' %}
+    <section class="film" id="projects" data-section="projects">
+      <div class="pin">
+        <div class="strip">
+          <div class="lead"><h2>{{ s.title | two_lines }}</h2><p>{{ '%02d' % (c.projects | length) }} of them.<span class="hint"> Keep scrolling.</span></p></div>
+          {% for p in c.projects %}
+          <article class="frame">
+            <div class="shot">{% if p.image %}<img src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% else %}<canvas data-seed="{{ loop.index }}" aria-hidden="true"></canvas>{% endif %}<span>Scene {{ loop.index }}</span></div>
+            {{ ui.head(p) }}
+            {{ ui.tag('p', p.description, 'text-block') }}
+            {{ ui.tags(p.tags) }}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% else %}
+    <section class="part{% if s.key not in ('about', 'skills') %} credits{% endif %}" id="{{ s.id }}" data-section="{{ s.key }}">
+      <h2 class="label">{{ s.title }}</h2>
+    {% if s.key == 'about' %}
+      <div class="{% if about_photo %}with-photo{% if not c.about.strip() %} alone{% endif %}{% endif %}">
+        {% if c.about.strip() %}<p class="read{% if c.about | length > 320 %} long{% endif %}">{{ c.about.strip() }}</p>{% endif %}
+
+        {{ ui.photo(about_photo, img_base, c.name, 'rv') }}
+      </div>
+    {% elif s.key == 'skills' %}
+      <ul class="cast{% if c.skills | length > 14 %} many{% endif %}">{% for w in c.skills %}<li class="rv">{{ w }}</li>{% endfor %}</ul>
+    {% else %}
+      {% for x in s.entries %}<div class="credit entry rv">{{ ui.head(x) }}{{ ui.tag('b', x.sub) }}{{ ui.tag('em', x.years) }}{{ ui.tag('p', x.text) }}</div>{% endfor %}
+    {% endif %}
+    </section>
+  {% endif %}
+  {% endfor %}
+  </main>
+
+  {{ ui.fine(c, st, 'Rewind ↺') }}
+{% include "_shared/foot.html" %}

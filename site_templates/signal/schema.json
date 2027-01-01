@@ -1,5 +1,95 @@
 {
   "name": "Signal",
-  "description": "Terminal look with typed text and command-line sections. Great for developers.",
-  "fields": ["name", "headline", "intro", "email", "skills", "projects", "education", "accent"]
+  "description": "Dot-matrix headlines, your initials in live characters and a reactive trace.",
+  "fields": [
+    "name",
+    "headline",
+    "intro",
+    "about",
+    "email",
+    "phone",
+    "location",
+    "photo",
+    "links",
+    "skills",
+    "projects",
+    "experience",
+    "education",
+    "achievements",
+    "custom_sections",
+    "accent",
+    "style"
+  ],
+  "defaults": {
+    "accent": "#ff5a36",
+    "style": {
+      "mode": "design",
+      "background": "",
+      "text": "",
+      "heading_font": "design",
+      "body_font": "design",
+      "heading_scale": 1.0,
+      "text_scale": 1.0,
+      "heading_weight": "design",
+      "heading_case": "design",
+      "radius": "design",
+      "spacing": "regular",
+      "motion": "full",
+      "effects": "full",
+      "hero_align": "design",
+      "project_layout": "design",
+      "photo_place": "about",
+      "photo_shape": "design",
+      "section_order": [],
+      "hidden_sections": [],
+      "section_titles": {},
+      "show_nav": true,
+      "nav_cta": "",
+      "hero_button": "",
+      "footer_text": "",
+      "show_credit": true,
+      "page_title": "",
+      "page_description": "",
+      "custom_css": ""
+    }
+  },
+  "titles": {
+    "about": "cat about.txt",
+    "projects": "ls ./work",
+    "skills": "ls ./skills",
+    "experience": "git log --experience",
+    "education": "tail education.log",
+    "achievements": "cat achievements.log",
+    "contact": "mail --to"
+  },
+  "labels": {
+    "about": "about",
+    "projects": "work",
+    "skills": "skills",
+    "experience": "experience",
+    "education": "education",
+    "achievements": "awards",
+    "contact": "contact"
+  },
+  "look": {
+    "heading": "doto",
+    "body": "jetbrains-mono",
+    "also": [
+      "jetbrains-mono"
+    ],
+    "weight": 900,
+    "lit": 25,
+    "dark": {
+      "bg": "#080808",
+      "panel": "#0e0e0e",
+      "fg": "#ececea",
+      "soft": "#8f8f8b"
+    },
+    "light": {
+      "bg": "#f0f0eb",
+      "panel": "#fafaf7",
+      "fg": "#141412",
+      "soft": "#5f5f59"
+    }
+  }
 }

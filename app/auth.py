@@ -1,55 +1,56 @@
-"""Sign up / log in helpers. The login is a signed token (JWT) kept in an httpOnly cookie."""
+"""Passwords (bcrypt) and the login cookie (a signed token)."""
 from datetime import datetime, timedelta, timezone
 
-from fastapi import Depends, Request
-from jose import JWTError, jwt
-from passlib.context import CryptContext
+import bcrypt
+import jwt
+from fastapi import Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
 from . import models
 from .config import settings
 from .database import get_db
 
-pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
 COOKIE = "access_token"
 ALGO = "HS256"
 DAYS = 7
-
-
-class NeedsLogin(Exception):
-    """Raised when a page or API needs a logged-in user. main.py turns it into a redirect or a 401."""
+MAX_PASSWORD_BYTES = 72  # bcrypt ignores anything longer
 
 
 def hash_password(password: str) -> str:
-    return pwd.hash(password)
+    return bcrypt.hashpw(password.encode("utf-8", "replace"), bcrypt.gensalt()).decode()
 
 
-def verify_password(password: str, hashed: str) -> bool:
-    return pwd.verify(password, hashed)
+_DUMMY_HASH = hash_password("no-such-account")
 
 
-def make_token(user_id: int) -> str:
+def verify_password(password: str, hashed: str | None) -> bool:
+    """Takes the same time whether or not the account exists."""
+    raw = password.encode("utf-8", "replace")
+    ok = bcrypt.checkpw(raw[:MAX_PASSWORD_BYTES], (hashed or _DUMMY_HASH).encode())
+    return ok and hashed is not None and len(raw) <= MAX_PASSWORD_BYTES
+
+
+def is_https(request: Request) -> bool:
+    forwarded = request.headers.get("x-forwarded-proto", "").split(",")[0].strip()
+    return request.url.scheme == "https" or forwarded == "https"
+
+
+def start_session(request: Request, response: Response, user: models.User) -> None:
     exp = datetime.now(timezone.utc) + timedelta(days=DAYS)
-    return jwt.encode({"sub": str(user_id), "exp": exp}, settings.secret_key, algorithm=ALGO)
+    token = jwt.encode({"sub": str(user.id), "v": user.session_version, "exp": exp}, settings.secret_key, algorithm=ALGO)
+    response.set_cookie(COOKIE, token, max_age=DAYS * 86400, httponly=True, samesite="lax", secure=is_https(request))
 
 
-def user_from_request(request: Request, db: Session):
-    token = request.cookies.get(COOKIE)
-    if not token:
-        return None
+def end_session(request: Request, response: Response) -> None:
+    response.delete_cookie(COOKIE, httponly=True, samesite="lax", secure=is_https(request))
+
+
+def current_user(request: Request, db: Session = Depends(get_db)) -> models.User:
     try:
-        user_id = int(jwt.decode(token, settings.secret_key, algorithms=[ALGO])["sub"])
-    except (JWTError, KeyError, ValueError):
-        return None
-    return db.get(models.User, user_id)
-
-
-def optional_user(request: Request, db: Session = Depends(get_db)):
-    return user_from_request(request, db)
-
-
-def current_user(request: Request, db: Session = Depends(get_db)):
-    user = user_from_request(request, db)
-    if not user:
-        raise NeedsLogin()
+        claims = jwt.decode(request.cookies.get(COOKIE, ""), settings.secret_key, algorithms=[ALGO])
+        user = db.get(models.User, int(claims["sub"]))
+    except (jwt.PyJWTError, KeyError, ValueError):
+        user = None
+    if not user or claims.get("v") != user.session_version:
+        raise HTTPException(401, "Please log in")
     return user

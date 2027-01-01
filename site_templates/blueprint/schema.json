@@ -1,0 +1,95 @@
+{
+  "name": "Blueprint",
+  "description": "A drawing set: a turning wireframe model, projects as sheets that draw themselves.",
+  "fields": [
+    "name",
+    "headline",
+    "intro",
+    "about",
+    "email",
+    "phone",
+    "location",
+    "photo",
+    "links",
+    "skills",
+    "projects",
+    "experience",
+    "education",
+    "achievements",
+    "custom_sections",
+    "accent",
+    "style"
+  ],
+  "defaults": {
+    "accent": "#ff5a36",
+    "style": {
+      "mode": "design",
+      "background": "",
+      "text": "",
+      "heading_font": "design",
+      "body_font": "design",
+      "heading_scale": 1.0,
+      "text_scale": 1.0,
+      "heading_weight": "design",
+      "heading_case": "design",
+      "radius": "design",
+      "spacing": "regular",
+      "motion": "full",
+      "effects": "full",
+      "hero_align": "design",
+      "project_layout": "design",
+      "photo_place": "about",
+      "photo_shape": "design",
+      "section_order": [],
+      "hidden_sections": [],
+      "section_titles": {},
+      "show_nav": true,
+      "nav_cta": "",
+      "hero_button": "",
+      "footer_text": "",
+      "show_credit": true,
+      "page_title": "",
+      "page_description": "",
+      "custom_css": ""
+    }
+  },
+  "titles": {
+    "about": "General notes",
+    "projects": "Project sheets",
+    "skills": "Parts schedule",
+    "experience": "Revision history",
+    "education": "Foundations",
+    "achievements": "Approvals",
+    "contact": "Let's build it."
+  },
+  "labels": {
+    "about": "Notes",
+    "projects": "Sheets",
+    "skills": "Schedule",
+    "experience": "Revisions",
+    "education": "Studies",
+    "achievements": "Approvals",
+    "contact": "Contact"
+  },
+  "look": {
+    "heading": "familjen",
+    "body": "familjen",
+    "also": [
+      "dm-mono"
+    ],
+    "weight": 700,
+    "lit": 22,
+    "dark": {
+      "bg": "#101215",
+      "panel": "#14171b",
+      "fg": "#e9ecef",
+      "soft": "#98a0a8"
+    },
+    "light": {
+      "bg": "#e9eff5",
+      "panel": "#f5f8fb",
+      "fg": "#12202f",
+      "soft": "#4f6072"
+    }
+  }
+}

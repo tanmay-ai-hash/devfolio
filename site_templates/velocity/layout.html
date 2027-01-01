@@ -1,89 +1,95 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ c.name }}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-{% if inline %}<style>{{ css | safe }}</style>{% else %}<link rel="stylesheet" href="assets/style.css">{% endif %}
-<style>:root{--accent: {{ c.accent }};}</style>
-</head>
+{% import "_shared/parts.html" as ui %}
+{% include "_shared/head.html" %}
 <body class="{% if inline %}is-preview{% endif %}">
-  <div id="cur" aria-hidden="true"></div>
-
   <nav>
-    <a class="ini" href="#top">{{ c.name.split() | map('first') | join('.') }}.</a>
-    <div class="links">{% if c.show_projects %}<a href="#work">Work</a>{% endif %}<a href="#about">About</a><a href="#contact">Contact</a></div>
+    <a class="ini" href="#top" aria-label="{{ c.name }}, back to top">{{ initials }}</a>
+    {% if st.show_nav and (menu or shown.contact) %}<div class="links">{{ ui.menu(menu, cta, shown.contact, st.show_nav) }}</div>{% endif %}
+
   </nav>
 
   <header class="hero" id="top">
-    <div class="glow" data-speed="0.25"></div>
-    <p class="hi">Hi, I'm {{ c.name }}</p>
-    <h1 data-split>{{ c.headline }}</h1>
-    {% if c.intro %}<p class="intro">{{ c.intro }}</p>{% endif %}
-    <a class="cue" href="#work">Scroll <span></span></a>
+    <canvas class="field fx" aria-hidden="true"></canvas>
+    {{ ui.photo(hero_photo, img_base, c.name, 'small') }}
+    {% if c.headline != c.name %}<p class="who">{{ c.name }}</p>{% endif %}
+
+    <h1>{{ c.headline }}</h1>
+    {% if c.intro or start %}
+    <div class="under">
+      {% if c.intro %}<p class="intro">{{ c.intro }}</p>{% endif %}
+
+      {% if start %}<a class="go" href="#{{ start.id }}"><span>{{ st.hero_button or ('See the work' if start.key == 'projects' else start.label) }}</span><i aria-hidden="true">&#8595;</i></a>{% endif %}
+
+    </div>
+    {% endif %}
   </header>
 
-  {% set words = c.skills if c.skills else ['Portfolio', 'Projects', 'Contact'] %}
-  <div class="stripe" aria-hidden="true">
-    <div class="track">
-      {% for _ in range(2) %}<div class="group">{% for _ in range(3) %}{% for w in words %}<span>{{ w }}</span>{% endfor %}{% endfor %}</div>{% endfor %}
-    </div>
+  {% set words = c.skills if shown.skills else [c.name] %}
+  <div class="bands" aria-hidden="true">
+    <div class="band a"><div class="track" data-dir="-1">{% for _ in range(2) %}<div class="group">{% for _ in range(3) %}{% for w in words %}<span>{{ w }}</span>{% endfor %}{% endfor %}</div>{% endfor %}</div></div>
+    <div class="band b"><div class="track" data-dir="1">{% for _ in range(2) %}<div class="group">{% for _ in range(3) %}{% for w in words | reverse %}<span>{{ w }}</span>{% endfor %}{% endfor %}</div>{% endfor %}</div></div>
   </div>
 
   <main>
-    {% if c.show_projects %}<section id="work">
-      <h2 class="reveal">Selected <em>work</em></h2>
-      {% if c.projects %}
-      <div class="projects">
+  {% if stats and (shown.projects or shown.experience) %}
+  <div class="stats">{% for n, label in stats %}<div><b data-count="{{ n }}">{{ n }}</b><span>{{ label }}</span></div>{% endfor %}</div>
+  {% endif %}
+  {% for s in sections %}
+  {% if s.key == 'contact' %}
+    {% if shown.projects %}
+    <div class="titles" aria-hidden="true"><div class="track" data-dir="1">{% for _ in range(2) %}<div class="group">{% for _ in range(2) %}{% for p in c.projects %}<span>{{ p.title }}</span>{% endfor %}{% endfor %}</div>{% endfor %}</div></div>
+    {% endif %}
+    <section class="contact" id="contact" data-section="contact">
+      <h2 class="sr">{{ s.title }}</h2>
+      <div class="run" aria-hidden="true"><div class="track" data-dir="-1">{% for _ in range(2) %}<div class="group">{% for _ in range(4) %}<span>{{ s.title }}</span>{% endfor %}</div>{% endfor %}</div></div>
+      {% if c.email %}<a class="mail rv" href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+
+      <div class="rv reach-wrap">{{ ui.reach(c) }}</div>
+    </section>
+  {% else %}
+    <section id="{{ s.id }}" data-section="{{ s.key }}">
+      <h2 class="{{ 'sr' if s.key == 'about' and not s.renamed else 'rv' }}">{{ s.title | two_lines }}</h2>
+    {% if s.key == 'about' %}
+      <div class="{% if about_photo %}with-photo{% if not c.about.strip() %} alone{% endif %}{% endif %}">
+        {% if c.about.strip() %}<p class="say{% if c.about | length > 320 %} long{% endif %}">{{ c.about.strip() }}</p>{% endif %}
+
+        {{ ui.photo(about_photo, img_base, c.name, 'rv') }}
+      </div>
+    {% elif s.key == 'projects' %}
+      <div class="stack">
         {% for p in c.projects %}
-        <article class="project reveal" {% if p.link %}data-href="{{ p.link }}"{% endif %}>
-          <div class="pt">{{ p.title }}</div>
-          <div class="pd">{{ p.description }}</div>
-          {% if p.image %}<img class="pimg" src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% endif %}
-          {% if p.link %}<a class="pl" href="{{ p.link }}" target="_blank" rel="noopener">View &#8599;</a>{% endif %}
+        <article class="card" style="--i:{{ loop.index0 }}">
+          <div class="words">
+            <span class="num">{{ '%02d' % loop.index }}</span>
+            <h3>{{ p.title }}</h3>
+            {{ ui.tag('p', p.description, 'text-block') }}
+            {{ ui.tags(p.tags) }}
+            {% if p.link %}<a class="go" href="{{ p.link }}" target="_blank" rel="noopener"><span>Open project</span><i aria-hidden="true">&#8599;</i></a>{% endif %}
+
+          </div>
+          <div class="art art-{{ loop.index0 % 3 }}">
+            {% if p.image %}<img src="{{ img_base }}{{ p.image }}" alt="{{ p.title }}">{% else %}<span aria-hidden="true">{{ p.title[:1] }}</span>{% endif %}
+
+          </div>
         </article>
         {% endfor %}
       </div>
-      {% else %}
-      <p class="empty reveal">Your projects will appear here. Add them in the editor, one per line.</p>
-      {% endif %}
-    </section>{% endif %}
-
-    <section id="about">
-      <h2 class="reveal">What I <em>do</em></h2>
-      {% if c.show_skills and c.skills %}
-      <ul class="skills">{% for s in c.skills %}<li class="reveal">{{ s }}</li>{% endfor %}</ul>
-      {% endif %}
-      {% if c.intro %}<p class="about reveal">{{ c.intro }}</p>{% endif %}
-    </section>
-    {% if c.show_education and c.education %}
-    <section id="education">
-      <h2 class="reveal">Where I <em>studied</em></h2>
-      <div class="edu">
-        {% for e in c.education %}
-        <div class="edu-row reveal">
-          <div class="ey">{{ e.years }}</div>
-          <div><div class="ei">{{ e.institution }}</div><div class="ed">{{ e.degree }}</div></div>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
+    {% elif s.key == 'skills' %}
+      <ul class="skills{% if c.skills | length > 12 %} many{% endif %}">{% for w in c.skills %}<li class="rv"><span>{{ w }}</span></li>{% endfor %}</ul>
+    {% elif s.key == 'education' %}
+      {% for x in s.entries %}
+      <div class="edu entry rv"><span class="years">{{ x.years }}</span><div>{{ ui.head(x) }}{{ ui.tag('p', x.sub) }}</div></div>
+      {% endfor %}
+    {% else %}
+      {% for x in s.entries %}
+      {% set lead = x.years or x.sub %}
+      <div class="lap entry rv{% if not lead %} nolead{% endif %}">{{ ui.tag('span', lead, 'years') }}{{ ui.head(x) }}<div>{{ ui.tag('b', x.sub if x.years else '') }}{{ ui.tag('p', x.text) }}</div></div>
+      {% endfor %}
     {% endif %}
+    </section>
+  {% endif %}
+  {% endfor %}
   </main>
 
-  <footer id="contact">
-    <p class="reveal">Got an idea?</p>
-    <h2 class="big reveal">Let's <em>talk.</em></h2>
-    {% if c.email %}<a class="mail reveal" href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
-    <div class="fine"><span>&copy; {{ c.name }}</span><a href="#top">Back to top &#8593;</a></div>
-  </footer>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  {% if inline %}<script>{{ js | safe }}</script>{% else %}<script src="assets/motion.js"></script>{% endif %}
-</body>
-</html>
+  <div class="ring" aria-hidden="true">View</div>
+  {{ ui.fine(c, st, 'Back to top ↑') }}
+{% include "_shared/foot.html" %}

@@ -1,0 +1,38 @@
+{# Small pieces every design uses. Each prints nothing when its field is empty. #}
+{% macro menu(items, cta, contact, show, plain='') %}
+{% if show %}
+{% for s in items %}<a href="#{{ s.id }}"{% if s.extra %} class="extra"{% endif %}>{{ s.label }}</a>{% endfor %}
+{% if contact %}<a class="cta" href="#contact">{{ cta }}</a>{% endif %}
+{% endif %}
+{% endmacro %}
+
+{% macro tags(list) %}
+{% if list %}<ul class="tags" aria-label="Made with">{% for t in list %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+{% endmacro %}
+
+{% macro photo(src, base, name, cls) %}
+{% if src %}<figure class="photo {{ cls }}"><img src="{{ base }}{{ src }}" alt="Portrait of {{ name }}"></figure>{% endif %}
+{% endmacro %}
+
+{% macro tag(el, text, cls='') %}
+{% if text %}<{{ el }}{% if cls %} class="{{ cls }}"{% endif %}>{{ text }}</{{ el }}>{% endif %}
+{% endmacro %}
+
+{% macro head(x) %}
+{% if x.title %}<h3>{% if x.link %}<a class="ext" href="{{ x.link }}" target="_blank" rel="noopener">{{ x.title }}<span aria-hidden="true"> &#8599;</span></a>{% else %}{{ x.title }}{% endif %}</h3>
+{% elif x.link %}<h3><a class="ext" href="{{ x.link }}" target="_blank" rel="noopener">{{ x.link | pretty }}<span aria-hidden="true"> &#8599;</span></a></h3>{% endif %}
+{% endmacro %}
+
+{% macro reach(c) %}
+{% if c.phone or c.location or c.links %}
+<ul class="reach">
+{% if c.phone %}<li><a href="tel:{{ c.phone | tel }}">{{ c.phone }}</a></li>{% endif %}
+{% for l in c.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label or (l.url | pretty) }}<span aria-hidden="true"> &#8599;</span></a></li>{% endfor %}
+{% if c.location %}<li><span>{{ c.location }}</span></li>{% endif %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro fine(c, st, back) %}
+<footer class="fine"><span>{{ st.footer_text or ('© ' ~ c.name) }}</span>{% if st.show_credit %}<span class="credit-line">Made with Devfolio</span>{% endif %}<a href="#top">{{ back }}</a></footer>
+{% endmacro %}

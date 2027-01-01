@@ -1,0 +1,93 @@
+{
+  "name": "Vinyl",
+  "description": "Your work as a record: a spinning disc, projects as a tracklist, liner notes.",
+  "fields": [
+    "name",
+    "headline",
+    "intro",
+    "about",
+    "email",
+    "phone",
+    "location",
+    "photo",
+    "links",
+    "skills",
+    "projects",
+    "experience",
+    "education",
+    "achievements",
+    "custom_sections",
+    "accent",
+    "style"
+  ],
+  "defaults": {
+    "accent": "#ff5a36",
+    "style": {
+      "mode": "design",
+      "background": "",
+      "text": "",
+      "heading_font": "design",
+      "body_font": "design",
+      "heading_scale": 1.0,
+      "text_scale": 1.0,
+      "heading_weight": "design",
+      "heading_case": "design",
+      "radius": "design",
+      "spacing": "regular",
+      "motion": "full",
+      "effects": "full",
+      "hero_align": "design",
+      "project_layout": "design",
+      "photo_place": "about",
+      "photo_shape": "design",
+      "section_order": [],
+      "hidden_sections": [],
+      "section_titles": {},
+      "show_nav": true,
+      "nav_cta": "",
+      "hero_button": "",
+      "footer_text": "",
+      "show_credit": true,
+      "page_title": "",
+      "page_description": "",
+      "custom_css": ""
+    }
+  },
+  "titles": {
+    "about": "Liner notes",
+    "projects": "Tracklist",
+    "skills": "Instruments",
+    "experience": "Earlier releases",
+    "education": "Recorded at",
+    "achievements": "Gold records",
+    "contact": "Leave a message after the last track."
+  },
+  "labels": {
+    "about": "Notes",
+    "projects": "Tracks",
+    "skills": "Instruments",
+    "experience": "Releases",
+    "education": "Studios",
+    "achievements": "Awards",
+    "contact": "Contact"
+  },
+  "look": {
+    "heading": "bricolage",
+    "body": "bricolage",
+    "also": [],
+    "weight": 800,
+    "lit": 0,
+    "dark": {
+      "bg": "#0c0b0d",
+      "panel": "#151417",
+      "fg": "#f3f0ea",
+      "soft": "#a29d99"
+    },
+    "light": {
+      "bg": "#f3eee5",
+      "panel": "#fbf8f2",
+      "fg": "#17140f",
+      "soft": "#665f56"
+    }
+  }
+}
