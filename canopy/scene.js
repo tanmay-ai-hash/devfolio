@@ -327,7 +327,7 @@ export function createScene(canvas, { portfolios, fast, still, onFocus, onSelect
     },
     // i: a screen; below 0 the start, past the last the end
     goTo(i, instant) {
-      const next = i < 0 ? START : i >= N ? END : i;
+      const next = i === 'about' ? MOTES : i < 0 ? START : i >= N ? END : i;
       heading = Math.sign(next - target) || heading;
       target = next;
       idle = 1;

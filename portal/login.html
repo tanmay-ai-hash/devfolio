@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Log in · DevFolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5a36'/%3E%3C/svg%3E">
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/portal/portal.css">
+<script type="module" src="/portal/login.js"></script>
+</head>
+<body>
+<header class="topbar portal-top">
+  <a class="wordmark" href="/" aria-label="Devfolio home">Devfolio</a>
+  <nav class="navpill glass" aria-label="Account">
+    <a id="nav-login" href="/login">Log in</a>
+    <a id="nav-signup" href="/signup">Sign up</a>
+  </nav>
+</header>
+
+<main class="auth">
+  <div class="auth-side">
+    <h1 id="title"></h1>
+    <p class="auth-lead rise" id="lead" style="--d:.2s"></p>
+    <form id="form" class="glass sheet rise" style="--d:.28s" novalidate>
+      <label class="field" id="f-name" hidden>Full name
+        <input name="full_name" autocomplete="name" maxlength="100" aria-describedby="e-name">
+        <span class="error" id="e-name"></span>
+      </label>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="e-email">
+        <span class="error" id="e-email"></span>
+      </label>
+      <div style="display:grid;gap:6px">
+        <label class="field" for="password">Password</label>
+        <span class="pw">
+          <input id="password" name="password" type="password" aria-describedby="h-password e-password">
+          <button type="button" id="peek" aria-controls="password" aria-pressed="false" aria-label="Show password">Show</button>
+        </span>
+        <span class="hint" id="h-password" hidden>At least 8 characters.</span>
+        <span class="error" id="e-password"></span>
+      </div>
+      <p class="error" id="e-form" role="alert"></p>
+      <button class="btn btn-primary" id="go" type="submit"></button>
+    </form>
+    <p class="swap rise" id="swap" style="--d:.36s"></p>
+    <noscript><p class="error">Logging in needs JavaScript.</p></noscript>
+  </div>
+  <div class="treebox" aria-hidden="true"><canvas id="tree"></canvas></div>
+</main>
+</body>
+</html>

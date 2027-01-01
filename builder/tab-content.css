@@ -1,0 +1,30 @@
+/* The Content tab. */
+.groups{display:grid;gap:6px}
+.groups .group-head button{min-height:50px}
+.groups .group:has(>.group-head [aria-expanded=true]){background:#ffffff0d}
+.groups .group-body{gap:14px}
+
+.add{display:grid;gap:12px;padding-top:4px}
+.add-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.add-row .btn{min-height:44px;padding:0 20px}
+.add-row .ic-plus{transition:rotate .4s var(--ease)}
+.add-row [aria-expanded=true] .ic-plus{rotate:45deg}
+.quiet{min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--fg-2);font:600 14px var(--font);cursor:pointer;transition:background-color .2s,color .2s}
+.quiet:hover{background:#ffffff14;color:#fff}
+.groups .quiet.end{margin-left:-12px}
+
+.groups .item-head{padding-left:4px}
+.groups .item-head>.item-title:first-child{padding-left:10px}
+.groups .grip{padding:0;border:0;border-radius:10px;background:none}
+.item-foot{display:flex;align-items:center;margin:-4px -8px -8px}
+.item-foot .quiet{margin-left:auto}
+.fold{border-top:1px solid var(--line)}
+.fold-head{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0;border:0;border-radius:10px;background:none;color:var(--fg-2);font:600 14px var(--font);text-align:left;cursor:pointer}
+.fold-head:hover{color:#fff}
+.fold-head>span:first-child{flex:1}
+.fold-body{display:grid;gap:14px;padding:4px 0 6px}
+
+@media (max-width:640px){
+  .panel-body:has(.groups) .btn-sm{min-height:44px}
+}
+.groups :is(.group-head button,.item-title,.fold-head,.grip):focus-visible{outline-offset:-2px}

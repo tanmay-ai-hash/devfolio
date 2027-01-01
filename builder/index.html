@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>Build your site · DevFolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/builder/builder.css">
+<link rel="stylesheet" href="/builder/tab-content.css">
+<link rel="stylesheet" href="/builder/tab-sections.css">
+<link rel="stylesheet" href="/builder/tab-style.css">
+<link rel="stylesheet" href="/builder/tab-design.css">
+<link rel="stylesheet" href="/builder/preview.css">
+<link rel="modulepreload" href="/shared/api.js">
+<link rel="modulepreload" href="/builder/model.js">
+<link rel="modulepreload" href="/builder/ui.js">
+<link rel="modulepreload" href="/builder/store.js">
+<link rel="modulepreload" href="/builder/preview.js">
+<link rel="modulepreload" href="/builder/panels.js">
+<script type="module" src="/builder/main.js"></script>
+</head>
+<body data-view="loading">
+
+<!-- ---------- a new site: resume, check, design ---------- -->
+<header class="topbar flow-top" data-flow hidden>
+  <a class="wordmark" href="/" aria-label="Devfolio home">Devfolio</a>
+  <ol class="steps glass" aria-label="Steps"><li>Resume</li><li>Check</li><li>Design</li></ol>
+  <nav class="navpill glass" aria-label="Main"><a href="/home">Home</a><a href="/dashboard">My sites</a><a href="/signout">Sign out</a></nav>
+</header>
+
+<main id="flow" data-flow hidden>
+  <section class="view start" id="v-start" aria-labelledby="t-start" hidden>
+    <div class="start-words">
+      <h1 id="t-start" tabindex="-1"><span class="ln"><span>Drop in</span></span><span class="ln"><span>your resume.</span></span></h1>
+      <p class="lead rise">We read the PDF and fill in your site. You check it, pick a design and change anything you like.</p>
+      <div class="draft glass rise" id="draft" hidden>
+        <p><b>You have an unfinished site.</b> <span id="draft-when"></span></p>
+        <div class="row"><button type="button" class="btn btn-sm" id="draft-open">Carry on</button><button type="button" class="btn btn-sm" id="draft-drop">Discard it</button></div>
+      </div>
+    </div>
+    <div class="drop glass rise">
+      <div class="drop-paper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="drop-words">
+        <h2>Drop your PDF here</h2>
+        <p class="muted">PDF, up to 4 MB</p>
+        <p class="error" id="start-error" role="alert"></p>
+        <div class="row">
+          <label class="btn btn-primary file"><input class="sr" type="file" id="resume" accept="application/pdf,.pdf">Choose a PDF</label>
+          <button type="button" class="btn" id="blank">Start blank</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view reading" id="v-reading" aria-labelledby="t-reading" hidden>
+    <div id="reading-scene"></div>
+    <h1 id="t-reading" tabindex="-1">Reading your resume</h1>
+    <p class="muted" id="reading-file"></p>
+    <button type="button" class="btn" id="reading-stop">Cancel</button>
+  </section>
+
+  <section class="view review" id="v-review" aria-labelledby="t-review" hidden>
+    <div class="view-head">
+      <h1 id="t-review" tabindex="-1"><span class="ln"><span>Here is what</span></span><span class="ln"><span>we found.</span></span></h1>
+      <p class="lead rise">Fix your name and headline now if they look wrong. The rest can be changed in the editor.</p>
+    </div>
+    <div class="found" id="found"></div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="to-design">Pick a design</button>
+      <button type="button" class="btn" id="again">Use another PDF</button>
+    </div>
+  </section>
+
+  <section class="view pick" id="v-design" aria-labelledby="t-design" hidden>
+    <div class="view-head">
+      <h1 id="t-design" tabindex="-1"><span class="ln"><span>Pick a design.</span></span></h1>
+      <div class="row between"><p class="lead rise" id="design-lead"></p><button type="button" class="btn btn-sm" id="design-back">Back</button></div>
+    </div>
+    <div class="designs" id="designs"></div>
+  </section>
+
+  <section class="view problem" id="v-problem" aria-labelledby="t-problem" hidden>
+    <h1 id="t-problem" tabindex="-1"></h1>
+    <p class="lead" id="problem-text"></p>
+    <div class="row"><button type="button" class="btn btn-primary" id="problem-retry">Try again</button><a class="btn" href="/dashboard">My sites</a></div>
+  </section>
+</main>
+
+<!-- ---------- the editor ---------- -->
+<div id="editor" hidden>
+  <header class="bar">
+    <a class="icon back" href="/dashboard" id="back" aria-label="Back to my sites" title="My sites"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>My sites</span></a>
+    <div class="bar-title">
+      <input type="text" id="title" aria-label="Site title" maxlength="100" autocomplete="off" spellcheck="false">
+      <p id="save" data-state="saved"><i aria-hidden="true"></i><span id="save-text" role="status">Saved</span><button type="button" id="save-act" hidden></button></p>
+    </div>
+    <div class="pv-tools" role="group" aria-label="Preview">
+      <div class="seg" role="group" aria-label="Preview on">
+        <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-width="phone" aria-pressed="false">Phone</button>
+      </div>
+      <button type="button" class="btn" id="wide" aria-label="Full size" title="Full size, played from the start"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><span>Full size</span></button>
+    </div>
+    <div class="bar-end">
+      <button type="button" class="icon" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M3 9h11a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+      <button type="button" class="icon" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 5 5-5 5M21 9H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+      <button type="button" class="btn btn-solid" id="download" aria-label="Download zip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download zip</span></button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <h1 class="sr">Edit your site</h1>
+    <section class="panel glass" aria-label="Editing">
+      <div class="tabs" role="tablist" aria-label="What to edit">
+        <button type="button" role="tab" id="tab-content" data-tab="content" aria-controls="panel-body">Content</button>
+        <button type="button" role="tab" id="tab-sections" data-tab="sections" aria-controls="panel-body">Sections</button>
+        <button type="button" role="tab" id="tab-style" data-tab="style" aria-controls="panel-body">Style</button>
+        <button type="button" role="tab" id="tab-design" data-tab="design" aria-controls="panel-body">Design</button>
+      </div>
+      <div class="panel-body" id="panel-body" role="tabpanel" tabindex="-1"></div>
+    </section>
+
+    <section class="show" aria-label="Preview">
+      <div class="stage" id="stage">
+        <i class="pv-line" aria-hidden="true"></i>
+        <div class="pv-note"><p id="show-note" role="status"></p><button type="button" class="btn btn-sm" id="show-retry" hidden>Try again</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="flip glass" role="group" aria-label="Show">
+    <button type="button" data-side="edit" aria-pressed="true">Edit</button>
+    <button type="button" data-side="preview" aria-pressed="false">Preview</button>
+  </div>
+</div>
+
+<div id="loading" role="status"><p class="wordmark">Devfolio</p><span class="sr">Loading</span></div>
+
+<dialog id="redo-resume" aria-labelledby="rr-title"><div id="rr-body"></div></dialog>
+
+<dialog id="recover" aria-labelledby="rc-title">
+  <h2 id="rc-title">Bring back unsaved changes?</h2>
+  <p id="rc-text"></p>
+  <div class="row"><button type="button" class="btn" id="rc-drop">Use the saved site</button><button type="button" class="btn btn-solid" id="rc-keep" autofocus>Bring them back</button></div>
+</dialog>
+</body>
+</html>

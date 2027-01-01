@@ -1,0 +1,30 @@
+/* Styles for the sections tab. Loaded after builder.css. */
+.section-list{gap:4px}
+.section-row .item-head{padding:2px 6px 2px 4px}
+.section-name{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--fg);font:600 16px/44px var(--font);letter-spacing:inherit;text-align:left;cursor:text}
+.section-name:hover{background:#ffffff0d}
+.section-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.section-name small{flex:none;color:var(--dim);font-size:13px;font-weight:500}
+.section-row.off .section-name{color:var(--dim)}
+.section-row .item-head input[type=text]{min-width:0;font-size:16px;background:#ffffff0d}
+.section-row .see{width:40px}
+.section-row.off .see{color:var(--dim)}
+
+/* the arrows wait until the row is pointed at or focused; the keyboard always reaches them */
+.moves{display:flex;flex:none;opacity:0;pointer-events:none;transition:opacity .25s}
+.section-row:focus-within .moves{opacity:1;pointer-events:auto}
+@media (hover:hover){.section-row:hover .moves{opacity:1;pointer-events:auto}}
+.sorting .moves{opacity:0!important}
+
+.section-empty:not([hidden]){display:grid;gap:10px;padding:12px 6px 2px}
+.section-empty h2{color:var(--dim);font-size:14px;font-weight:600;letter-spacing:0}
+.section-empty .ic{width:16px;height:16px}
+.section-more{justify-self:start;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--fg-2);font:600 14px var(--font);cursor:pointer}
+.section-more:hover{color:#fff}
+.section-extra:not([hidden]){display:grid;gap:8px;justify-items:start}
+.section-extra .adder{padding-top:4px}
+.section-reset{min-height:44px;padding:0 6px;border:0;background:none;color:var(--fg-2);font:600 14px var(--font);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;cursor:pointer}
+.section-reset:hover{color:#fff}
+.section-reset[hidden]{display:none}
+/* the Edit and Preview bar floats over the foot of the panel: opened options scroll clear of it */
+@media (max-width:900px){.section-extra{scroll-margin-bottom:92px}}

@@ -219,7 +219,7 @@ for (const { label, text, href } of CONTACT) {
   $('#c-list').append(row);
 }
 // Designs, the logo and the other in-page buttons
-$$('[data-go]').forEach((b) => b.addEventListener('click', () => { if (scene) setList(false); goTo(b.dataset.go === 'end' ? N : +b.dataset.go); }));
+$$('[data-go]').forEach((b) => b.addEventListener('click', () => { if (scene) setList(false); if (b.dataset.go === 'about' && scene) scene.goTo('about'); else goTo(b.dataset.go === 'end' ? N : b.dataset.go === 'about' ? 0 : +b.dataset.go); }));
 $$('[data-link]').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.link === 'contact') contact.showModal();
   else location.href = LINKS[b.dataset.link];
@@ -285,7 +285,7 @@ try { cameFromEnd = sessionStorage.getItem('canopy-at') === 'end'; sessionStorag
     // the code and the fonts arrive side by side; screen titles are drawn on canvas, so the fonts
     // must be ready before the scene is built (but never wait forever)
     const textures = prepare();
-    const code = import('./scene.js?v=3');   // raise the number (here, in basement.js and index.html) to beat a saved copy
+    const code = import('./scene.js?v=4');   // raise the number (here, in basement.js and index.html) to beat a saved copy
     const fonts = Promise.all(['40px "Share Tech Mono"', '800 100px "Switzer"', 'italic 700 100px "Boska"', '700 40px "Switzer"', '500 20px "Switzer"'].map((f) => document.fonts.load(f)));
     document.fonts.load('italic 700 100px "Boska"').finally(() => $('#loading').classList.add('typed'));
     const [{ createScene }] = await Promise.all([code, Promise.race([fonts, wait(2000)]), textures]);
