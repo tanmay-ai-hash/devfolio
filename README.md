@@ -1,159 +1,189 @@
 <div align="center">
 
-<a href="https://tanmay-ai-hash.github.io/devfolio/v2/"><img src="docs/v2/banner.svg" alt="DevFolio v2. Resume to website, zero code." width="100%"></a>
+<a href="https://tanmay-ai-hash.github.io/devfolio/v2/"><img src="docs/v2/banner.svg" alt="Devfolio: resume to website, zero code" width="100%"></a>
 
-**An end-to-end rework of DevFolio:** a new 3D landing page, six new designs, and a builder and backend being rebuilt from the ground up.
+# DevFolio
 
-[![landing page: live](https://img.shields.io/badge/landing_page-live-ff5a36?style=flat-square)](https://tanmay-ai-hash.github.io/devfolio/v2/)
-[![builder: in progress](https://img.shields.io/badge/builder-in_progress-555555?style=flat-square)](#status)
-[![v1: phasing out](https://img.shields.io/badge/v1-phasing_out-8a6d1d?style=flat-square)](https://github.com/tanmay-ai-hash/devfolio/tree/main)
+**Upload your resume. Pick a design. Download a portfolio website that is yours to keep.**
 
-[**Open the live site →**](https://tanmay-ai-hash.github.io/devfolio/v2/)
+[**See the landing page demo →**](https://tanmay-ai-hash.github.io/devfolio/v2/)
 
-[The tree](#the-spiral-tree) · [Landing page](#the-new-landing-page) · [Designs](#designs) · [v1 vs v2](#v1-vs-v2) · [Status](#status) · [Run it](#run-it)
+[How it works](#how-it-works) · [Designs](#six-designs) · [Features](#features) · [Run locally](#run-locally) · [Deploy](#deploy) · [Project layout](#project-layout)
 
 </div>
 
-> [!IMPORTANT]
-> **The builder is a work in progress.** v2 is a static preview of the landing page and designs, with no sign-up, editor or export yet. To build a site today, use [v1](https://tanmay-ai-hash.github.io/devfolio/).
+DevFolio reads a resume PDF, fills in a portfolio site and opens it in an editor with a live preview. When you are happy, you download a zip of plain HTML, CSS and JavaScript that you can host anywhere.
 
-## The spiral tree
+> [!NOTE]
+> The demo link is a **static copy of the landing page only**. The full app, with accounts and the builder, is not hosted anywhere yet. [Run it locally](#run-locally) to use it.
 
-https://github.com/user-attachments/assets/450319bf-40dd-415a-a476-a56651652f69
+<img src="docs/v2/hero.jpg" alt="The landing page opening: a giant white Devfolio wordmark on black, with See the designs and Build your site buttons" width="100%">
 
-<div align="center">
+## How it works
 
-**[▶ Watch in 1080p, 60 fps](docs/v2/spiral-tree.mp4)**
+1. **Drop in your resume.** A text PDF, up to 4 MB. No resume to hand? Start blank.
+2. **Check what was found.** Fix your name and headline. Anything the parser is unsure of is left out.
+3. **Pick a design.** You can switch later without losing your content.
+4. **Make it yours.** Edit the words, sections and style beside a live preview.
+5. **Download the zip.** It includes steps for putting the site on Netlify or GitHub Pages.
 
-</div>
+## Six designs
 
-The centrepiece of v2. As you scroll, you travel down a living tree while the designs spiral around it.
-
-- **Built in code:** the trunk, furrowed bark, boughs, leaves and wires are all generated with Three.js. No downloaded 3D model.
-- **Alive:** pulses of data run along the glowing wires, and berries glow at the branch tips.
-- **A story:** particles gather into the tree, and the tree grows out of an abandoned basement with a laptop that builds a site in front of you.
-- **Clickable:** each floating screen opens into a live preview of that design.
-- **Adapts to your machine:** choose Fast or High quality.
-
-## The new landing page
-
-The old landing page introduced a tool. The new one is an experience you scroll through.
-
-It takes its inspiration from **Site of the Year and Site of the Day** award winners, and a large amount of work and creativity went into it.
-
-| Step | What you see |
-| --- | --- |
-| 1. Opening | A giant *Devfolio* wordmark that breaks into particles |
-| 2. Introduction | "A portfolio site, made from your resume." |
-| 3. The tree | Six designs circling the spiral trunk |
-| 4. The basement | The roots of the tree, and a laptop building a site |
-| 5. Your turn | "Now build yours" |
-
-The details:
-
-- One visual language: black, white and grey with a single orange accent.
-- Glass navigation with a bead that follows your pointer.
-- Preview windows that grow out of the screen you click.
-- Wheel, touch and keyboard controls, plus direct links to a design (`?site=03`).
-- Respects reduced-motion settings, and falls back to a plain list without WebGL2.
-
-### Down in the basement
-
-<img src="docs/v2/basement.jpg" alt="The laptop in the basement, at the foot of the tree" width="1280" height="720">
-
-## Designs
-
-v1 called them *templates* and *themes*. v2 calls them **designs**, because each one is now a complete idea with its own layout, typography and motion. The text in them is placeholder content.
+Each one has its own layout, type and motion. The text shown is placeholder content.
 
 | Velocity | Vinyl |
-| --- | --- |
-| <img src="docs/v2/design-01.jpg" alt="Velocity design" width="1280" height="720"> | <img src="docs/v2/design-02.jpg" alt="Vinyl design" width="1280" height="720"> |
-| A wide, slanted typeface that leans and stretches with your scroll speed. | A spinning record, with your work as a tracklist. |
+| :-- | :-- |
+| <img src="docs/v2/design-01.jpg" alt="Velocity: huge slanted capitals over orange and grey speed lines"> | <img src="docs/v2/design-02.jpg" alt="Vinyl: a headline beside a striped record sleeve with the disc sliding out"> |
+| Wide slanted type and speed lines that react to your scroll. | Your work as a record, with projects as the tracklist. |
 
 | Orbit | Signal |
-| --- | --- |
-| <img src="docs/v2/design-03.jpg" alt="Orbit design" width="1280" height="720"> | <img src="docs/v2/design-04.jpg" alt="Signal design" width="1280" height="720"> |
-| A planet made of grains, your skills circling it, clear glass panels. | An instrument panel with dot-matrix headlines and a terminal you can talk to. |
+| :-- | :-- |
+| <img src="docs/v2/design-03.jpg" alt="Orbit: a planet made of dots with skill labels circling it"> | <img src="docs/v2/design-04.jpg" alt="Signal: a dot-matrix headline beside initials drawn in orange characters"> |
+| A particle planet with your skills circling it. | Dot-matrix headlines and a terminal that answers commands. |
 
 | Reel | Blueprint |
-| --- | --- |
-| <img src="docs/v2/design-05.jpg" alt="Reel design" width="1280" height="720"> | <img src="docs/v2/design-06.jpg" alt="Blueprint design" width="1280" height="720"> |
-| A title sequence, a sideways strip of film and end credits. | A drawing set on a ruled grid, with a model you can drag to turn. |
-
-> [!TIP]
-> On the [live site](https://tanmay-ai-hash.github.io/devfolio/v2/), click any floating screen to open that design. More designs are in the works.
-
-## v1 vs v2
-
-The designs were overhauled end to end.
-
-| | v1 templates | v2 designs |
-| --- | --- | --- |
-| Count | 4 | 6, with more coming |
-| Idea | A styled page | A distinct concept for each |
-| Motion | Scroll effects | Motion that is part of the concept |
-| Interaction | Mostly reading | Things to play, drag and talk to |
-| Line-up | Velocity, Grain, Orbit, Signal | Velocity, Orbit and Signal redesigned; Vinyl, Reel and Blueprint new |
-
-### Before and after
-
-| | v1 | v2 |
-| --- | --- | --- |
-| **Velocity** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/07-template-velocity.png" alt="Velocity in v1" width="1600" height="900"> | <img src="docs/v2/design-01.jpg" alt="Velocity in v2" width="1280" height="720"> |
-| **Orbit** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/09-template-orbit.png" alt="Orbit in v1" width="1600" height="900"> | <img src="docs/v2/design-03.jpg" alt="Orbit in v2" width="1280" height="720"> |
-| **Signal** | <img src="https://raw.githubusercontent.com/tanmay-ai-hash/devfolio/main/docs/screenshots/10-template-signal.png" alt="Signal in v1" width="1600" height="900"> | <img src="docs/v2/design-04.jpg" alt="Signal in v2" width="1280" height="720"> |
-
-## Status
-
-| Part | State |
 | :-- | :-- |
-| Landing page | 🟢 Live |
-| Six designs (placeholder content) | 🟢 Live |
-| New builder and backend | 🟠 In progress |
-| Accounts and export | ⚪ Not started |
+| <img src="docs/v2/design-05.jpg" alt="Reel: a film title card with tall capitals and light beams"> | <img src="docs/v2/design-06.jpg" alt="Blueprint: a headline on a ruled grid beside an orange and grey wireframe model"> |
+| A title card, a sideways strip of projects and end credits. | A set of drawings, with a wireframe model you can drag to turn. |
 
-The goal is a completely new application, not an update to v1. Until it is ready, **Log in**, **Build** and **Build your site** open a "Still growing" page.
+## Features
 
-## Run it
+### The builder
 
-You need Python and an internet connection (Three.js and the fonts load from their own servers).
+- **Content:** about, projects, skills, experience, education, achievements, contact, photos and your own custom sections.
+- **Sections:** drag to reorder, rename or hide any of them.
+- **Style:** accent, background and text colours, light or dark, 24 fonts, sizes, corners, spacing, motion and custom CSS.
+- **Preview:** desktop, phone or full size.
+- **Safety net:** autosave, undo and redo, and a copy of unsaved changes kept in your browser.
+
+Every style option works in all six designs. The full list is in [`site_templates/OPTIONS.md`](site_templates/OPTIONS.md).
+
+### Accounts and privacy
+
+- **Your sites in one place:** reopen, duplicate, download or delete them.
+- **Password reset without email:** sign-up gives you a one-time recovery code. Using it sets a new password, signs out other devices and gives you a fresh code.
+- **Resumes are not stored:** the PDF is read in memory, and only the content you save is kept.
+- **Photos are cleaned:** each one is re-encoded, which removes hidden data such as GPS location.
+- **Leave whenever you like:** you can delete your account from the account page.
+
+### The landing page
+
+Scroll down a 3D tree built in code with Three.js, past a floating screen for each design, to a laptop in the basement. Click a screen to open that design. Fast and High quality modes are included, and a plain list replaces the 3D scene where WebGL is unavailable.
+
+| The tree | The basement |
+| :-- | :-- |
+| <img src="docs/v2/tree.jpg" alt="A glass screen showing the Velocity design, floating in front of a tree wrapped in white and orange particles"> | <img src="docs/v2/basement.jpg" alt="A laptop showing six designs at the foot of the tree, surrounded by resume pages, under the words Now build yours"> |
+
+[▶ Watch the scroll through the tree](docs/v2/spiral-tree.mp4) (41 seconds, 1080p, 72 MB)
+
+<sub>These images and the video may be from an earlier build, so small details can differ from the current code.</sub>
+
+## Run locally
+
+You need [Python](https://www.python.org/downloads/) 3.12 or newer and Git. There is no Node.js and no build step.
+
+**1. Get the code**
 
 ```bash
-python serve.py
+git clone https://github.com/tanmay-ai-hash/devfolio.git
+cd devfolio
 ```
 
-Then open <http://localhost:8002>. Opening `index.html` straight from disk will not work. Any static web server does.
+**2. Create a virtual environment and turn it on**
 
-### Publish it
+Windows (PowerShell):
 
-There is no build step, and all paths are relative.
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-- **GitHub Pages:** the live copy is served from the `v2/` folder of the `gh-pages` branch.
-- **Inside another site:** copy the folder in and link to it.
-- **In a frame:** give it the full window, because it takes over scrolling.
+macOS or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**3. Install and start**
+
+```bash
+pip install -r requirements.txt
+python run.py
+```
+
+Open **<http://localhost:8000>** and sign up. Accounts, sites and photos stay in a `data/` folder on your machine.
+
+No settings are required. To change the port or the data folder, copy `.env.example` to `.env` and edit it. Three.js and the fonts load from the web, so stay online for the full look.
+
+<details>
+<summary><b>Use Docker instead</b></summary>
+
+```bash
+docker build -t devfolio .
+docker run -p 8000:8000 -v devfolio-data:/data devfolio
+```
+
+The named volume keeps your accounts and sites between runs.
+
+</details>
+
+## Test
+
+With the virtual environment on:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests cover accounts, uploads, resume parsing, rendering, export, storage and the Supabase migration. They use a temporary data folder, so your own data is not touched.
+
+## Deploy
+
+**Follow [`DEPLOY.md`](DEPLOY.md)** to put the full app online with Vercel and Supabase on their free plans. It takes about 30 minutes and includes moving accounts over from your computer.
+
+Prefer a single server running the Docker image? [`HOSTING.md`](HOSTING.md) compares the options and lists what is still to do on that route.
 
 ## Project layout
 
-| Path | What it holds |
-| --- | --- |
-| `index.html` | The landing page |
-| `canopy/tree.js` | The spiral tree |
-| `canopy/scene.js` | Camera, scrolling and the journey |
-| `canopy/basement.js` | The basement and laptop |
-| `canopy/main.js` | Navigation, buttons, preview window, `CONTACT` and `LINKS` settings |
-| `canopy/canopy.css` | Styling |
-| `previews/` | The six designs |
-| `wip.html` | The "Still growing" page |
-| `serve.py` | Local server |
+```text
+app/                 FastAPI backend
+  routes/            accounts, sites, uploads
+  services/          resume parser, site renderer, zip export
+web/                 every page, in plain HTML, CSS and JavaScript
+  canopy/            the 3D landing page
+  portal/            login, home, my sites, account, password reset
+  builder/           the editor
+  previews/          sample pages shown on the landing page
+  shared/            styles, motion and API helper
+site_templates/      the six designs, their shared parts and OPTIONS.md
+supabase/schema.sql  database tables for the online version
+scripts/             copies local data to Supabase
+tests/               the test suite
+docs/v2/             images and video used here
+run.py               starts everything
+```
 
-## Built with
+## Tech
 
-[Three.js](https://threejs.org) (MIT), plain JavaScript, HTML and CSS. Fonts: Switzer, Boska and General Sans from [Fontshare](https://www.fontshare.com); Share Tech Mono, Archivo, Bricolage Grotesque, Doto, JetBrains Mono, Big Shoulders Display, Inter Tight, Familjen Grotesk and DM Mono from Google Fonts.
+| Part | Built with |
+| :-- | :-- |
+| Backend | Python, FastAPI, SQLAlchemy, Jinja2 |
+| Resume reading | pdfplumber and hand-written rules |
+| Photos | Pillow |
+| Frontend | HTML, CSS and JavaScript modules, no framework |
+| 3D | Three.js |
+| Data | SQLite and a local folder, or Supabase Postgres and Storage |
 
-## Credits
+## Looking for version 1?
+
+It is kept on the [`v1` branch](https://github.com/tanmay-ai-hash/devfolio/tree/v1).
+
+---
 
 <div align="center">
 
-**Designed and built by Tanmay Sahoo.**
+Made by **Tanmay Sahoo**
 
 </div>
