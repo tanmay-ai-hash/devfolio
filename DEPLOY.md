@@ -5,7 +5,7 @@ About 30 minutes. Vercel runs the app, Supabase keeps the accounts, sites and ph
 ## 1. Supabase
 
 1. Sign in at https://supabase.com/dashboard and press **New project**.
-2. Choose the region **East US (North Virginia)**. It is next to Vercel's region in `vercel.json` (`iad1`).
+2. Choose the region **South Asia (Mumbai)**. It is next to Vercel's region in `vercel.json` (`bom1`).
    For another region, change both to a matching pair.
 3. Make a database password of letters and numbers only, and keep it. (Symbols would need encoding in step 7.)
 4. When the project is ready, open **SQL Editor**, paste all of `supabase/schema.sql` and press **Run**.
@@ -18,13 +18,7 @@ About 30 minutes. Vercel runs the app, Supabase keeps the accounts, sites and ph
 
 ## 2. GitHub
 
-Use GitHub Desktop: it needs no commands. Do not drag the files onto github.com, which would upload your secrets and data.
-
-1. Install https://desktop.github.com and sign in (make a free GitHub account there if you have none).
-2. Choose **File > Add local repository**, pick this folder, then click the **create a repository** link it shows.
-3. Leave **Git ignore** and **License** at **None** and the README box unticked. Press **Create repository**.
-4. Press **Publish repository**, keep **Keep this code private** ticked, and publish.
-5. Check on github.com that there is no `.env`, no `.env.supabase` and no `data/` folder. `.gitignore` keeps them out.
+Nothing to do: the code is on the `main` branch of https://github.com/tanmay-ai-hash/devfolio.
 
 ## 3. Vercel
 
@@ -32,9 +26,8 @@ Use GitHub Desktop: it needs no commands. Do not drag the files onto github.com,
 
        python -c "import secrets; print(secrets.token_urlsafe(48))"
 
-2. Open https://vercel.com/new and import the repository.
-3. **Framework Preset** should say **FastAPI**. If this folder is not the top of the repository, set **Root Directory** to it.
-   Leave the build settings alone.
+2. Open https://vercel.com/new, sign in with GitHub and import `devfolio`. It deploys `main`.
+3. **Framework Preset** should say **FastAPI**. Leave the build settings alone.
 4. Under **Environment Variables** add these:
 
    | Name | Value |
